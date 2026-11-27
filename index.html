@@ -1085,6 +1085,8 @@ const FAV_KEYS = ['Animal','Colour','Season','Food','Drink','Movie','Show','Book
 const PROMPTS = ['What was the best part of today?','What is one thing you learned today?','How do you want to show up tomorrow?','What are three things you are grateful for?','Rate today and explain the rating.','What would make tomorrow great?'];
 const GP_STATUS = ['Watched live','Watched later','Missed'];
 const SALAH = ['Fajr','Zohr','Asr','Maghrib','Isha'];
+const salahName = (i, k) => i === 1 && parse(k || keyOf(new Date())).getDay() === 5 ? 'Jumu’ah' : SALAH[i];
+const zohrN = () => salahName(1);
 const COUNTRIES = 'AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW XK'.split(' ');
 const MCATS = ['Food','Transport','Recharge','Study','Fun','Gift','Other'];
 const MAP_W = 18, MAP_H = 24;
@@ -1669,7 +1671,7 @@ function renderHome(){
     h += `<section class="paper tmhome"><h2>Time today <button class="link" data-act="tmGo">Open</button></h2>${tmLiveBar(true)}${tmStrip(es, tmNowM())}
       <div class="tmq">${['good','ok','waste'].map(q => `<span style="--c:var(--${TQ[q][1]})"><i></i>${TQ[q][0]} <b>${tmDur(D[q])}</b></span>`).join('')}<span class="tmscr">▣ <b>${tmDur(D.scr)}</b></span></div>
       ${S.time.live ? '' : `<div class="tmbtns" style="margin:10px 0 0">${gapM != null && gapM >= 15 ? `<button class="pbtn small" data-act="tmFillLast">Fill ${tmDur(gapM)} since ${tmClock(tmHM(last))}</button>` : `<button class="pbtn small" data-act="tmLog">+ Log time</button>`}<button class="pbtn small ghost" data-act="tmStart">▶ Start</button></div>`}</section>`; }
-  if (Object.keys(S.amal.log||{}).length){ const a = amScore(t), g = amNowG(), gx = amItems(t).filter(x => x.g === g), left = gx.filter(x => amDoneU(x,t) < amUnits(x)).length, gn = (AM_G.find(z => z[0] === g)||[])[1];
+  if (Object.keys(S.amal.log||{}).length){ const a = amScore(t), g = amNowG(), gx = amItems(t).filter(x => x.g === g), left = gx.filter(x => amDoneU(x,t) < amUnits(x)).length, gn = amGN(g, t);
     h += `<button class="paper amhome" data-act="amGo"><span class="amring sm" style="--p:${a.pct}"><b>${a.pct}%</b></span><span><b>Amal today</b><small>${a.done} of ${a.tot} done${gn && gx.length ? ', '+gn+': '+(left ? left+'টা বাকি' : 'সব শেষ ✓') : ''}</small></span><em>Open</em></button>`; }
   { const dl = dlActive().filter(o => o.st.k === 'open' || o.st.n <= 30).slice(0, 5);
     if (dl.length) h += `<section class="paper"><h2>Deadlines <button class="link" data-act="dlGo">All</button></h2>${dl.map(o => { const u = dlUrg(o.st); return `<button class="dlh ${u} dl-${o.st.k}" data-act="dlGo"><span><b>${esc(o.x.title)}</b><small>${o.st.k === 'soon' ? 'Opens '+dlFmt(o.x.opens)+(o.x.due ? ', closes '+dlFmt(o.x.due) : '') : o.x.due ? 'Closes '+dlFmt(o.x.due) : 'Open, no last date yet'}</small></span><em>${dlBadgeTxt(o.st)}</em></button>`; }).join('')}</section>`; }
@@ -1678,7 +1680,7 @@ function renderHome(){
     if (md.length){ const left = md.filter(r => !medMk(r.x, t, r.o.k)).length;
       h += `<section class="paper"><h2>Medicine <button class="link" data-act="go" data-tab="more" data-room="meds">Open</button></h2>${left ? md.map(r => doseRow(r.x, t, r.o, true)).join('') : `<p class="muted" style="margin:0">All ${md.length} dose${md.length>1?'s':''} marked today ✓</p>`}</section>`; } }
   const sst = salahStreak();
-  h += `<section class="paper"><h2>Salah <small>${sst ? sst+' day streak' : salahCount(t)+' of 5'}</small></h2>${prayerCard(true)}<div class="minipray">${SALAH.map((p,i) => `<button class="${salahDay(t)[i]?'on':''}" data-act="pray" data-k="${t}" data-v="${i}">${p}</button>`).join('')}</div></section>`;
+  h += `<section class="paper"><h2>Salah <small>${sst ? sst+' day streak' : salahCount(t)+' of 5'}</small></h2>${prayerCard(true)}<div class="minipray">${SALAH.map((p,i) => `<button class="${salahDay(t)[i]?'on':''}" data-act="pray" data-k="${t}" data-v="${i}">${salahName(i, t)}</button>`).join('')}</div></section>`;
 
   h += `<section class="paper moodrow"><span class="q">How’s today?${mv ? `<span class="muted" style="display:block;font-family:var(--body)">Feeling ${MOODS[mv-1].n.toLowerCase()}</span>` : ''}</span><div class="mini">${MOODS.map((m,i) => `<button class="${mv===i+1?'on':''}" style="--mc:${m.c}" data-act="mood" data-v="${i+1}" aria-label="${m.n}" title="${m.n}"></button>`).join('')}</div></section>`;
 
@@ -2411,8 +2413,11 @@ const AMAL = [
  {id:'f10',g:'fajr',p:3,t:'দরুদ শরীফ ১০ বার',f:'প্রতি দরুদে আল্লাহর ১০টি রহমত (মুসলিম)',n:[['দরুদ',10]]},
  {id:'f11',g:'fajr',p:3,w:1,t:'সূরা হাশরের শেষ ৩ আয়াত (৫৯:২২-২৪)',d:'আগে ৩ বার আউযুবিল্লাহিস সামীইল আলীম...',f:'৭০ হাজার ফেরেশতার দোয়া, শহীদের মর্যাদা (তিরমিযী)। সনদ দুর্বল, নিশ্চিত ফজিলত ধরা যাবে না'},
  {id:'f12',g:'fajr',p:3,w:1,t:'সূরা ইয়াসীন',f:'প্রচলিত বিশেষ ফজিলতগুলোর সনদ নিয়ে আপত্তি আছে। সাধারণ তিলাওয়াত হিসেবে সওয়াব আছে'},
- {id:'z1',g:'zuhr',p:1,t:'ফরজের আগে ৪ ও পরে ২ রাকাত সুন্নত',f:'১২ রাকাত সুন্নত মুয়াক্কাদা নিয়মিত পড়লে জান্নাতে ঘর (মুসলিম)'},
- {id:'z2',g:'zuhr',p:3,t:'ফরজের পর আরও ২ রাকাত নফল',d:'পরের ২ রাকাতসহ মোট ৪ রাকাত',f:'যোহরের আগে ও পরে ৪ রাকাত নিয়মিত পড়লে জাহান্নামের আগুন হারাম (আবু দাউদ, তিরমিযী)'},
+ {id:'jz3',g:'zuhr',fri:1,p:2,t:'জুম্মার আগে ৪ রাকাত সুন্নত',d:'হানাফি মতে সুন্নত'},
+ {id:'jz1',g:'zuhr',fri:1,p:1,t:'আগে আগে মসজিদে গিয়ে মনোযোগ দিয়ে খুতবা শোনা',d:'খুতবার সময় কথা না বলা',f:'খুতবার সময় পাশের জনকে “চুপ করো” বললেও অনর্থক কাজ হয় (বুখারী, মুসলিম)'},
+ {id:'jz2',g:'zuhr',fri:1,p:1,t:'জুম্মার পরে ৪ রাকাত সুন্নত',f:'তোমাদের কেউ জুম্মার পর নামাজ পড়লে যেন ৪ রাকাত পড়ে (মুসলিম)'},
+ {id:'z1',g:'zuhr',nofri:1,p:1,t:'ফরজের আগে ৪ ও পরে ২ রাকাত সুন্নত',f:'১২ রাকাত সুন্নত মুয়াক্কাদা নিয়মিত পড়লে জান্নাতে ঘর (মুসলিম)'},
+ {id:'z2',g:'zuhr',nofri:1,p:3,t:'ফরজের পর আরও ২ রাকাত নফল',d:'পরের ২ রাকাতসহ মোট ৪ রাকাত',f:'যোহরের আগে ও পরে ৪ রাকাত নিয়মিত পড়লে জাহান্নামের আগুন হারাম (আবু দাউদ, তিরমিযী)'},
  {id:'s1',g:'asr',p:3,t:'ফরজের আগে ৪ রাকাত সুন্নত',f:'আল্লাহ তার প্রতি রহম করুন (আবু দাউদ, তিরমিযী, হাসান)'},
  {id:'s2',g:'asr',p:2,t:'সুবহানাল্লাহি ওয়া বিহামদিহি ১০০ বার',d:'সন্ধ্যার জিকির শুরু',f:'সকাল-সন্ধ্যা ১০০ বার পড়লে কিয়ামতে এর চেয়ে ভালো আমল কেউ আনতে পারবে না (মুসলিম)',n:[['সুবহানাল্লাহি ওয়া বিহামদিহি',100]]},
  {id:'s3',g:'asr',p:3,t:'কুরআন তিলাওয়াত (সামান্য)'},
@@ -2443,9 +2448,10 @@ const AMAL = [
  {id:'j1',g:'fri',p:2,t:'সূরা কাহফ',f:'দুই শুক্রবারের মাঝে নূর (হাকিম, আলেমদের মতে গ্রহণযোগ্য)'},
  {id:'j2',g:'fri',p:2,t:'বেশি করে দরুদ',f:'রাসূল ﷺ শুক্রবারে বেশি দরুদ পড়তে বলেছেন (আবু দাউদ)'},
  {id:'j3',g:'fri',p:2,t:'গোসল, সুগন্ধি, আগে মসজিদে যাওয়া',f:'আগে যাওয়ার সওয়াব ক্রমে বেশি (বুখারী, মুসলিম)'}];
+const amGN = (g, k) => g === 'zuhr' && isFri(k) ? 'জুম্মা' : (AM_G.find(z => z[0] === g) || [])[1];
 const amAll = () => AMAL.concat((S.amal.custom||[]).map(c => Object.assign({mine:1}, c, {n: +c.cnt > 1 ? [[c.t, +c.cnt]] : null})));
 const isFri = k => parse(k).getDay() === 5;
-const amItems = (k, all) => amAll().filter(x => (all || (x.p <= S.amal.lvl && !S.amal.off[x.id])) && (x.g !== 'fri' || isFri(k)));
+const amItems = (k, all) => amAll().filter(x => (all || (x.p <= S.amal.lvl && !S.amal.off[x.id])) && (x.g !== 'fri' || isFri(k)) && !(x.fri && !isFri(k)) && !(x.nofri && isFri(k)));
 const amDayLog = k => (S.amal.log||{})[k] || {};
 const amUnits = x => x.g === 'after' ? 5 : 1;
 const amDoneU = (x, k) => { const v = amDayLog(k)[x.id]; return x.g === 'after' ? (v && typeof v === 'object' ? AM_W.filter(w => v[w[0]]).length : 0) : v ? 1 : 0; };
@@ -2464,7 +2470,7 @@ function amRow(x, k, edit){
   const fut = k > todayKey();
   return `<div class="am ${done ? 'on' : ''} ${aft ? 'aft' : ''}">${aft ? '' : `<button class="amck" data-act="amTick" data-id="${x.id}" ${fut?'disabled':''} aria-label="Done">${done ? '✓' : ''}</button>`}${body}
     ${x.n ? `<button class="amcnt" data-act="amCount" data-id="${x.id}" ${fut?'disabled':''}>${x.n.length > 1 ? x.n.map(z => z[1]).join('/') : '×'+x.n[0][1]}<small>count</small></button>` : ''}
-    ${aft ? `<div class="amw5">${AM_W.map(([w, b, n]) => `<button class="${v && v[w] ? 'on' : ''}" data-act="amFard" data-id="${x.id}" data-w="${w}" title="${n}" ${fut?'disabled':''}>${b}</button>`).join('')}</div>` : ''}</div>`;
+    ${aft ? `<div class="amw5">${AM_W.map(([w, b, n]) => `<button class="${v && v[w] ? 'on' : ''}" data-act="amFard" data-id="${x.id}" data-w="${w}" title="${w === 'z' && isFri(k) ? 'Jumu’ah' : n}" ${fut?'disabled':''}>${w === 'z' && isFri(k) ? 'জু' : b}</button>`).join('')}</div>` : ''}</div>`;
 }
 function renderAmal(){
   const t = todayKey(), k = view.amDay || t, sc = amScore(k), st = amStreak(), lvl = S.amal.lvl, edit = !!view.amEdit, nowG = k === t ? amNowG() : '';
@@ -2476,14 +2482,14 @@ function renderAmal(){
     <p class="muted amhint">${lvl === 1 ? 'শুরু করো ছোট দিয়ে। Core নিয়মিত হলে + More চালু করো।' : lvl === 2 ? 'Core আর More। দুর্বল সনদের আমলগুলো Everything এ আছে।' : 'সব আমল। সনদ দুর্বল গুলো আলাদা করে চিহ্ন দেওয়া।'}</p>
     <div class="row" style="margin:0 0 14px">${k !== t ? `<button class="pbtn ghost small" data-act="amDay" data-v="${t}">Back to today</button>` : ''}<button class="pbtn ghost small" data-act="amEditT">${edit ? 'Done editing' : 'Edit list'}</button>${edit ? `<button class="pbtn small" data-act="amNew">+ My own amal</button>` : ''}</div>`;
   AM_G.forEach(([g, n, sub]) => { const xs = its.filter(x => x.g === g); if (!xs.length) return; const du = xs.reduce((a,x) => a + amDoneU(x,k), 0), tu = xs.reduce((a,x) => a + amUnits(x), 0);
-    h += `<section class="paper full amsec ${g === nowG ? 'now' : ''}"><h2><span>${n}${sub ? ` <small>${sub}</small>` : ''}${g === nowG ? ' <em class="amnow">এখন</em>' : ''}</span>${edit ? '' : `<span class="amsc ${du >= tu ? 'full' : ''}">${du}/${tu}</span>`}</h2>${xs.map(x => amRow(x, k, edit)).join('')}</section>`; });
+    h += `<section class="paper full amsec ${g === nowG ? 'now' : ''}"><h2><span>${edit ? n : amGN(g, k)}${sub ? ` <small>${sub}</small>` : ''}${g === nowG ? ' <em class="amnow">এখন</em>' : ''}</span>${edit ? '' : `<span class="amsc ${du >= tu ? 'full' : ''}">${du}/${tu}</span>`}</h2>${xs.map(x => amRow(x, k, edit)).join('')}</section>`; });
   if (!edit && S.amal.lvl < 3) h += `<p class="muted" style="text-align:center;font-size:12px">${amAll().filter(x => x.p > S.amal.lvl).length} more amal are hidden by level. Tap + More or Everything to add them.</p>`;
   return h;
 }
 let TB = null;
 function tbDraw(){
   const x = amAll().find(y => y.id === TB.id), ph = x.n[TB.ph] || x.n[x.n.length-1], fin = TB.ph >= x.n.length;
-  openSheet(`<h3 class="tbh">${esc(x.t)}</h3>${x.g === 'after' ? `<div class="chips tbw">${AM_W.map(([w,b,n]) => `<button class="chip ${TB.w===w?'on':''}" data-act="tbW" data-v="${w}">${n}</button>`).join('')}</div>` : ''}
+  openSheet(`<h3 class="tbh">${esc(x.t)}</h3>${x.g === 'after' ? `<div class="chips tbw">${AM_W.map(([w,b,n]) => `<button class="chip ${TB.w===w?'on':''}" data-act="tbW" data-v="${w}">${w === 'z' && isFri(TB.k) ? 'Jumu’ah' : n}</button>`).join('')}</div>` : ''}
     ${x.n.length > 1 ? `<div class="tbph">${x.n.map((z,i) => `<span class="${i < TB.ph ? 'ok' : i === TB.ph ? 'on' : ''}">${esc(z[0])} ${z[1]}</span>`).join('')}</div>` : ''}
     <button class="tbtap ${fin ? 'fin' : ''}" data-act="tbTap" style="--p:${fin ? 1 : TB.c/ph[1]}"><b>${fin ? '✓' : TB.c}</b><span>${fin ? 'সম্পন্ন, মাশাআল্লাহ' : esc(ph[0])+' · '+ph[1]}</span></button>
     <p class="muted" style="text-align:center;margin:8px 0 0;font-size:12px">${fin ? '' : 'Tap the circle every time you say it.'}</p>
@@ -3031,11 +3037,11 @@ function salahStatus(now){
   ];
   const f = forb.find(x => now >= x.a && now < x.b);
   const slots = [
-    {n:'Isha', a:prev.isha, b:T.fajr}, {n:'Fajr', a:T.fajr, b:T.sunrise}, {n:'Zohr', a:T.dhuhr, b:T.asr},
+    {n:'Isha', a:prev.isha, b:T.fajr}, {n:'Fajr', a:T.fajr, b:T.sunrise}, {n:zohrN(), a:T.dhuhr, b:T.asr},
     {n:'Asr', a:T.asr, b:T.maghrib}, {n:'Maghrib', a:T.maghrib, b:T.isha}, {n:'Isha', a:T.isha, b:next.fajr}
   ];
   const cur = slots.find(x => now >= x.a && now < x.b);
-  const order = [['Fajr',T.fajr],['Zohr',T.dhuhr],['Asr',T.asr],['Maghrib',T.maghrib],['Isha',T.isha],['Fajr',next.fajr]];
+  const order = [['Fajr',T.fajr],[zohrN(),T.dhuhr],['Asr',T.asr],['Maghrib',T.maghrib],['Isha',T.isha],['Fajr',next.fajr]];
   const nx = order.find(x => x[1] > now);
   return {T, forb, f, cur, next:nx, now};
 }
@@ -3054,9 +3060,9 @@ function prayerCard(compact){
   let head;
   if (st.f) head = `<div class="plabel">Right now</div><div class="pbig">Forbidden time</div><div class="pwhy">${st.f.why}, don’t pray now</div><div class="pleft">Ends in <b>${fmtLeft(st.f.b - now)}</b>, at ${fmtClock(st.f.b)}</div>${pbar(st.f.a, st.f.b, now, 'forbid')}`;
   else if (st.cur) head = `<div class="plabel">Right now</div><div class="pbig">${st.cur.n}</div><div class="pleft">Ends in <b>${fmtLeft(st.cur.b - now)}</b>, at ${fmtClock(st.cur.b)}</div>${pbar(st.cur.a, st.cur.b, now, '', st.cur.n === 'Asr' ? st.forb[2].a : null)}`;
-  else head = `<div class="plabel">Right now</div><div class="pbig">No fard salah</div><div class="pwhy">Ishraq / Duha time</div><div class="pleft">Zohr starts in <b>${fmtLeft(T.dhuhr - now)}</b>, at ${fmtClock(T.dhuhr)}</div>${pbar(st.forb[0].b, T.dhuhr, now, 'wait')}`;
+  else head = `<div class="plabel">Right now</div><div class="pbig">No fard salah</div><div class="pwhy">Ishraq / Duha time</div><div class="pleft">${zohrN()} starts in <b>${fmtLeft(T.dhuhr - now)}</b>, at ${fmtClock(T.dhuhr)}</div>${pbar(st.forb[0].b, T.dhuhr, now, 'wait')}`;
   const curName = st.f ? '' : st.cur ? st.cur.n : '';
-  const rows = [['Fajr',T.fajr,T.sunrise,''],['Zohr',T.dhuhr,T.asr,''],['Asr',T.asr,T.maghrib,'forbidden from '+fmtClock(st.forb[2].a)],['Maghrib',T.maghrib,T.isha,''],['Isha',T.isha,nx.fajr,'until Fajr']];
+  const rows = [['Fajr',T.fajr,T.sunrise,''],[zohrN(),T.dhuhr,T.asr,''],['Asr',T.asr,T.maghrib,'forbidden from '+fmtClock(st.forb[2].a)],['Maghrib',T.maghrib,T.isha,''],['Isha',T.isha,nx.fajr,'until Fajr']];
   const forbNames = ['After sunrise','Zawal (midday)','Before sunset'];
   return `<section class="paper full prayercard ${st.f ? 'forbid' : ''}">${head}
     ${!st.f && st.next && st.cur && st.next[0] !== st.cur.n ? `<div class="pnext">Next: <b>${st.next[0]}</b> at ${fmtClock(st.next[1])}</div>` : ''}</section>
@@ -3115,7 +3121,7 @@ function renderSalah(){
       <div class="mid"><div class="dname" style="font-size:24px">${parse(d).toLocaleDateString('en-GB',{weekday:'long'})}</div><div class="ddate">${parse(d).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</div>
       ${d===t ? '' : `<button class="rel go" data-act="sToday">Back to today</button>`}</div>
       <button class="arrow" data-act="snextDay" ${d>=t?'disabled style="opacity:.3"':''} aria-label="Next day">&rsaquo;</button></div>
-      <div class="prayers">${SALAH.map((p,i) => `<button class="pray ${day[i]?'on':past?'miss':''}" data-act="pray" data-k="${d}" data-v="${i}"><i></i>${p}</button>`).join('')}</div>
+      <div class="prayers">${SALAH.map((p,i) => `<button class="pray ${day[i]?'on':past?'miss':''}" data-act="pray" data-k="${d}" data-v="${i}"><i></i>${salahName(i, d)}</button>`).join('')}</div>
       <p class="muted" style="margin:12px 0 0">${salahCount(d)} of 5${past && salahCount(d) < 5 ? ', missed: '+SALAH.filter((p,i) => !day[i]).join(', ') : ''}</p></section>`;
     const w = salahRange(addDays(t,-6), t);
     h += `<section class="paper full"><h2>Last 7 days</h2>${salahScore(w, 'This week')}${salahBars(w)}</section>`;
