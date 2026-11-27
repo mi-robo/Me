@@ -552,6 +552,10 @@ nav.tabs button.on svg .f{fill:var(--accent)}
 .tmsel{display:flex;align-items:center;gap:10px;padding:9px 12px;border:2px solid var(--ink);border-left:8px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--paper))}
 .tmsel>span{flex:1;min-width:0}.tmsel b{display:block}.tmsel small{font-size:12px;color:var(--muted)}.tmsel>i{display:none}
 .tmdur{margin-top:8px}
+.tmsel+.tmsel{margin-top:6px}.tmsel .x{flex:none;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;padding:0 4px}
+.tmalso{display:block;margin-top:8px;font-size:13px}
+.tmmi{display:flex;align-items:center;gap:5px;font-size:12.5px}.tmmi>i:first-child{width:8px;height:8px;background:var(--c);border:1.5px solid var(--ink)}
+.tmdr small{display:block;font-family:var(--body);font-size:10.5px;color:var(--muted);text-align:right}
 .tmbars{display:grid;gap:0 4px;align-items:end}
 .tmbc{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;min-width:0}
 .tmbc em{font-style:normal;font-family:var(--pixel);font-size:9px;margin-bottom:2px;height:12px}
@@ -2503,19 +2507,23 @@ const tmA = id => { const a = tmAct(id) || {name:'Deleted', cat:'Other', q:'ok',
 const tmCol = cat => FOLDER_C[hash(cat||'Other') % FOLDER_C.length];
 const tmDayE = k => ((S.time && S.time.log[k]) || []).slice().sort((a,b) => a.s.localeCompare(b.s));
 const tmMins = e => tmMin(e.e) - tmMin(e.s);
+const tmIds = e => e.as && e.as.length ? e.as : [e.a];
 function tmAgg(from, to){
   const A = {}, C = {}, Q = {good:0, ok:0, waste:0}, scr = {good:0, ok:0, waste:0}, days = {}, hours = [...Array(24)].map(() => ({good:0, ok:0, waste:0}));
   let tot = 0, nd = 0; const L = (S.time && S.time.log) || {};
   Object.keys(L).forEach(k => { if (k < from || k > to || !(L[k]||[]).length) return; nd++; const D = days[k] = {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0};
-    L[k].forEach(e => { const a = tmA(e.a), m = tmMins(e); if (m <= 0) return; tot += m; A[e.a] = (A[e.a]||0) + m; C[a.cat] = (C[a.cat]||0) + m; Q[a.q] += m; D[a.q] += m; D.tot += m;
-      if (a.sc){ scr[a.q] += m; D.scr += m; if (a.q === 'waste') D.scrw += m; }
-      let x = tmMin(e.s); const en = tmMin(e.e); while (x < en){ const h = Math.min(23, Math.floor(x/60)), nx = Math.min(en, (h+1)*60); hours[h][a.q] += nx - x; x = nx; } }); });
+    L[k].forEach(e => { const M = tmMins(e); if (M <= 0) return; tot += M; D.tot += M; const ids = tmIds(e), n = ids.length;
+      ids.forEach(id => { const a = tmA(id), m = M/n; A[id] = (A[id]||0) + m; C[a.cat] = (C[a.cat]||0) + m; Q[a.q] += m; D[a.q] += m;
+        if (a.sc){ scr[a.q] += m; D.scr += m; if (a.q === 'waste') D.scrw += m; }
+        let x = tmMin(e.s); const en = tmMin(e.e); while (x < en){ const h = Math.min(23, Math.floor(x/60)), nx = Math.min(en, (h+1)*60); hours[h][a.q] += (nx - x)/n; x = nx; } }); }); });
   return {A, C, Q, scr, days, hours, tot, nd};
 }
 function tmLiveBar(home){ const L = S.time && S.time.live; if (!L) return ''; const a = tmA(L.a);
   return `<div class="tmlive ${home ? 'home' : ''}" style="--c:var(--${tmCol(a.cat)})"><span class="tmdot"></span><span class="tmlt"><b>${esc(a.name)}</b><small>since ${new Date(L.start).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}, <span data-since="${L.start}">${tmDur((Date.now() - new Date(L.start))/60000)}</span></small></span><button class="pbtn small" data-act="tmStop">■ Stop</button></div>`; }
 function tmStrip(es, endM){
-  return `<div class="tmbar">${es.map(e => { const a = tmA(e.a), s0 = tmMin(e.s), m = tmMins(e); return `<i style="left:${s0/14.4}%;width:${m/14.4}%;--c:var(--${tmCol(a.cat)})" title="${esc(a.name)}"></i>`; }).join('')}${endM < 1440 ? `<b class="tmnow" style="left:${endM/14.4}%"></b>` : ''}</div>`; }
+  return `<div class="tmbar">${es.map(e => { const ids = tmIds(e), s0 = tmMin(e.s), m = tmMins(e), cs = ids.map(id => 'var(--'+tmCol(tmA(id).cat)+')');
+    const bg = cs.length > 1 ? `background:linear-gradient(180deg,${cs.map((c,i) => c+' '+(i*100/cs.length)+'% '+((i+1)*100/cs.length)+'%').join(',')})` : `--c:${cs[0]}`;
+    return `<i style="left:${s0/14.4}%;width:${m/14.4}%;${bg}" title="${esc(ids.map(id => tmA(id).name).join(' + '))}"></i>`; }).join('')}${endM < 1440 ? `<b class="tmnow" style="left:${endM/14.4}%"></b>` : ''}</div>`; }
 function renderTime(){
   tmInit(); const tab = view.tmTab || 'day';
   let h = roomHead('Time') + tmLiveBar() + `<div class="ptabs full">${[['day','Day'],['stats','Stats'],['acts','Activities']].map(([v,n]) => `<button class="${tab===v?'on':''}" data-act="tmTab" data-v="${v}">${n}</button>`).join('')}</div>`;
@@ -2531,9 +2539,10 @@ function renderTmDay(){
     <div class="tmq"><span class="tmscr">▣ Screen <b>${tmDur(D.scr)}</b>${D.scrw ? `, ${tmDur(D.scrw)} of it waste` : ''}</span></div>
     <p class="muted" style="margin:8px 0 0;font-size:12px">Tracked ${tmDur(D.tot)}${unt >= 5 ? `, not tracked ${tmDur(unt)}${isT ? ' so far' : ''}` : ''}</p></section>`;
   const gap = (a, b) => `<button class="tmgap" data-act="tmFill" data-s="${tmHM(a)}" data-e="${tmHM(b)}"><span>${tmClock(tmHM(a))} to ${tmClock(tmHM(b))}</span><b>Not tracked, ${tmDur(b-a)}</b><em>+ Fill</em></button>`;
-  const blk = e => { const a = tmA(e.a), m = tmMins(e);
+  const blk = e => { const ids = tmIds(e), as = ids.map(tmA), a = as[0], m = tmMins(e), multi = as.length > 1;
+    const info = multi ? as.map(x => `<span class="tmmi" style="--c:var(--${tmCol(x.cat)})"><i></i>${esc(x.name)} <i class="tq ${x.q}">${TQ[x.q][0]}</i>${x.sc ? ' ▣' : ''}</span>`).join('') : `<small>${esc(a.cat)} · <i class="tq ${a.q}">${TQ[a.q][0]}</i>${a.sc ? ' · ▣ screen' : ''}</small>`;
     return `<button class="tmblk" style="--c:var(--${tmCol(a.cat)});min-height:${Math.max(54, Math.min(300, Math.round(m*0.45)))}px" data-act="tmEdit" data-id="${e.id}"><span class="tmtm">${tmClock(e.s)}<small>${tmClock(e.e)}</small></span>
-      <span class="tmbd"><b>${esc(a.name)}</b><small>${esc(a.cat)} · <i class="tq ${a.q}">${TQ[a.q][0]}</i>${a.sc ? ' · ▣ screen' : ''}</small>${e.note ? `<small class="tmnote">${esc(e.note)}</small>` : ''}</span><span class="tmdr">${tmDur(m)}</span></button>`; };
+      <span class="tmbd"><b>${multi ? 'Together: '+as.length+' things' : esc(a.name)}</b>${info}${e.note ? `<small class="tmnote">${esc(e.note)}</small>` : ''}</span><span class="tmdr">${tmDur(m)}${multi ? `<small>${tmDur(m/as.length)} each</small>` : ''}</span></button>`; };
   let cur = 0; const rows = [];
   es.forEach(e => { const s0 = tmMin(e.s); if (s0 - cur >= 5) rows.push(gap(cur, Math.min(s0, endM))); rows.push(blk(e)); cur = Math.max(cur, tmMin(e.e)); });
   if (endM - cur >= 5) rows.push(gap(cur, endM));
@@ -2588,7 +2597,7 @@ function tfChips(){
   const q = (TF.q||'').trim().toLowerCase(); let L = S.time.acts.slice().sort((a,b) => (b.uses||0) - (a.uses||0) || a.name.localeCompare(b.name));
   if (q) L = L.filter(a => a.name.toLowerCase().includes(q) || (a.cat||'').toLowerCase().includes(q));
   const show = q || TF.all ? L : L.slice(0, 8), exact = q && S.time.acts.some(a => a.name.toLowerCase() === q);
-  return show.map(a => `<button class="tmchip ${TF.a===a.id?'on':''}" style="--c:var(--${tmCol(a.cat)})" data-act="tfPick" data-id="${a.id}"><i></i>${esc(a.name)}</button>`).join('')
+  return show.map(a => `<button class="tmchip ${(TF.as||[]).includes(a.id)?'on':''}" style="--c:var(--${tmCol(a.cat)})" data-act="tfPick" data-id="${a.id}"><i></i>${esc(a.name)}</button>`).join('')
     + (!q && !TF.all && L.length > 8 ? `<button class="tmchip more" data-act="tfAll">See all ${L.length}</button>` : '')
     + (q && !exact ? `<button class="tmchip new" data-act="tfNewAct">+ New “${esc(TF.q.trim())}”</button>` : '')
     + (q && !show.length && exact ? '' : '');
@@ -2599,7 +2608,7 @@ function tfSync(){ if (!TF) return; const g = id => $(id) ? $(id).value : null; 
   if ((v = g('tfS')) != null) TF.s = v; if ((v = g('tfE')) != null) TF.e = v; if ((v = g('tfNote')) != null) TF.note = v; if ((v = g('tfQ')) != null) TF.q = v;
   if (TF.na){ if ((v = g('naName')) != null) TF.na.name = v; if ((v = g('naCatIn')) != null && v.trim()) TF.na.cat = v.trim(); } }
 function tfDraw(){
-  const a = TF.a && tmAct(TF.a), na = TF.na, start = TF.mode === 'start';
+  TF.as = TF.as || []; const sel = TF.as.map(tmAct).filter(Boolean), na = TF.na, start = TF.mode === 'start', picking = !sel.length || TF.adding;
   const title = start ? 'Start a timer' : TF.id ? 'Edit time' : 'Log time', sub = start ? 'Pick what you are doing now.' : parse(TF.d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
   if (na){ const cats = [...new Set(S.time.acts.map(x => x.cat).filter(Boolean))].sort();
     return openSheet(`<h3>New activity</h3><label for="naName">Name</label><input class="field" id="naName" value="${esc(na.name)}" autocomplete="off">
@@ -2610,17 +2619,19 @@ function tfDraw(){
       <div class="row"><button class="pbtn ghost" data-act="naBack">Back</button><button class="pbtn" data-act="naSave">Create</button></div>`); }
   openSheet(`<h3>${title}</h3><p class="muted" style="margin:-2px 0 8px">${sub}</p>
     <label>${start ? 'Doing' : 'What did you do'}</label>
-    ${a ? `<div class="tmsel" style="--c:var(--${tmCol(a.cat)})"><i></i><span><b>${esc(a.name)}</b><small>${esc(a.cat)} · ${TQ[a.q] ? TQ[a.q][0] : 'Neutral'}${a.sc ? ' · ▣ screen' : ''}</small></span><button class="link" data-act="tfChange">Change</button></div>`
-      : `<input class="field" id="tfQ" placeholder="Search, or type something new" value="${esc(TF.q||'')}" autocomplete="off"><div class="tmchips" id="tfChips">${tfChips()}</div>`}
+    ${sel.map(a => `<div class="tmsel" style="--c:var(--${tmCol(a.cat)})"><span><b>${esc(a.name)}</b><small>${esc(a.cat)} · ${TQ[a.q] ? TQ[a.q][0] : 'Neutral'}${a.sc ? ' · ▣ screen' : ''}</small></span><button class="x" data-act="tfRm" data-id="${a.id}" aria-label="Remove">×</button></div>`).join('')}
+    ${sel.length > 1 ? `<p class="muted" style="margin:4px 0 0;font-size:12px">Done together. The time is shared equally between them in Stats.</p>` : ''}
+    ${picking ? `<input class="field" id="tfQ" placeholder="${sel.length ? 'Add another thing you did' : 'Search, or type something new'}" value="${esc(TF.q||'')}" autocomplete="off" style="${sel.length ? 'margin-top:8px' : ''}"><div class="tmchips" id="tfChips">${tfChips()}</div>`
+      : start ? '' : `<button class="link tmalso" data-act="tfMore">+ Also did something else at the same time</button>`}
     ${start ? '' : `<div class="mfgrid" style="margin-top:12px"><label>From<input type="time" class="field" id="tfS" value="${TF.s||''}"></label><label>To<input type="time" class="field" id="tfE" value="${TF.e||''}"></label></div>
       <div class="chips tmdur">${[15,30,60,120].map(m => `<button class="chip" data-act="tfDur" data-v="${m}">${m < 60 ? m+' min' : m/60+' h'}</button>`).join('')}${TF.d === todayKey() ? `<button class="chip" data-act="tfNow">Until now</button>` : ''}</div>
       <p class="muted" id="tfInfo" style="margin:6px 0 0;font-size:12.5px">${tfInfo()}</p>
       <textarea class="field" id="tfNote" rows="2" placeholder="Note (optional)" style="margin-top:8px">${esc(TF.note||'')}</textarea>`}
     <div class="row">${TF.id ? `<button class="pbtn danger" data-act="tfDel">Delete</button>` : ''}<button class="pbtn ghost" data-act="closeSheet">Cancel</button><button class="pbtn" data-act="${start ? 'tfGo' : 'tfSave'}">${start ? '▶ Start' : 'Save'}</button></div>`);
 }
-function tmPut(d, s, e, a, note, keepId){
+function tmPut(d, s, e, a, note, keepId){ const ids = Array.isArray(a) ? a : [a];
   const es = (S.time.log[d] = S.time.log[d] || []), a0 = tmMin(s), b0 = tmMin(e), hit = es.find(x => x.id !== keepId && tmMin(x.s) < b0 && tmMin(x.e) > a0);
-  return {hit, add: () => es.push({id: keepId || uid(), a, s, e, note: note || ''})};
+  return {hit, add: () => es.push(Object.assign({id: keepId || uid(), a: ids[0], s, e, note: note || ''}, ids.length > 1 ? {as: ids.slice()} : {}))};
 }
 function tmSplit(d, s, e){ const a = tmMin(s), b = tmMin(e === '00:00' ? '24:00' : e); if (b > a) return [[d, s, b === 1440 ? '24:00' : e]]; return [[d, s, '24:00']].concat(b > 0 ? [[addDays(d, 1), '00:00', e]] : []); }
 function tmStopLive(){ const L = S.time.live; if (!L) return 0; const st = new Date(L.start), now = new Date(); S.time.live = null; if (now - st < 60000) return 0;
@@ -3441,10 +3452,12 @@ const A = {
     TF = {mode:'log', d, a:'', q:'', all:false, s:tmHM(s), e:tmHM(Math.min(e, 1439)), note:''}; tfDraw(); return false; },
   tmFill(b){ tmInit(); TF = {mode:'log', d: view.tmDay || todayKey(), a:'', q:'', all:false, s:b.dataset.s, e:b.dataset.e === '24:00' ? '00:00' : b.dataset.e, note:''}; tfDraw(); return false; },
   tmEdit(b){ const d = view.tmDay || todayKey(), e = (S.time.log[d]||[]).find(x => x.id === b.dataset.id); if (!e) return false;
-    TF = {mode:'log', id:e.id, d, a:e.a, q:'', all:false, s:e.s, e:e.e === '24:00' ? '00:00' : e.e, note:e.note||''}; tfDraw(); return false; },
+    TF = {mode:'log', id:e.id, d, a:e.a, as:tmIds(e).slice(), q:'', all:false, s:e.s, e:e.e === '24:00' ? '00:00' : e.e, note:e.note||''}; tfDraw(); return false; },
   tmStart(){ tmInit(); TF = {mode:'start', d:todayKey(), a:'', q:'', all:false}; tfDraw(); return false; },
   tmStop(){ const a = S.time.live && tmA(S.time.live.a), m = tmStopLive(); save(); toast(m ? 'Logged '+tmDur(m)+(a ? ' of '+a.name : '') : 'Too short, not logged'); },
-  tfPick(b){ tfSync(); TF.a = b.dataset.id; tfDraw(); return false; },
+  tfPick(b){ tfSync(); const id = b.dataset.id; TF.as = TF.as || []; if (TF.mode === 'start') TF.as = [id]; else if (TF.as.includes(id)) TF.as = TF.as.filter(x => x !== id); else TF.as.push(id); TF.q = ''; TF.adding = false; TF.a = TF.as[0] || ''; tfDraw(); return false; },
+  tfRm(b){ tfSync(); TF.as = TF.as.filter(x => x !== b.dataset.id); TF.a = TF.as[0] || ''; tfDraw(); return false; },
+  tfMore(){ tfSync(); TF.adding = true; tfDraw(); setTimeout(() => { const q = $('tfQ'); if (q) q.focus(); }, 50); return false; },
   tfAll(){ tfSync(); TF.all = true; const c = $('tfChips'); if (c) c.innerHTML = tfChips(); return false; },
   tfChange(){ tfSync(); TF.a = ''; tfDraw(); setTimeout(() => { const q = $('tfQ'); if (q) q.focus(); }, 50); return false; },
   tfNewAct(){ tfSync(); TF.na = {name:TF.q.trim(), cat:'', q:'ok', sc:false}; tfDraw(); return false; },
@@ -3454,22 +3467,22 @@ const A = {
   naBack(){ TF.na = null; tfDraw(); return false; },
   naSave(){ tfSync(); const na = TF.na, name = (na.name||'').trim(); if (!name){ toast('Give it a name'); return false; }
     if (S.time.acts.some(x => x.name.toLowerCase() === name.toLowerCase())){ toast('That one already exists'); return false; }
-    const x = {id:'t'+uid(), name, cat: na.cat || 'Other', q: na.q, sc: !!na.sc, uses:0}; S.time.acts.push(x); if (TF.only){ TF = null; closeSheet(); save(); render(); return false; } TF.a = x.id; TF.na = null; TF.q = ''; save(); tfDraw(); return false; },
+    const x = {id:'t'+uid(), name, cat: na.cat || 'Other', q: na.q, sc: !!na.sc, uses:0}; S.time.acts.push(x); if (TF.only){ TF = null; closeSheet(); save(); render(); return false; } TF.as = TF.mode === 'start' ? [x.id] : (TF.as||[]).concat(x.id); TF.a = TF.as[0]; TF.adding = false; TF.na = null; TF.q = ''; save(); tfDraw(); return false; },
   tfDur(b){ tfSync(); if (!TF.s) return false; TF.e = tmHM((tmMin(TF.s) + +b.dataset.v) % 1440); tfDraw(); return false; },
   tfNow(){ tfSync(); TF.e = tmHM(tmNowM()); tfDraw(); return false; },
-  tfSave(){ tfSync(); if (!TF.a){ toast('Pick what you did'); return false; } if (!TF.s || !TF.e){ toast('Set the times'); return false; } if (TF.s === TF.e){ toast('Start and end are the same'); return false; }
-    const parts = tmSplit(TF.d, TF.s, TF.e), puts = parts.map(([d, s, e], i) => tmPut(d, s, e, TF.a, TF.note, i === 0 ? TF.id : null)), bad = puts.find(p => p.hit);
-    if (bad){ const x = bad.hit, a = tmA(x.a); toast('Overlaps '+a.name+' '+tmClock(x.s)+' to '+tmClock(x.e)); return false; }
-    if (TF.id){ const L = S.time.log[TF.d]; L.splice(L.findIndex(x => x.id === TF.id), 1); } else { const a = tmAct(TF.a); if (a) a.uses = (a.uses||0) + 1; }
+  tfSave(){ tfSync(); TF.as = TF.as || []; if (!TF.as.length){ toast('Pick what you did'); return false; } if (!TF.s || !TF.e){ toast('Set the times'); return false; } if (TF.s === TF.e){ toast('Start and end are the same'); return false; }
+    const parts = tmSplit(TF.d, TF.s, TF.e), puts = parts.map(([d, s, e], i) => tmPut(d, s, e, TF.as, TF.note, i === 0 ? TF.id : null)), bad = puts.find(p => p.hit);
+    if (bad){ const x = bad.hit; toast('Overlaps '+tmIds(x).map(id => tmA(id).name).join(' + ')+' '+tmClock(x.s)+' to '+tmClock(x.e)); return false; }
+    if (TF.id){ const L = S.time.log[TF.d]; L.splice(L.findIndex(x => x.id === TF.id), 1); } else TF.as.forEach(id => { const a = tmAct(id); if (a) a.uses = (a.uses||0) + 1; });
     puts.forEach(p => p.add()); TF = null; closeSheet(); save(); },
   tfDel(){ const d = TF.d, id = TF.id; ask('Delete this entry?', () => { S.time.log[d] = (S.time.log[d]||[]).filter(x => x.id !== id); TF = null; save(); }, 'Delete'); return false; },
-  tfGo(){ if (!TF.a){ toast('Pick what you are doing'); return false; } if (S.time.live) tmStopLive(); S.time.live = {a:TF.a, start:new Date().toISOString()}; const a = tmAct(TF.a); if (a) a.uses = (a.uses||0) + 1; TF = null; closeSheet(); save(); },
+  tfGo(){ TF.a = (TF.as||[])[0]; if (!TF.a){ toast('Pick what you are doing'); return false; } if (S.time.live) tmStopLive(); S.time.live = {a:TF.a, start:new Date().toISOString()}; const a = tmAct(TF.a); if (a) a.uses = (a.uses||0) + 1; TF = null; closeSheet(); save(); },
   tmActNew(){ tmInit(); TF = {mode:'log', d:todayKey(), a:'', q:'', all:false, s:'', e:'', note:'', na:{name:'', cat:'', q:'ok', sc:false}, only:true}; tfDraw(); return false; },
   tmActEdit(b){ const a = tmAct(b.dataset.id), others = S.time.acts.filter(x => x !== a).sort((x,y) => x.name.localeCompare(y.name)), cats = [...new Set(S.time.acts.map(x => x.cat))].sort();
     openForm({title:'Edit activity', note:'Categories you have: '+cats.join(', '), fields:[{k:'name',label:'Name',value:a.name},{k:'cat',label:'Category',value:a.cat},{k:'q',label:'Type',type:'select',options:Object.entries(TQ).map(([v,[n]]) => ({v,n})),value:a.q},{k:'sc',label:'Screen time?',type:'select',options:[{v:'1',n:'Yes'},{v:'',n:'No'}],value:a.sc ? '1' : ''},{k:'merge',label:'Merge into (optional, moves all its logs)',type:'select',options:[{v:'',n:'Don’t merge'}].concat(others.map(x => ({v:x.id, n:x.name}))),value:''}],
-      onSave:v => { if (v.merge){ Object.values(S.time.log).forEach(L => L.forEach(e => { if (e.a === a.id) e.a = v.merge; })); const m = tmAct(v.merge); m.uses = (m.uses||0) + (a.uses||0); S.time.acts = S.time.acts.filter(x => x !== a); if (S.time.live && S.time.live.a === a.id) S.time.live.a = v.merge; toast('Merged into '+m.name); return; }
+      onSave:v => { if (v.merge){ Object.values(S.time.log).forEach(L => L.forEach(e => { if (e.a === a.id) e.a = v.merge; if (e.as){ e.as = [...new Set(e.as.map(x => x === a.id ? v.merge : x))]; if (e.as.length < 2) delete e.as; } })); const m = tmAct(v.merge); m.uses = (m.uses||0) + (a.uses||0); S.time.acts = S.time.acts.filter(x => x !== a); if (S.time.live && S.time.live.a === a.id) S.time.live.a = v.merge; toast('Merged into '+m.name); return; }
         if (!v.name) return false; a.name = v.name; a.cat = v.cat || 'Other'; a.q = v.q; a.sc = !!v.sc; },
-      onDelete:() => { const used = Object.values(S.time.log).some(L => L.some(e => e.a === a.id)); if (used){ toast('It has logs. Use Merge instead.'); return; } S.time.acts = S.time.acts.filter(x => x !== a); save(); }}); return false; },
+      onDelete:() => { const used = Object.values(S.time.log).some(L => L.some(e => tmIds(e).includes(a.id))); if (used){ toast('It has logs. Use Merge instead.'); return; } S.time.acts = S.time.acts.filter(x => x !== a); save(); }}); return false; },
   amGo(){ view.tab = 'more'; view.room = 'salah'; view.ibTab = 'amal'; view.amDay = null; window.scrollTo(0,0); },
   amLvl(b){ S.amal.lvl = +b.dataset.v; save(); },
   amDay(b){ view.amDay = b.dataset.v === todayKey() ? null : b.dataset.v; },
