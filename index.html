@@ -2505,6 +2505,8 @@ function tmInit(){ const T = S.time = S.time || {acts:[], log:{}, live:null}; T.
 const tmAct = id => (S.time.acts||[]).find(a => a.id === id);
 const tmA = id => { const a = tmAct(id) || {name:'Deleted', cat:'Other', q:'ok', sc:false}; return TQ[a.q] ? a : Object.assign({}, a, {q:'ok'}); };
 const tmCol = cat => FOLDER_C[hash(cat||'Other') % FOLDER_C.length];
+const tmCats = a => a.cats && a.cats.length ? a.cats : [a.cat || 'Other'];
+const tmAllCats = () => [...new Set(S.time.acts.flatMap(tmCats))].sort();
 const tmDayE = k => ((S.time && S.time.log[k]) || []).slice().sort((a,b) => a.s.localeCompare(b.s));
 const tmMins = e => tmMin(e.e) - tmMin(e.s);
 const tmIds = e => e.as && e.as.length ? e.as : [e.a];
@@ -2513,7 +2515,7 @@ function tmAgg(from, to){
   let tot = 0, nd = 0; const L = (S.time && S.time.log) || {};
   Object.keys(L).forEach(k => { if (k < from || k > to || !(L[k]||[]).length) return; nd++; const D = days[k] = {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0};
     L[k].forEach(e => { const M = tmMins(e); if (M <= 0) return; tot += M; D.tot += M; const ids = tmIds(e), n = ids.length;
-      ids.forEach(id => { const a = tmA(id), m = M/n; A[id] = (A[id]||0) + m; C[a.cat] = (C[a.cat]||0) + m; Q[a.q] += m; D[a.q] += m;
+      ids.forEach(id => { const a = tmA(id), m = M/n; A[id] = (A[id]||0) + m; tmCats(a).forEach(c => C[c] = (C[c]||0) + m); Q[a.q] += m; D[a.q] += m;
         if (a.sc){ scr[a.q] += m; D.scr += m; if (a.q === 'waste') D.scrw += m; }
         let x = tmMin(e.s); const en = tmMin(e.e); while (x < en){ const h = Math.min(23, Math.floor(x/60)), nx = Math.min(en, (h+1)*60); hours[h][a.q] += (nx - x)/n; x = nx; } }); }); });
   return {A, C, Q, scr, days, hours, tot, nd};
@@ -2540,7 +2542,7 @@ function renderTmDay(){
     <p class="muted" style="margin:8px 0 0;font-size:12px">Tracked ${tmDur(D.tot)}${unt >= 5 ? `, not tracked ${tmDur(unt)}${isT ? ' so far' : ''}` : ''}</p></section>`;
   const gap = (a, b) => `<button class="tmgap" data-act="tmFill" data-s="${tmHM(a)}" data-e="${tmHM(b)}"><span>${tmClock(tmHM(a))} to ${tmClock(tmHM(b))}</span><b>Not tracked, ${tmDur(b-a)}</b><em>+ Fill</em></button>`;
   const blk = e => { const ids = tmIds(e), as = ids.map(tmA), a = as[0], m = tmMins(e), multi = as.length > 1;
-    const info = multi ? as.map(x => `<span class="tmmi" style="--c:var(--${tmCol(x.cat)})"><i></i>${esc(x.name)} <i class="tq ${x.q}">${TQ[x.q][0]}</i>${x.sc ? ' ▣' : ''}</span>`).join('') : `<small>${esc(a.cat)} · <i class="tq ${a.q}">${TQ[a.q][0]}</i>${a.sc ? ' · ▣ screen' : ''}</small>`;
+    const info = multi ? as.map(x => `<span class="tmmi" style="--c:var(--${tmCol(x.cat)})"><i></i>${esc(x.name)} <i class="tq ${x.q}">${TQ[x.q][0]}</i>${x.sc ? ' ▣' : ''}</span>`).join('') : `<small>${esc(tmCats(a).join(', '))} · <i class="tq ${a.q}">${TQ[a.q][0]}</i>${a.sc ? ' · ▣ screen' : ''}</small>`;
     return `<button class="tmblk" style="--c:var(--${tmCol(a.cat)});min-height:${Math.max(54, Math.min(300, Math.round(m*0.45)))}px" data-act="tmEdit" data-id="${e.id}"><span class="tmtm">${tmClock(e.s)}<small>${tmClock(e.e)}</small></span>
       <span class="tmbd"><b>${multi ? 'Together: '+as.length+' things' : esc(a.name)}</b>${info}${e.note ? `<small class="tmnote">${esc(e.note)}</small>` : ''}</span><span class="tmdr">${tmDur(m)}${multi ? `<small>${tmDur(m/as.length)} each</small>` : ''}</span></button>`; };
   let cur = 0; const rows = [];
@@ -2577,7 +2579,7 @@ function renderTmStats(){
   const hmax = Math.max(1, ...ag.hours.map(x => x.good + x.ok + x.waste));
   h += `<section class="paper full"><h2>Hour by hour</h2><p class="muted" style="margin:-4px 0 10px;font-size:12.5px">What usually fills each hour of your day.</p><div class="tmhrs">${ag.hours.map((x,i) => `<div title="${i}:00">${['waste','ok','good'].map(q => x[q] ? `<i style="height:${Math.round(x[q]/hmax*90)}px;background:var(--${TQ[q][1]})"></i>` : '').join('')}</div>`).join('')}</div><div class="tmticks hrs"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></section>`;
   const cats = Object.entries(ag.C).sort((a,b) => b[1]-a[1]), cmax = cats[0][1];
-  h += `<section class="paper full"><h2>By category</h2>${cats.map(([c, m]) => { const open = view.tmCat === c, acts = Object.entries(ag.A).filter(([id]) => tmA(id).cat === c).sort((a,b) => b[1]-a[1]);
+  h += `<section class="paper full"><h2>By category</h2>${S.time.acts.some(a => tmCats(a).length > 1) ? '<p class="muted" style="margin:-4px 0 6px;font-size:12px">Something with more than one category counts fully in each of them.</p>' : ''}${cats.map(([c, m]) => { const open = view.tmCat === c, acts = Object.entries(ag.A).filter(([id]) => tmCats(tmA(id)).includes(c)).sort((a,b) => b[1]-a[1]);
       return `<button class="tmrow" data-act="tmCat" data-v="${esc(c)}"><span class="tmrn"><i style="background:var(--${tmCol(c)})"></i>${esc(c)}<small>${open ? '▾' : '▸'}</small></span><span class="tmrt"><b>${tmDur(m)}</b><small>${avg(m)}/day</small></span><span class="tmrb"><i style="width:${Math.round(m/cmax*100)}%;background:var(--${tmCol(c)})"></i></span></button>
         ${open ? `<div class="tmsub">${acts.map(([id, mm]) => { const a = tmA(id); return `<div><span>${esc(a.name)} <i class="tq ${a.q}">${TQ[a.q][0]}</i>${a.sc ? ' ▣' : ''}</span><b>${tmDur(mm)}</b></div>`; }).join('')}</div>` : ''}`; }).join('')}</section>`;
   const acts = Object.entries(ag.A).sort((a,b) => b[1]-a[1]), all = view.tmAllA, show = all ? acts : acts.slice(0, 10), amax = acts[0][1];
@@ -2586,16 +2588,16 @@ function renderTmStats(){
   return h;
 }
 function renderTmActs(){
-  const life = tmAgg('0000-00-00', '9999-99-99'), cats = [...new Set(S.time.acts.map(a => a.cat || 'Other'))].sort();
+  const life = tmAgg('0000-00-00', '9999-99-99'), cats = tmAllCats();
   let h = `<div class="tmbtns"><button class="pbtn" data-act="tmActNew">+ New activity</button></div><p class="muted" style="margin:0 0 12px;font-size:12.5px">Each activity has a category, a type (Good, Neutral, Waste) and whether it is screen time. Change them any time, old logs follow.</p>`;
-  cats.forEach(c => { const xs = S.time.acts.filter(a => (a.cat || 'Other') === c).sort((a,b) => (b.uses||0) - (a.uses||0));
-    h += `<section class="paper full"><h2><span><i class="tmcd" style="background:var(--${tmCol(c)})"></i>${esc(c)}</span></h2>${xs.map(a => `<button class="tmact" data-act="tmActEdit" data-id="${a.id}"><span><b>${esc(a.name)}</b><small><i class="tq ${TQ[a.q] ? a.q : 'ok'}">${(TQ[a.q]||TQ.ok)[0]}</i>${a.sc ? ' · ▣ screen' : ''}</small></span><span class="tmau">${life.A[a.id] ? tmDur(life.A[a.id]) : 'not used'}</span></button>`).join('')}</section>`; });
+  cats.forEach(c => { const xs = S.time.acts.filter(a => tmCats(a).includes(c)).sort((a,b) => (b.uses||0) - (a.uses||0));
+    h += `<section class="paper full"><h2><span><i class="tmcd" style="background:var(--${tmCol(c)})"></i>${esc(c)}</span></h2>${xs.map(a => `<button class="tmact" data-act="tmActEdit" data-id="${a.id}"><span><b>${esc(a.name)}</b><small><i class="tq ${TQ[a.q] ? a.q : 'ok'}">${(TQ[a.q]||TQ.ok)[0]}</i>${a.sc ? ' · ▣ screen' : ''}${tmCats(a).length > 1 ? ' · also '+esc(tmCats(a).filter(x => x !== c).join(', ')) : ''}</small></span><span class="tmau">${life.A[a.id] ? tmDur(life.A[a.id]) : 'not used'}</span></button>`).join('')}</section>`; });
   return h;
 }
 let TF = null;
 function tfChips(){
   const q = (TF.q||'').trim().toLowerCase(); let L = S.time.acts.slice().sort((a,b) => (b.uses||0) - (a.uses||0) || a.name.localeCompare(b.name));
-  if (q) L = L.filter(a => a.name.toLowerCase().includes(q) || (a.cat||'').toLowerCase().includes(q));
+  if (q) L = L.filter(a => a.name.toLowerCase().includes(q) || tmCats(a).some(c => c.toLowerCase().includes(q)));
   const show = q || TF.all ? L : L.slice(0, 8), exact = q && S.time.acts.some(a => a.name.toLowerCase() === q);
   return show.map(a => `<button class="tmchip ${(TF.as||[]).includes(a.id)?'on':''}" style="--c:var(--${tmCol(a.cat)})" data-act="tfPick" data-id="${a.id}"><i></i>${esc(a.name)}</button>`).join('')
     + (!q && !TF.all && L.length > 8 ? `<button class="tmchip more" data-act="tfAll">See all ${L.length}</button>` : '')
@@ -2606,20 +2608,20 @@ function tfInfo(){ if (!TF.s || !TF.e) return ''; const a = tmMin(TF.s), b = tmM
   return b > a ? tmDur(b - a) : tmDur(1440 - a + b)+', goes past midnight (saved on both days)'; }
 function tfSync(){ if (!TF) return; const g = id => $(id) ? $(id).value : null; let v;
   if ((v = g('tfS')) != null) TF.s = v; if ((v = g('tfE')) != null) TF.e = v; if ((v = g('tfNote')) != null) TF.note = v; if ((v = g('tfQ')) != null) TF.q = v;
-  if (TF.na){ if ((v = g('naName')) != null) TF.na.name = v; if ((v = g('naCatIn')) != null && v.trim()) TF.na.cat = v.trim(); } }
+  if (TF.na){ if ((v = g('naName')) != null) TF.na.name = v; if ((v = g('naCatIn')) != null) TF.na.newc = v; } }
 function tfDraw(){
   TF.as = TF.as || []; const sel = TF.as.map(tmAct).filter(Boolean), na = TF.na, start = TF.mode === 'start', picking = !sel.length || TF.adding;
   const title = start ? 'Start a timer' : TF.id ? 'Edit time' : 'Log time', sub = start ? 'Pick what you are doing now.' : parse(TF.d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
-  if (na){ const cats = [...new Set(S.time.acts.map(x => x.cat).filter(Boolean))].sort();
+  if (na){ na.cats = na.cats || []; const cats = [...new Set(tmAllCats().concat(na.cats))].sort();
     return openSheet(`<h3>New activity</h3><label for="naName">Name</label><input class="field" id="naName" value="${esc(na.name)}" autocomplete="off">
-      <label>Category</label><div class="chips">${cats.map(c => `<button class="chip ${na.cat===c?'on':''}" data-act="naCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-      <input class="field" id="naCatIn" placeholder="or type a new category" value="${na.cat && !cats.includes(na.cat) ? esc(na.cat) : ''}" style="margin-top:8px" autocomplete="off">
+      <label>Category <span class="muted">(pick one or more)</span></label><div class="chips">${cats.map(c => `<button class="chip ${na.cats.includes(c)?'on':''}" data-act="naCat" data-v="${esc(c)}">${na.cats.includes(c) ? '✓ ' : ''}${esc(c)}</button>`).join('')}</div>
+      <div class="scrow"><input class="field" id="naCatIn" placeholder="New category" value="${esc(na.newc||'')}" autocomplete="off"><button class="pbtn ghost" data-act="naAddCat">+ Add</button></div>
       <label>Type</label><div class="seg" style="margin-bottom:8px">${Object.entries(TQ).map(([q,[n]]) => `<button class="${na.q===q?'on':''}" data-act="naQ" data-v="${q}">${n}</button>`).join('')}</div>
       <label>Screen time?</label><div class="seg">${[['1','Yes, on a screen'],['','No']].map(([v,n]) => `<button class="${!!na.sc === !!v ? 'on' : ''}" data-act="naSc" data-v="${v}">${n}</button>`).join('')}</div>
       <div class="row"><button class="pbtn ghost" data-act="naBack">Back</button><button class="pbtn" data-act="naSave">Create</button></div>`); }
   openSheet(`<h3>${title}</h3><p class="muted" style="margin:-2px 0 8px">${sub}</p>
     <label>${start ? 'Doing' : 'What did you do'}</label>
-    ${sel.map(a => `<div class="tmsel" style="--c:var(--${tmCol(a.cat)})"><span><b>${esc(a.name)}</b><small>${esc(a.cat)} · ${TQ[a.q] ? TQ[a.q][0] : 'Neutral'}${a.sc ? ' · ▣ screen' : ''}</small></span><button class="x" data-act="tfRm" data-id="${a.id}" aria-label="Remove">×</button></div>`).join('')}
+    ${sel.map(a => `<div class="tmsel" style="--c:var(--${tmCol(a.cat)})"><span><b>${esc(a.name)}</b><small>${esc(tmCats(a).join(', '))} · ${TQ[a.q] ? TQ[a.q][0] : 'Neutral'}${a.sc ? ' · ▣ screen' : ''}</small></span><button class="x" data-act="tfRm" data-id="${a.id}" aria-label="Remove">×</button></div>`).join('')}
     ${sel.length > 1 ? `<p class="muted" style="margin:4px 0 0;font-size:12px">Done together. The time is shared equally between them in Stats.</p>` : ''}
     ${picking ? `<input class="field" id="tfQ" placeholder="${sel.length ? 'Add another thing you did' : 'Search, or type something new'}" value="${esc(TF.q||'')}" autocomplete="off" style="${sel.length ? 'margin-top:8px' : ''}"><div class="tmchips" id="tfChips">${tfChips()}</div>`
       : start ? '' : `<button class="link tmalso" data-act="tfMore">+ Also did something else at the same time</button>`}
@@ -3461,13 +3463,15 @@ const A = {
   tfAll(){ tfSync(); TF.all = true; const c = $('tfChips'); if (c) c.innerHTML = tfChips(); return false; },
   tfChange(){ tfSync(); TF.a = ''; tfDraw(); setTimeout(() => { const q = $('tfQ'); if (q) q.focus(); }, 50); return false; },
   tfNewAct(){ tfSync(); TF.na = {name:TF.q.trim(), cat:'', q:'ok', sc:false}; tfDraw(); return false; },
-  naCat(b){ tfSync(); TF.na.cat = b.dataset.v; if ($('naCatIn')) $('naCatIn').value = ''; tfDraw(); return false; },
+  naCat(b){ tfSync(); const c = b.dataset.v, L = TF.na.cats = TF.na.cats || []; TF.na.cats = L.includes(c) ? L.filter(x => x !== c) : L.concat(c); tfDraw(); return false; },
+  naAddCat(){ tfSync(); const c = (TF.na.newc||'').trim(); if (!c){ toast('Type a category name'); return false; } const ex = tmAllCats().find(x => x.toLowerCase() === c.toLowerCase()) || c; TF.na.cats = TF.na.cats || []; if (!TF.na.cats.includes(ex)) TF.na.cats.push(ex); TF.na.newc = ''; tfDraw(); return false; },
   naQ(b){ tfSync(); TF.na.q = b.dataset.v; tfDraw(); return false; },
   naSc(b){ tfSync(); TF.na.sc = !!b.dataset.v; tfDraw(); return false; },
   naBack(){ TF.na = null; tfDraw(); return false; },
   naSave(){ tfSync(); const na = TF.na, name = (na.name||'').trim(); if (!name){ toast('Give it a name'); return false; }
     if (S.time.acts.some(x => x.name.toLowerCase() === name.toLowerCase())){ toast('That one already exists'); return false; }
-    const x = {id:'t'+uid(), name, cat: na.cat || 'Other', q: na.q, sc: !!na.sc, uses:0}; S.time.acts.push(x); if (TF.only){ TF = null; closeSheet(); save(); render(); return false; } TF.as = TF.mode === 'start' ? [x.id] : (TF.as||[]).concat(x.id); TF.a = TF.as[0]; TF.adding = false; TF.na = null; TF.q = ''; save(); tfDraw(); return false; },
+    const nc = (na.newc||'').trim(); if (nc && !(na.cats||[]).some(x => x.toLowerCase() === nc.toLowerCase())) (na.cats = na.cats || []).push(nc); const cs = (na.cats||[]).length ? na.cats.slice() : ['Other'];
+    const x = {id:'t'+uid(), name, cat: cs[0], cats: cs, q: na.q, sc: !!na.sc, uses:0}; S.time.acts.push(x); if (TF.only){ TF = null; closeSheet(); save(); render(); return false; } TF.as = TF.mode === 'start' ? [x.id] : (TF.as||[]).concat(x.id); TF.a = TF.as[0]; TF.adding = false; TF.na = null; TF.q = ''; save(); tfDraw(); return false; },
   tfDur(b){ tfSync(); if (!TF.s) return false; TF.e = tmHM((tmMin(TF.s) + +b.dataset.v) % 1440); tfDraw(); return false; },
   tfNow(){ tfSync(); TF.e = tmHM(tmNowM()); tfDraw(); return false; },
   tfSave(){ tfSync(); TF.as = TF.as || []; if (!TF.as.length){ toast('Pick what you did'); return false; } if (!TF.s || !TF.e){ toast('Set the times'); return false; } if (TF.s === TF.e){ toast('Start and end are the same'); return false; }
@@ -3479,9 +3483,9 @@ const A = {
   tfGo(){ TF.a = (TF.as||[])[0]; if (!TF.a){ toast('Pick what you are doing'); return false; } if (S.time.live) tmStopLive(); S.time.live = {a:TF.a, start:new Date().toISOString()}; const a = tmAct(TF.a); if (a) a.uses = (a.uses||0) + 1; TF = null; closeSheet(); save(); },
   tmActNew(){ tmInit(); TF = {mode:'log', d:todayKey(), a:'', q:'', all:false, s:'', e:'', note:'', na:{name:'', cat:'', q:'ok', sc:false}, only:true}; tfDraw(); return false; },
   tmActEdit(b){ const a = tmAct(b.dataset.id), others = S.time.acts.filter(x => x !== a).sort((x,y) => x.name.localeCompare(y.name)), cats = [...new Set(S.time.acts.map(x => x.cat))].sort();
-    openForm({title:'Edit activity', note:'Categories you have: '+cats.join(', '), fields:[{k:'name',label:'Name',value:a.name},{k:'cat',label:'Category',value:a.cat},{k:'q',label:'Type',type:'select',options:Object.entries(TQ).map(([v,[n]]) => ({v,n})),value:a.q},{k:'sc',label:'Screen time?',type:'select',options:[{v:'1',n:'Yes'},{v:'',n:'No'}],value:a.sc ? '1' : ''},{k:'merge',label:'Merge into (optional, moves all its logs)',type:'select',options:[{v:'',n:'Don’t merge'}].concat(others.map(x => ({v:x.id, n:x.name}))),value:''}],
+    openForm({title:'Edit activity', note:'Categories you have: '+tmAllCats().join(', '), fields:[{k:'name',label:'Name',value:a.name},{k:'cat',label:'Categories (separate with commas)',ph:'e.g. Entertainment, Hobby',value:tmCats(a).join(', ')},{k:'q',label:'Type',type:'select',options:Object.entries(TQ).map(([v,[n]]) => ({v,n})),value:a.q},{k:'sc',label:'Screen time?',type:'select',options:[{v:'1',n:'Yes'},{v:'',n:'No'}],value:a.sc ? '1' : ''},{k:'merge',label:'Merge into (optional, moves all its logs)',type:'select',options:[{v:'',n:'Don’t merge'}].concat(others.map(x => ({v:x.id, n:x.name}))),value:''}],
       onSave:v => { if (v.merge){ Object.values(S.time.log).forEach(L => L.forEach(e => { if (e.a === a.id) e.a = v.merge; if (e.as){ e.as = [...new Set(e.as.map(x => x === a.id ? v.merge : x))]; if (e.as.length < 2) delete e.as; } })); const m = tmAct(v.merge); m.uses = (m.uses||0) + (a.uses||0); S.time.acts = S.time.acts.filter(x => x !== a); if (S.time.live && S.time.live.a === a.id) S.time.live.a = v.merge; toast('Merged into '+m.name); return; }
-        if (!v.name) return false; a.name = v.name; a.cat = v.cat || 'Other'; a.q = v.q; a.sc = !!v.sc; },
+        if (!v.name) return false; a.name = v.name; const cs = [...new Set((v.cat||'').split(',').map(x => x.trim()).filter(Boolean).map(x => tmAllCats().find(y => y.toLowerCase() === x.toLowerCase()) || x))]; a.cats = cs.length ? cs : ['Other']; a.cat = a.cats[0]; a.q = v.q; a.sc = !!v.sc; },
       onDelete:() => { const used = Object.values(S.time.log).some(L => L.some(e => tmIds(e).includes(a.id))); if (used){ toast('It has logs. Use Merge instead.'); return; } S.time.acts = S.time.acts.filter(x => x !== a); save(); }}); return false; },
   amGo(){ view.tab = 'more'; view.room = 'salah'; view.ibTab = 'amal'; view.amDay = null; window.scrollTo(0,0); },
   amLvl(b){ S.amal.lvl = +b.dataset.v; save(); },
