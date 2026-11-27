@@ -1681,10 +1681,10 @@ function renderHome(){
 
   h += datesCard(t, true);
 
-  if (S.time && (S.time.live || Object.keys(S.time.log||{}).length)){ tmInit(); const es = tmDayE(t), D = tmAgg(t, t).days[t] || {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0}, last = es.length ? tmMin(es[es.length-1].e) : null, gapM = last != null ? tmNowM() - last : null;
+  if (S.time && (S.time.live || Object.keys(S.time.log||{}).length)){ tmInit(); const es = tmDayE(t), D = tmAgg(t, t).days[t] || {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0}, LE = tmLastEnd(), last = LE ? LE.e : null, gapM = LE ? LE.gap : null;
     h += `<section class="paper tmhome"><h2>Time today <button class="link" data-act="tmGo">Open</button></h2>${tmLiveBar(true)}${tmStrip(es, tmNowM())}
       <div class="tmq">${['good','ok','waste'].map(q => `<span style="--c:var(--${TQ[q][1]})"><i></i>${TQ[q][0]} <b>${tmDur(D[q])}</b></span>`).join('')}<span class="tmscr">▣ <b>${tmDur(D.scr)}</b></span></div>
-      ${S.time.live ? '' : `<div class="tmbtns" style="margin:10px 0 0">${gapM != null && gapM >= 15 ? `<button class="pbtn small" data-act="tmFillLast">Fill ${tmDur(gapM)} since ${tmClock(tmHM(last))}</button>` : `<button class="pbtn small" data-act="tmLog">+ Log time</button>`}<button class="pbtn small ghost" data-act="tmStart">▶ Start</button></div>`}</section>`; }
+      ${S.time.live ? '' : `<div class="tmbtns" style="margin:10px 0 0">${gapM != null && gapM >= 15 ? `<button class="pbtn small" data-act="tmFillLast">Fill ${tmDur(gapM)} since ${tmClock(tmHM(last))}${LE.prev ? ' yesterday' : ''}</button>` : `<button class="pbtn small" data-act="tmLog">+ Log time</button>`}<button class="pbtn small ghost" data-act="tmStart">▶ Start</button></div>`}</section>`; }
   if (Object.keys(S.amal.log||{}).length){ const a = amScore(t), g = amNowG(), gx = amItems(t).filter(x => x.g === g), left = gx.filter(x => amDoneU(x,t) < amUnits(x)).length, gn = amGN(g, t);
     h += `<button class="paper amhome" data-act="amGo"><span class="amstar sm"><span>✦</span></span><span><b>${nf(a.pts)} হাসানাত পয়েন্ট আজ</b><small>Core ${a.cD}/${a.cN}${gn && gx.length ? ', '+gn+': '+(left ? left+'টা বাকি' : 'সব শেষ ✓') : ''}</small></span><em>Open</em></button>`; }
   { const dl = dlActive().filter(o => o.st.k === 'open' || o.st.n <= 30).slice(0, 5);
@@ -2684,7 +2684,8 @@ function tfSync(){ if (!TF) return; const g = id => $(id) ? $(id).value : null; 
   if (TF.na){ if ((v = g('naName')) != null) TF.na.name = v; if ((v = g('naCatIn')) != null) TF.na.newc = v; if ((v = g('naMerge')) != null) TF.na.merge = v; } }
 function tfDraw(){
   TF.as = TF.as || []; const sel = TF.as.map(tmAct).filter(Boolean), na = TF.na, start = TF.mode === 'start', picking = !sel.length || TF.adding;
-  const title = start ? 'Start a timer' : TF.id ? 'Edit time' : 'Log time', sub = start ? 'Pick what you are doing now.' : parse(TF.d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
+  const dl = k => parse(k).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'}), cross = TF.s && TF.e && TF.e !== '00:00' && tmMin(TF.e) < tmMin(TF.s);
+  const title = start ? 'Start a timer' : TF.id ? 'Edit time' : 'Log time', sub = start ? 'Pick what you are doing now.' : cross ? dl(TF.d)+' → '+dl(addDays(TF.d, 1)) : dl(TF.d);
   if (na){ na.cats = na.cats || []; const cats = [...new Set(tmAllCats().concat(na.cats))].sort();
     const ed = na.id && tmAct(na.id), others = ed ? S.time.acts.filter(x => x !== ed).sort((x,y) => x.name.localeCompare(y.name)) : [];
     return openSheet(`<h3>${ed ? 'Edit activity' : 'New activity'}</h3><label for="naName">Name</label><input class="field" id="naName" value="${esc(na.name)}" autocomplete="off">
@@ -2711,6 +2712,10 @@ function tmPut(d, s, e, a, note, keepId){ const ids = Array.isArray(a) ? a : [a]
   return {hit, add: () => es.push(Object.assign({id: keepId || uid(), a: ids[0], s, e, note: note || ''}, ids.length > 1 ? {as: ids.slice()} : {}))};
 }
 function tmSplit(d, s, e){ const a = tmMin(s), b = tmMin(e === '00:00' ? '24:00' : e); if (b > a) return [[d, s, b === 1440 ? '24:00' : e]]; return [[d, s, '24:00']].concat(b > 0 ? [[addDays(d, 1), '00:00', e]] : []); }
+function tmLastEnd(){ const t = todayKey(), now = tmNowM(), es = tmDayE(t);
+  if (es.length) return {d:t, e:tmMin(es[es.length-1].e), gap: now - tmMin(es[es.length-1].e)};
+  const y = addDays(t, -1), ys = tmDayE(y); if (ys.length){ const e = tmMin(ys[ys.length-1].e); if (e < 1440 && now < e) return {d:y, e, gap: 1440 - e + now, prev:true}; }
+  return null; }
 function tmStopLive(){ const L = S.time.live; if (!L) return 0; const st = new Date(L.start), now = new Date(); S.time.live = null; if (now - st < 60000) return 0;
   const k0 = keyOf(st), k1 = keyOf(now), s0 = tmHM(st.getHours()*60 + st.getMinutes()), e1 = tmHM(now.getHours()*60 + now.getMinutes());
   const parts = []; if (k0 === k1){ if (e1 > s0) parts.push([k0, s0, e1]); } else { parts.push([k0, s0, '24:00']); for (let k = addDays(k0, 1), n = 0; k < k1 && n < 7; k = addDays(k, 1), n++) parts.push([k, '00:00', '24:00']); if (e1 !== '00:00') parts.push([k1, '00:00', e1]); }
@@ -3516,7 +3521,7 @@ const A = {
   dTab(b){ view.dTab = b.dataset.v; },
   ibTab(b){ view.ibTab = b.dataset.v; },
   tmTab(b){ view.tmTab = b.dataset.v; },
-  tmFillLast(){ const t = todayKey(), es = tmDayE(t); TF = {mode:'log', d:t, a:'', q:'', all:false, s:es[es.length-1].e, e:tmHM(tmNowM()), note:''}; tfDraw(); return false; },
+  tmFillLast(){ const LE = tmLastEnd(); if (!LE) return A.tmLog(); TF = {mode:'log', d:LE.d, a:'', q:'', all:false, s:tmHM(LE.e), e:tmHM(tmNowM()), note:''}; tfDraw(); return false; },
   tmShift(b){ const v = +b.dataset.v, t = todayKey(); if (!v){ view.tmDay = null; return; } const k = addDays(view.tmDay || t, v); view.tmDay = k >= t ? null : k; },
   tmGoDay(b){ view.tmTab = 'day'; view.tmDay = b.dataset.v === todayKey() ? null : b.dataset.v; window.scrollTo(0,0); },
   tmR(b){ view.tmR = b.dataset.v; },
@@ -3524,7 +3529,8 @@ const A = {
   tmCat(b){ view.tmCat = view.tmCat === b.dataset.v ? null : b.dataset.v; },
   tmAllA(){ view.tmAllA = !view.tmAllA; },
   tmGo(){ if ($('veil').classList.contains('open')) closeSheet(); view.tab = 'more'; view.room = 'time'; view.tmTab = 'day'; view.tmDay = null; window.scrollTo(0,0); },
-  tmLog(b){ tmInit(); const t = todayKey(), d = (b && b.dataset.d) || view.tmDay || t, es = tmDayE(d), last = es.length ? es[es.length-1].e : null, isT = d === t, now = Math.round(tmNowM()/5)*5;
+  tmLog(b){ tmInit(); { const t0 = todayKey(), d0 = (b && b.dataset && b.dataset.d) || view.tmDay || t0, LE = d0 === t0 ? tmLastEnd() : null; if (LE && LE.prev){ const n5 = Math.round(tmNowM()/5)*5; TF = {mode:'log', d:LE.d, a:'', q:'', all:false, s:tmHM(LE.e), e:tmHM(Math.min(n5, 1439)), note:''}; tfDraw(); return false; } }
+    const t = todayKey(), d = (b && b.dataset && b.dataset.d) || view.tmDay || t, es = tmDayE(d), last = es.length ? es[es.length-1].e : null, isT = d === t, now = Math.round(tmNowM()/5)*5;
     let e = isT ? now : Math.min(1440, (last ? tmMin(last) : 480) + 60), s = last && last !== '24:00' ? tmMin(last) : e - 60; if (s >= e) s = Math.max(0, e - 30);
     TF = {mode:'log', d, a:'', q:'', all:false, s:tmHM(s), e:tmHM(Math.min(e, 1439)), note:''}; tfDraw(); return false; },
   tmFill(b){ tmInit(); TF = {mode:'log', d: view.tmDay || todayKey(), a:'', q:'', all:false, s:b.dataset.s, e:b.dataset.e === '24:00' ? '00:00' : b.dataset.e, note:''}; tfDraw(); return false; },
