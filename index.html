@@ -524,6 +524,97 @@ nav.tabs button.on svg .f{fill:var(--accent)}
 .shv button{font-family:var(--pixel);font-size:11px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:1px 7px;cursor:pointer}.shv button.on{background:var(--ink);color:var(--paper)}
 .mcard{display:block;width:100%;text-align:left;color:var(--ink);cursor:pointer;border-left:8px solid var(--teal)}
 .mct{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mct b{font-family:var(--pixel);font-size:17px;font-weight:400}.mct>span{font-size:12px;color:var(--muted);white-space:nowrap}
+.tmnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.tmnav b{font-family:var(--pixel);font-size:17px}.tmsp{width:42px}
+.tmbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tmlive{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--ink);background:color-mix(in srgb,var(--c) 22%,var(--paper));box-shadow:3px 3px 0 var(--ink);margin-bottom:14px}
+.tmlive.home{margin:0 0 10px;box-shadow:none}
+.tmdot{flex:none;width:10px;height:10px;background:var(--cherry);border:1.5px solid var(--ink);animation:tmblink 1.2s steps(2) infinite}
+@keyframes tmblink{50%{opacity:.2}}
+.tmlt{flex:1;min-width:0}.tmlt b{display:block}.tmlt small{font-size:12px;color:var(--muted)}
+.tmbar{position:relative;height:22px;border:2px solid var(--ink);background:repeating-linear-gradient(45deg,var(--paper) 0 5px,var(--empty) 5px 7px)}
+.tmbar i{position:absolute;top:0;bottom:0;background:var(--c);border-right:1px solid var(--ink)}
+.tmnow{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--danger)}
+.tmticks{display:flex;justify-content:space-between;font-family:var(--pixel);font-size:9px;color:var(--muted);margin-top:3px}
+.tmq{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--muted)}.tmq b{color:var(--ink);font-weight:600}
+.tmq span i{display:inline-block;width:10px;height:10px;background:var(--c);border:1.5px solid var(--ink);margin-right:5px;vertical-align:-1px}
+.tmtl{display:flex;flex-direction:column;gap:6px}
+.tmgap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;padding:9px 12px;border:2px dashed var(--line);background:none;color:var(--muted);text-align:left;cursor:pointer;font-size:12.5px}
+.tmgap b{font-weight:600;color:var(--ink);opacity:.7}.tmgap em{margin-left:auto;font-style:normal;font-family:var(--pixel);font-size:12px;color:var(--accent)}
+.tmblk{display:flex;align-items:stretch;gap:10px;width:100%;padding:0;border:2px solid var(--ink);border-left:8px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--ink);text-align:left;cursor:pointer}
+.tmtm{flex:none;width:66px;display:flex;flex-direction:column;justify-content:space-between;padding:7px 0 7px 8px;font-family:var(--pixel);font-size:10px}.tmtm small{color:var(--muted);font-size:10px}
+.tmbd{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:7px 0}.tmbd b{font-weight:600;font-size:15px}.tmbd small{font-size:12px;color:var(--muted)}.tmnote{white-space:pre-wrap;word-break:break-word}
+.tmdr{flex:none;padding:7px 10px 0 0;font-family:var(--pixel);font-size:13px}
+.tq{font-style:normal;font-size:11px;padding:0 5px;border:1.5px solid var(--ink);color:#1E2440}.tq.good{background:var(--mint)}.tq.ok{background:var(--yellow)}.tq.waste{background:var(--cherry);color:#fff}
+.tmchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.tmchip{display:flex;align-items:center;gap:6px;padding:5px 10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:13.5px;cursor:pointer}
+.tmchip i{width:9px;height:9px;background:var(--c);border:1.5px solid var(--ink)}.tmchip.on{background:var(--c)}
+.tmchip.more{border-style:dashed;color:var(--muted)}.tmchip.new{background:var(--accent);color:var(--accent-ink)}
+.tmsel{display:flex;align-items:center;gap:10px;padding:9px 12px;border:2px solid var(--ink);border-left:8px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--paper))}
+.tmsel>span{flex:1;min-width:0}.tmsel b{display:block}.tmsel small{font-size:12px;color:var(--muted)}.tmsel>i{display:none}
+.tmdur{margin-top:8px}
+.tmbars{display:grid;gap:0 4px;align-items:end}
+.tmbc{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;min-width:0}
+.tmbc em{font-style:normal;font-family:var(--pixel);font-size:9px;margin-bottom:2px;height:12px}
+.tmst{display:flex;flex-direction:column-reverse;justify-content:flex-start;width:70%;max-width:22px;height:110px;border-bottom:2px solid var(--ink)}
+.tmst i{display:block;width:100%;border:1.5px solid var(--ink);border-bottom:0}
+.tmbc small{font-family:var(--pixel);font-size:9px;color:var(--muted);line-height:1.35;margin-top:3px;text-align:center}.tmbc small b{font-size:10px;font-weight:400}
+.tmbc.on small{color:var(--ink)}.tmbc.on small b{background:var(--accent);color:var(--accent-ink);padding:0 2px}
+.tmleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:8px}.tmleg i{display:inline-block;width:10px;height:10px;background:var(--c);border:1.5px solid var(--ink);margin-right:4px;vertical-align:-1px}
+.segm.sm{flex-basis:auto;margin:0}.segm.sm .chip{font-size:12px;padding:2px 8px}
+.tmqbar{display:flex;height:16px;border:2px solid var(--ink);margin:4px 0 10px}.tmqbar i{display:block;height:100%}.tmqbar i+i{border-left:1.5px solid var(--ink)}
+.tmqrows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tmqrows div{display:flex;flex-direction:column;border:2px solid var(--ink);padding:6px 8px}
+.tmqrows span{font-size:12px;color:var(--muted)}.tmqrows span i{display:inline-block;width:9px;height:9px;background:var(--c);border:1.5px solid var(--ink);margin-right:4px}
+.tmqrows b{font-family:var(--pixel);font-size:20px;font-weight:400}.tmqrows small{font-size:11px;color:var(--muted)}
+.tmbig{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.tmbig b{font-family:var(--pixel);font-size:30px;font-weight:400}.tmbig span{color:var(--muted);font-size:13px}
+.tmhrs{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:94px;border-bottom:2px solid var(--ink)}
+.tmhrs div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.tmhrs i{display:block;width:100%}
+.tmrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;padding:8px 0;border:0;border-bottom:1.5px dashed var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.tmrn{display:flex;align-items:center;gap:7px;min-width:0;font-weight:600}.tmrn i{flex:none;width:10px;height:10px;border:1.5px solid var(--ink)}.tmrn small{color:var(--muted);font-weight:400}
+.tmrt{text-align:right}.tmrt b{font-family:var(--pixel);font-weight:400;font-size:14px}.tmrt small{display:block;font-size:11px;color:var(--muted)}
+.tmrb{grid-column:1/-1;height:8px;border:1.5px solid var(--ink);background:var(--empty)}.tmrb i{display:block;height:100%}
+.tmsub{padding:4px 0 8px 18px;border-bottom:1.5px dashed var(--line)}.tmsub div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}.tmsub b{font-family:var(--pixel);font-weight:400;font-size:12px}
+.tmcd{display:inline-block;width:11px;height:11px;border:1.5px solid var(--ink);margin-right:8px}
+.tmact{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 0;border:0;border-bottom:1.5px dashed var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.tmact b{display:block;font-weight:600}.tmact small{font-size:12px;color:var(--muted)}.tmau{font-family:var(--pixel);font-size:12px;color:var(--muted)}
+.tmhome .tmbar{margin-top:2px}
+.amtop{display:flex;align-items:center;gap:16px;border-top:6px solid var(--teal)}
+.amring{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%), var(--empty) 0);border:2px solid var(--ink);position:relative}
+.amring::before{content:'';position:absolute;inset:10px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.amring b{position:relative;font-family:var(--pixel);font-size:18px;font-weight:400}
+.amring.sm{width:46px;height:46px}.amring.sm::before{inset:6px}.amring.sm b{font-size:11px}
+.amtx{display:flex;flex-direction:column;gap:2px;min-width:0}.amtx>b{font-size:17px}.amtx span{font-size:13px;color:var(--muted)}.amtx span b{color:var(--ink);font-family:var(--pixel);font-weight:400}
+.amheat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-bottom:14px}
+.amheat button{aspect-ratio:1;border:1.5px solid var(--ink);background:color-mix(in srgb,var(--teal) calc(var(--a)*100%),var(--paper));padding:0;cursor:pointer;display:grid;place-items:center}
+.amheat span{font-family:var(--pixel);font-size:8px;color:var(--ink);opacity:.55}.amheat .on{outline:2px solid var(--accent);outline-offset:1px}.amheat .on span{opacity:1}
+.amlvl{margin-bottom:6px}.amlvl button{display:flex;flex-direction:column;align-items:center;line-height:1.2;font-size:13px}.amlvl small{font-size:10px;opacity:.7}
+.amhint{font-size:12.5px;margin:0 0 10px}
+.amsec h2{display:flex;justify-content:space-between;align-items:center}.amsec h2>span:first-child{font-family:var(--body);font-weight:700;font-size:18px}.tbh{font-family:var(--body);font-weight:700;font-size:17px}.amsec h2 small{font-size:12px;color:var(--muted);font-family:inherit;font-weight:400}
+.amsec.now{border-top:6px solid var(--teal)}
+.amnow{font-style:normal;font-size:11px;background:var(--teal);color:#1E2440;border:1.5px solid var(--ink);padding:0 6px;vertical-align:middle}
+.amsc{font-family:var(--pixel);font-size:13px;color:var(--muted)}.amsc.full{color:var(--ink);background:var(--mint);border:1.5px solid var(--ink);padding:0 6px}
+.am{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1.5px dashed var(--line);flex-wrap:wrap}.am:last-child{border-bottom:0}
+.amck{flex:none;width:28px;height:28px;border:2px solid var(--ink);background:var(--paper);color:#1E2440;font-family:var(--pixel);font-size:15px;cursor:pointer;margin-top:1px}
+.am.on .amck{background:var(--teal)}.am.on .amb>b{opacity:.6}
+.amb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.amb>b{font-weight:600;font-size:15px;line-height:1.45}
+.amd{font-size:13.5px;color:var(--muted);line-height:1.5}
+.ammeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px}
+.amp{font-family:var(--pixel);font-size:9px;letter-spacing:.5px;border:1.5px solid var(--ink);padding:0 5px;color:#1E2440}.amp.p1{background:var(--teal)}.amp.p2{background:var(--yellow)}.amp.p3{background:var(--lilac)}
+.amw{font-style:normal;font-size:11px;color:var(--danger);border:1.5px dashed var(--danger);padding:0 5px}
+.ammine{font-style:normal;font-size:11px;color:var(--muted)}
+.amfz{margin:4px 0 0;font-size:13px;line-height:1.55;padding:6px 9px;border-left:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper))}
+.amcnt{flex:none;display:flex;flex-direction:column;align-items:center;font-family:var(--pixel);font-size:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:4px 7px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;line-height:1.1}
+.amcnt small{font-size:8px;color:var(--muted)}
+.amw5{flex-basis:100%;display:flex;gap:6px;padding-left:0}
+.amw5 button{flex:1;height:32px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:14px;cursor:pointer}.amw5 button.on{background:var(--teal);color:#1E2440}
+.am.ed.off{opacity:.45}.amedb{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.amedb small{font-size:11px;color:var(--muted)}
+.amhome{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);cursor:pointer;border-left:8px solid var(--teal)}
+.amhome>span:nth-child(2){flex:1;min-width:0}.amhome b{display:block}.amhome small{font-size:12.5px;color:var(--muted)}.amhome em{font-style:normal;font-size:13px;color:var(--accent);text-decoration:underline}
+.tbh{line-height:1.4}.tbw{margin-bottom:10px}
+.tbph{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}.tbph span{font-size:12px;border:1.5px solid var(--line);padding:2px 8px;color:var(--muted)}.tbph .on{border-color:var(--ink);color:var(--ink);font-weight:600}.tbph .ok{background:var(--teal);color:#1E2440;border-color:var(--ink)}
+.tbtap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:min(240px,70vw);aspect-ratio:1;margin:6px auto 0;border-radius:50%;border:3px solid var(--ink);cursor:pointer;color:var(--ink);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;
+  background:radial-gradient(circle,var(--paper) 62%,transparent 63%),conic-gradient(var(--teal) calc(var(--p)*360deg),var(--empty) 0)}
+.tbtap:active{transform:scale(.97)}.tbtap b{font-family:var(--pixel);font-size:52px;font-weight:400;line-height:1}.tbtap span{font-size:13px;color:var(--muted);max-width:70%;text-align:center}
+.tbtap.fin{background:radial-gradient(circle,var(--paper) 62%,transparent 63%),var(--teal)}
 .dl{display:flex;gap:10px;align-items:stretch;border:2px solid var(--ink);border-left:8px solid var(--mint);background:var(--paper);margin-top:10px}
 .dl.u7{border-left-color:var(--yellow)}.dl.u3{border-left-color:var(--danger)}.dl.dl-soon{border-left-color:var(--lilac)}.dl.dl-done,.dl.dl-closed{border-left-color:var(--line);opacity:.7}
 .dlmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left;background:none;border:0;padding:10px 0 10px 10px;color:var(--ink);cursor:pointer}
@@ -993,12 +1084,12 @@ const MAP_W = 18, MAP_H = 24;
 function blank(){ return {
   profile:{name:'',birthday:'',from:'',quote:''}, favs:[], tops:[],
   tasks:{}, events:[], habits:[], checks:{}, mood:{},
-  daily:{}, wish:[], lists:[], persona:null, meds:[], deadlines:[],
+  daily:{}, wish:[], lists:[], persona:null, meds:[], deadlines:[], amal:{lvl:1, off:{}, custom:[], log:{}}, time:{acts:[], log:{}, live:null},
   f1:{seasons:{}, gps:[]}, jar:[], savings:[], money:{sessions:[]}, salah:{}, logs:[], dates:[], dreams:[], dateOff:{}, moon:{}, moonSnooze:{}, quickNote:'', showDaily:false, about:{accent:'pink', photo:null, note:'', fields:[], boxes:[]}, board:[], map:{factions:[], tiles:{}},
   theme:'auto'
 };}
 function load(){
-  try{ const r = localStorage.getItem(KEY); if (r){ const d = Object.assign(blank(), JSON.parse(r)); d.profile = Object.assign(blank().profile, d.profile); d.f1 = Object.assign({seasons:{},gps:[]}, d.f1); d.map = Object.assign({factions:[],tiles:{}}, d.map); d.money = Object.assign({sessions:[]}, d.money); d.salah = d.salah || {}; d.logs = d.logs || []; d.logs.forEach(l => { if (l.vs){ const pid = 'p'+Math.random().toString(36).slice(2,9); l.people = [{id:pid, name:l.vs}]; l.type = l.type || 'amount'; l.entries.forEach(e => { if (e.vs != null && e.vs !== ''){ e.others = Object.assign({}, e.others, {[pid]:e.vs}); } delete e.vs; }); delete l.vs; } if (!l.type) l.type = 'progress'; l.people = l.people || []; }); d.dates = d.dates || []; d.dreams = d.dreams || [];
+  try{ const r = localStorage.getItem(KEY); if (r){ const d = Object.assign(blank(), JSON.parse(r)); d.profile = Object.assign(blank().profile, d.profile); d.f1 = Object.assign({seasons:{},gps:[]}, d.f1); d.map = Object.assign({factions:[],tiles:{}}, d.map); d.money = Object.assign({sessions:[]}, d.money); d.salah = d.salah || {}; d.amal = Object.assign({lvl:1, off:{}, custom:[], log:{}}, d.amal); d.time = Object.assign({acts:[], log:{}, live:null}, d.time); d.logs = d.logs || []; d.logs.forEach(l => { if (l.vs){ const pid = 'p'+Math.random().toString(36).slice(2,9); l.people = [{id:pid, name:l.vs}]; l.type = l.type || 'amount'; l.entries.forEach(e => { if (e.vs != null && e.vs !== ''){ e.others = Object.assign({}, e.others, {[pid]:e.vs}); } delete e.vs; }); delete l.vs; } if (!l.type) l.type = 'progress'; l.people = l.people || []; }); d.dates = d.dates || []; d.dreams = d.dreams || [];
     if (d.dreams.length){ const TL = {sweet:'Sweet',scary:'Scary',weird:'Weird',funny:'Funny',sad:'Sad',lucid:'Lucid',recurring:'Recurring',hazy:'Hazy',clear:'Clear',vivid:'Vivid'};
       d.logs.push({id:'dl'+Math.random().toString(36).slice(2,9), title:'Dreams', type:'diary', theme:'dream', tags:['Sweet','Scary','Weird','Funny','Sad','Lucid','Recurring','Hazy','Clear','Vivid'], people:[], start:d.dreams.map(x => x.date).sort()[0], entries:d.dreams.map(x => ({id:x.id, date:x.date, at:x.at||'', title:x.title||'', text:x.text||'', star:!!x.star, tags:(x.types||[]).concat(x.clarity ? [x.clarity] : []).map(t => TL[t] || t), val:'', others:{}}))});
       d.dreams = []; } d.dateOff = d.dateOff || {}; d.moon = d.moon || {}; d.moonSnooze = d.moonSnooze || {}; if (d.showDaily == null) d.showDaily = false; d.about = Object.assign({accent:'pink', photo:null, note:'', fields:[], boxes:[]}, d.about);
@@ -1566,6 +1657,12 @@ function renderHome(){
 
   h += datesCard(t, true);
 
+  if (S.time && (S.time.live || Object.keys(S.time.log||{}).length)){ tmInit(); const es = tmDayE(t), D = tmAgg(t, t).days[t] || {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0}, last = es.length ? tmMin(es[es.length-1].e) : null, gapM = last != null ? tmNowM() - last : null;
+    h += `<section class="paper tmhome"><h2>Time today <button class="link" data-act="tmGo">Open</button></h2>${tmLiveBar(true)}${tmStrip(es, tmNowM())}
+      <div class="tmq">${['good','ok','waste'].map(q => `<span style="--c:var(--${TQ[q][1]})"><i></i>${TQ[q][0]} <b>${tmDur(D[q])}</b></span>`).join('')}<span class="tmscr">▣ <b>${tmDur(D.scr)}</b></span></div>
+      ${S.time.live ? '' : `<div class="tmbtns" style="margin:10px 0 0">${gapM != null && gapM >= 15 ? `<button class="pbtn small" data-act="tmFillLast">Fill ${tmDur(gapM)} since ${tmClock(tmHM(last))}</button>` : `<button class="pbtn small" data-act="tmLog">+ Log time</button>`}<button class="pbtn small ghost" data-act="tmStart">▶ Start</button></div>`}</section>`; }
+  if (Object.keys(S.amal.log||{}).length){ const a = amScore(t), g = amNowG(), gx = amItems(t).filter(x => x.g === g), left = gx.filter(x => amDoneU(x,t) < amUnits(x)).length, gn = (AM_G.find(z => z[0] === g)||[])[1];
+    h += `<button class="paper amhome" data-act="amGo"><span class="amring sm" style="--p:${a.pct}"><b>${a.pct}%</b></span><span><b>Amal today</b><small>${a.done} of ${a.tot} done${gn && gx.length ? ', '+gn+': '+(left ? left+'টা বাকি' : 'সব শেষ ✓') : ''}</small></span><em>Open</em></button>`; }
   { const dl = dlActive().filter(o => o.st.k === 'open' || o.st.n <= 30).slice(0, 5);
     if (dl.length) h += `<section class="paper"><h2>Deadlines <button class="link" data-act="dlGo">All</button></h2>${dl.map(o => { const u = dlUrg(o.st); return `<button class="dlh ${u} dl-${o.st.k}" data-act="dlGo"><span><b>${esc(o.x.title)}</b><small>${o.st.k === 'soon' ? 'Opens '+dlFmt(o.x.opens)+(o.x.due ? ', closes '+dlFmt(o.x.due) : '') : o.x.due ? 'Closes '+dlFmt(o.x.due) : 'Open, no last date yet'}</small></span><em>${dlBadgeTxt(o.st)}</em></button>`; }).join('')}</section>`; }
   h += `<section class="paper"><h2>Habits</h2>${habitChips(t, true)}</section>`;
@@ -2283,6 +2380,253 @@ const mfSync = () => { if (!MF) return; const a = $('mfName'), b = $('mfDose'), 
 const mfDefFrom = x => { const t = todayKey(); return Object.values(x.mark||{}).some(v => Object.keys(v).length) && t > x.start ? t : x.start; };
 const medCur = () => S.meds.find(y => y.id === view.medId);
 const medHasMarks = (x, m, day) => Object.entries(x.mark||{}).some(([d, o]) => (!day || d === day) && Object.keys(o).some(k => k.startsWith(m.id+'|')));
+
+/* ---- Amal ---- */
+const AM_G = [['after','প্রতি ফরজের পর','৫ ওয়াক্তেই'],['fajr','ফজর',''],['zuhr','যোহর',''],['asr','আসর',''],['maghrib','মাগরিব',''],['isha','এশা',''],['sleep','ঘুমের আগে',''],['day','সারাদিন','যেকোনো সময়'],['fri','শুধু শুক্রবার','']];
+const AM_W = [['f','ফ','Fajr'],['z','য','Zohr'],['a','আ','Asr'],['m','মা','Maghrib'],['i','এ','Isha']];
+const QUL3 = [['সূরা ইখলাস',3],['সূরা ফালাক',3],['সূরা নাস',3]], TASB = [['সুবহানাল্লাহ',33],['আলহামদুলিল্লাহ',33],['আল্লাহু আকবার',34]];
+const AMAL = [
+ {id:'a1',g:'after',p:1,t:'আস্তাগফিরুল্লাহ ৩ বার, তারপর আল্লাহুম্মা আনতাস সালাম',d:'আল্লাহুম্মা আনতাস সালাম, ওয়া মিনকাস সালাম, তাবারাকতা ইয়া যাল জালালি ওয়াল ইকরাম',f:'রাসূল ﷺ প্রতি নামাজের সালামের পর এটা করতেন (মুসলিম)',n:[['আস্তাগফিরুল্লাহ',3]]},
+ {id:'a2',g:'after',p:1,t:'আয়াতুল কুরসী ১ বার',f:'জান্নাতে যেতে শুধু মৃত্যু বাধা থাকে (নাসাঈ)'},
+ {id:'a3',g:'after',p:2,t:'সুবহানাল্লাহ ৩৩, আলহামদুলিল্লাহ ৩৩, আল্লাহু আকবার ৩৪',f:'গুনাহ সমুদ্রের ফেনার সমান হলেও মাফ (মুসলিম)',n:TASB},
+ {id:'a4',g:'after',p:2,t:'সূরা ইখলাস, ফালাক, নাস ১ বার করে',d:'ফজর ও মাগরিবে ৩ বার করে',f:'রাসূল ﷺ প্রতি নামাজের পর পড়তে বলেছেন (আবু দাউদ)'},
+ {id:'a5',g:'after',p:3,t:'আল্লাহুম্মা আইন্নি আলা যিকরিকা...',d:'আল্লাহুম্মা আইন্নি আলা যিকরিকা ওয়া শুকরিকা ওয়া হুসনি ইবাদাতিক',f:'রাসূল ﷺ মুয়ায (রা) কে প্রতি নামাজের পর পড়তে শিখিয়েছেন (আবু দাউদ, নাসাঈ)'},
+ {id:'f1',g:'fajr',p:1,t:'ফজরের ২ রাকাত সুন্নত',d:'ফরজের আগে',f:'দুনিয়া ও দুনিয়ার সবকিছুর চেয়ে উত্তম (মুসলিম)'},
+ {id:'f2',g:'fajr',p:1,t:'সূরা ইখলাস, ফালাক, নাস ৩ বার করে',f:'সব কিছু থেকে যথেষ্ট (আবু দাউদ, তিরমিযী)',n:QUL3},
+ {id:'f3',g:'fajr',p:1,t:'কুরআন তিলাওয়াত',d:'অন্তত ১ পৃষ্ঠা বা ১০ মিনিট',f:'প্রতি হরফে ১০ নেকি (তিরমিযী), ফজরের তিলাওয়াতে ফেরেশতারা উপস্থিত (সূরা ইসরা ৭৮)'},
+ {id:'f4',g:'fajr',p:2,t:'ইশরাক ২ রাকাত',d:'জায়নামাজে বসে জিকির করে সূর্য ওঠার পর',f:'পূর্ণ হজ ও উমরার সওয়াব (তিরমিযী, হাসান)। শর্ত: ফজর জামাতে পড়া'},
+ {id:'f5',g:'fajr',p:2,t:'সুবহানাল্লাহি ওয়া বিহামদিহি ১০০ বার',f:'গুনাহ সমুদ্রের ফেনার সমান হলেও মাফ (বুখারী, মুসলিম)',n:[['সুবহানাল্লাহি ওয়া বিহামদিহি',100]]},
+ {id:'f6',g:'fajr',p:2,t:'লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু... ১০ বার',d:'লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়ালাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর',f:'৪ জন গোলাম মুক্ত করার সওয়াব (মুসলিম), শয়তান থেকে হেফাজত (তিরমিযী)',n:[['লা ইলাহা ইল্লাল্লাহু...',10]]},
+ {id:'f7',g:'fajr',p:2,t:'সায়্যিদুল ইস্তিগফার ১ বার',f:'সকালে বিশ্বাসের সাথে পড়ে ওই দিন মারা গেলে জান্নাতী (বুখারী)'},
+ {id:'f8',g:'fajr',p:2,t:'বিসমিল্লাহিল্লাযী লা ইয়াদুররু... ৩ বার',d:'বিসমিল্লাহিল্লাযী লা ইয়াদুররু মাআসমিহি শাইউন ফিল আরদি ওয়ালা ফিস সামাই ওয়া হুয়াস সামীউল আলীম',f:'কোনো কিছু তার ক্ষতি করতে পারবে না (আবু দাউদ, তিরমিযী)',n:[['বিসমিল্লাহিল্লাযী...',3]]},
+ {id:'f9',g:'fajr',p:3,t:'আল্লাহুম্মা ইন্নি আসআলুকা ইলমান নাফিয়া...',d:'আল্লাহুম্মা ইন্নি আসআলুকা ইলমান নাফিয়া, ওয়া রিযকান তাইয়্যিবা, ওয়া আমালাম মুতাকাব্বালা',f:'রাসূল ﷺ ফজরের সালামের পর পড়তেন (ইবনে মাজাহ)'},
+ {id:'f10',g:'fajr',p:3,t:'দরুদ শরীফ ১০ বার',f:'প্রতি দরুদে আল্লাহর ১০টি রহমত (মুসলিম)',n:[['দরুদ',10]]},
+ {id:'f11',g:'fajr',p:3,w:1,t:'সূরা হাশরের শেষ ৩ আয়াত (৫৯:২২-২৪)',d:'আগে ৩ বার আউযুবিল্লাহিস সামীইল আলীম...',f:'৭০ হাজার ফেরেশতার দোয়া, শহীদের মর্যাদা (তিরমিযী)। সনদ দুর্বল, নিশ্চিত ফজিলত ধরা যাবে না'},
+ {id:'f12',g:'fajr',p:3,w:1,t:'সূরা ইয়াসীন',f:'প্রচলিত বিশেষ ফজিলতগুলোর সনদ নিয়ে আপত্তি আছে। সাধারণ তিলাওয়াত হিসেবে সওয়াব আছে'},
+ {id:'z1',g:'zuhr',p:1,t:'ফরজের আগে ৪ ও পরে ২ রাকাত সুন্নত',f:'১২ রাকাত সুন্নত মুয়াক্কাদা নিয়মিত পড়লে জান্নাতে ঘর (মুসলিম)'},
+ {id:'z2',g:'zuhr',p:3,t:'ফরজের পর আরও ২ রাকাত নফল',d:'পরের ২ রাকাতসহ মোট ৪ রাকাত',f:'যোহরের আগে ও পরে ৪ রাকাত নিয়মিত পড়লে জাহান্নামের আগুন হারাম (আবু দাউদ, তিরমিযী)'},
+ {id:'s1',g:'asr',p:3,t:'ফরজের আগে ৪ রাকাত সুন্নত',f:'আল্লাহ তার প্রতি রহম করুন (আবু দাউদ, তিরমিযী, হাসান)'},
+ {id:'s2',g:'asr',p:2,t:'সুবহানাল্লাহি ওয়া বিহামদিহি ১০০ বার',d:'সন্ধ্যার জিকির শুরু',f:'সকাল-সন্ধ্যা ১০০ বার পড়লে কিয়ামতে এর চেয়ে ভালো আমল কেউ আনতে পারবে না (মুসলিম)',n:[['সুবহানাল্লাহি ওয়া বিহামদিহি',100]]},
+ {id:'s3',g:'asr',p:3,t:'কুরআন তিলাওয়াত (সামান্য)'},
+ {id:'m1',g:'maghrib',p:1,t:'ফরজের পর ২ রাকাত সুন্নত',d:'১২ রাকাত সুন্নতের অংশ'},
+ {id:'m2',g:'maghrib',p:1,t:'সূরা ইখলাস, ফালাক, নাস ৩ বার করে',d:'সন্ধ্যার আমল',f:'সকাল-সন্ধ্যা পড়লে সব কিছু থেকে যথেষ্ট (আবু দাউদ, তিরমিযী)',n:QUL3},
+ {id:'m3',g:'maghrib',p:2,t:'লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু... ১০ বার',f:'ফজরের মতোই (তিরমিযী)',n:[['লা ইলাহা ইল্লাল্লাহু...',10]]},
+ {id:'m4',g:'maghrib',p:2,t:'সায়্যিদুল ইস্তিগফার ১ বার',f:'সন্ধ্যায় বিশ্বাসের সাথে পড়ে ওই রাতে মারা গেলে জান্নাতী (বুখারী)'},
+ {id:'m5',g:'maghrib',p:2,t:'বিসমিল্লাহিল্লাযী লা ইয়াদুররু... ৩ বার',f:'সকাল-সন্ধ্যা পড়লে হঠাৎ কোনো বিপদ আসে না (আবু দাউদ, তিরমিযী)',n:[['বিসমিল্লাহিল্লাযী...',3]]},
+ {id:'m6',g:'maghrib',p:3,w:1,t:'সূরা হাশরের শেষ ৩ আয়াত',f:'সকালের মতোই, সনদ দুর্বল'},
+ {id:'m7',g:'maghrib',p:3,w:1,t:'আউওয়াবীন: ৬ রাকাত নফল',f:'১২ বছরের ইবাদতের সমান বলে বর্ণিত (তিরমিযী)। সনদ দুর্বল'},
+ {id:'i1',g:'isha',p:1,t:'ফরজের পর ২ রাকাত সুন্নত',d:'১২ রাকাত সুন্নতের অংশ'},
+ {id:'i2',g:'isha',p:1,t:'বিতর (৩ রাকাত)',f:'আল্লাহ তোমাদের জন্য একটি বাড়তি নামাজ দিয়েছেন (আবু দাউদ, তিরমিযী)। হানাফি মতে ওয়াজিব'},
+ {id:'i3',g:'isha',p:3,t:'ফরজের পর ২ রাকাত নফল'},
+ {id:'b1',g:'sleep',p:1,t:'আয়াতুল কুরসী',f:'সকাল পর্যন্ত আল্লাহর পক্ষ থেকে রক্ষক থাকে, শয়তান কাছে আসে না (বুখারী)'},
+ {id:'b2',g:'sleep',p:1,t:'সূরা বাকারার শেষ ২ আয়াত',d:'আমানার রাসূলু...',f:'রাতের জন্য যথেষ্ট (বুখারী, মুসলিম)'},
+ {id:'b3',g:'sleep',p:1,t:'ইখলাস, ফালাক, নাস পড়ে হাতে ফুঁ দিয়ে শরীরে মোছা',d:'৩ বার',f:'রাসূল ﷺ প্রতি রাতে এটা করতেন (বুখারী)',n:[['বার',3]]},
+ {id:'b4',g:'sleep',p:2,t:'সূরা মুলক',f:'কবরের আযাব থেকে রক্ষা করে ও ক্ষমা না পাওয়া পর্যন্ত সুপারিশ করে (তিরমিযী, হাসান)'},
+ {id:'b5',g:'sleep',p:2,t:'তাসবিহে ফাতিমা',d:'সুবহানাল্লাহ ৩৩, আলহামদুলিল্লাহ ৩৩, আল্লাহু আকবার ৩৪',f:'খাদেম পাওয়ার চেয়েও উত্তম (বুখারী, মুসলিম)',n:TASB},
+ {id:'b6',g:'sleep',p:2,t:'ঘুমের দোয়া',d:'বিসমিকা আল্লাহুম্মা আমুতু ওয়া আহইয়া',f:'রাসূল ﷺ এর প্রতিদিনের সুন্নত (বুখারী)'},
+ {id:'b7',g:'sleep',p:3,t:'ওযু করে ঘুমানো',f:'রাসূল ﷺ এর নির্দেশ (বুখারী, মুসলিম)'},
+ {id:'d1',g:'day',p:1,t:'কুরআন তিলাওয়াত অর্থসহ',f:'প্রতি হরফে ১০ নেকি, কিয়ামতে সুপারিশকারী (মুসলিম, তিরমিযী)'},
+ {id:'d2',g:'day',p:2,t:'সালাতুদ দুহা ২ রাকাত',d:'সূর্য উঠে কিছুক্ষণ পর থেকে যোহরের আগ পর্যন্ত',f:'শরীরের প্রতিটি জোড়ার সদকার জন্য যথেষ্ট (মুসলিম)'},
+ {id:'d3',g:'day',p:3,t:'তাহাজ্জুদ',d:'শেষ রাতে',f:'ফরজের পর সবচেয়ে উত্তম নামাজ (মুসলিম), আল্লাহ শেষ রাতে নিচের আসমানে নেমে ডাকেন (বুখারী, মুসলিম)'},
+ {id:'d4',g:'day',p:3,t:'তাহিয়্যাতুল ওযু ২ রাকাত',d:'ওযুর পর',f:'জান্নাতে বিলাল (রা) এর পায়ের আওয়াজ শোনা গিয়েছিল (বুখারী, মুসলিম)'},
+ {id:'d5',g:'day',p:3,t:'সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আযীম',f:'মুখে হালকা, দাঁড়িপাল্লায় ভারী, রহমানের কাছে প্রিয় (বুখারী, মুসলিম)'},
+ {id:'d6',g:'day',p:3,t:'বেশি করে ইস্তিগফার ও দরুদ'},
+ {id:'d7',g:'day',p:3,t:'দৈনিক কিছু সদকা',d:'অল্প হলেও',f:'সদকা গুনাহ মুছে দেয় (তিরমিযী)'},
+ {id:'j1',g:'fri',p:2,t:'সূরা কাহফ',f:'দুই শুক্রবারের মাঝে নূর (হাকিম, আলেমদের মতে গ্রহণযোগ্য)'},
+ {id:'j2',g:'fri',p:2,t:'বেশি করে দরুদ',f:'রাসূল ﷺ শুক্রবারে বেশি দরুদ পড়তে বলেছেন (আবু দাউদ)'},
+ {id:'j3',g:'fri',p:2,t:'গোসল, সুগন্ধি, আগে মসজিদে যাওয়া',f:'আগে যাওয়ার সওয়াব ক্রমে বেশি (বুখারী, মুসলিম)'}];
+const amAll = () => AMAL.concat((S.amal.custom||[]).map(c => Object.assign({mine:1}, c, {n: +c.cnt > 1 ? [[c.t, +c.cnt]] : null})));
+const isFri = k => parse(k).getDay() === 5;
+const amItems = (k, all) => amAll().filter(x => (all || (x.p <= S.amal.lvl && !S.amal.off[x.id])) && (x.g !== 'fri' || isFri(k)));
+const amDayLog = k => (S.amal.log||{})[k] || {};
+const amUnits = x => x.g === 'after' ? 5 : 1;
+const amDoneU = (x, k) => { const v = amDayLog(k)[x.id]; return x.g === 'after' ? (v && typeof v === 'object' ? AM_W.filter(w => v[w[0]]).length : 0) : v ? 1 : 0; };
+function amScore(k){ let tot = 0, done = 0, core = true, coreN = 0; amItems(k).forEach(x => { const u = amUnits(x), d = amDoneU(x, k); tot += u; done += d; if (x.p === 1){ coreN++; if (d < u) core = false; } }); return {tot, done, pct: tot ? Math.round(done/tot*100) : 0, core: coreN > 0 && core}; }
+function amStreak(){ let k = todayKey(); if (!amScore(k).core) k = addDays(k, -1); let n = 0; while (n < 2000 && amScore(k).core){ n++; k = addDays(k, -1); } return n; }
+function amNowG(){ try { const now = new Date(), T = prayerTimes(now);
+  if (now < T.fajr) return 'sleep'; if (now < T.dhuhr) return 'fajr'; if (now < T.asr) return 'zuhr'; if (now < T.maghrib) return 'asr'; if (now < T.isha) return 'maghrib'; return now.getHours() >= 22 ? 'sleep' : 'isha'; } catch(e){ return ''; } }
+const amNowW = () => ({fajr:'f', zuhr:'z', asr:'a', maghrib:'m', isha:'i'})[amNowG()] || 'f';
+function amRow(x, k, edit){
+  const lg = amDayLog(k), v = lg[x.id], aft = x.g === 'after', du = amDoneU(x, k), done = du >= amUnits(x), off = !!S.amal.off[x.id], hidden = x.p > S.amal.lvl, open = EXP.has('am'+x.id);
+  const tag = `<span class="amp p${x.p}">${x.p === 1 ? 'Core' : x.p === 2 ? 'More' : 'Extra'}</span>`;
+  const body = `<div class="amb"><b>${esc(x.t)}</b>${x.d ? `<span class="amd">${esc(x.d)}</span>` : ''}
+    <span class="ammeta">${tag}${x.w ? '<em class="amw">সনদ দুর্বল</em>' : ''}${x.f ? `<button class="link" data-act="amInfo" data-id="${x.id}">${open ? 'ফজিলত লুকাও' : 'ফজিলত'}</button>` : ''}${x.mine ? '<em class="ammine">mine</em>' : ''}</span>
+    ${x.f && open ? `<p class="amfz">${esc(x.f)}</p>` : ''}</div>`;
+  if (edit) return `<div class="am ed ${off || hidden ? 'off' : ''}">${body}<span class="amedb">${hidden ? '<small>not in level</small>' : `<button class="chip ${off?'':'on'}" data-act="amOff" data-id="${x.id}">${off ? 'Off' : 'On'}</button>`}${x.mine ? `<button class="link" data-act="amDelMine" data-id="${x.id}">Delete</button>` : ''}</span></div>`;
+  const fut = k > todayKey();
+  return `<div class="am ${done ? 'on' : ''} ${aft ? 'aft' : ''}">${aft ? '' : `<button class="amck" data-act="amTick" data-id="${x.id}" ${fut?'disabled':''} aria-label="Done">${done ? '✓' : ''}</button>`}${body}
+    ${x.n ? `<button class="amcnt" data-act="amCount" data-id="${x.id}" ${fut?'disabled':''}>${x.n.length > 1 ? x.n.map(z => z[1]).join('/') : '×'+x.n[0][1]}<small>count</small></button>` : ''}
+    ${aft ? `<div class="amw5">${AM_W.map(([w, b, n]) => `<button class="${v && v[w] ? 'on' : ''}" data-act="amFard" data-id="${x.id}" data-w="${w}" title="${n}" ${fut?'disabled':''}>${b}</button>`).join('')}</div>` : ''}</div>`;
+}
+function renderAmal(){
+  const t = todayKey(), k = view.amDay || t, sc = amScore(k), st = amStreak(), lvl = S.amal.lvl, edit = !!view.amEdit, nowG = k === t ? amNowG() : '';
+  const its = edit ? amAll() : amItems(k), cnt = p => amAll().filter(x => x.p <= p && x.g !== 'fri').length;
+  let h = `<section class="paper full amtop"><div class="amring" style="--p:${sc.pct}"><b>${sc.pct}%</b></div><div class="amtx"><b>${k === t ? 'আজকের আমল' : parse(k).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}</b><span>${sc.done} of ${sc.tot} done</span><span>${sc.core ? '✓ All Core done' : 'Core not finished yet'}</span><span>Core streak <b>${st}</b> day${st===1?'':'s'}</span></div></section>`;
+  const days = [...Array(28)].map((_,i) => addDays(t, i-27));
+  h += `<div class="amheat full">${days.map(d => { const p = amScore(d).pct; return `<button class="${d===k?'on':''}" style="--a:${p/100}" data-act="amDay" data-v="${d}" title="${shortDay(d)} ${p}%"><span>${parse(d).getDate()}</span></button>`; }).join('')}</div>`;
+  h += `<div class="seg full amlvl">${[[1,'Core'],[2,'+ More'],[3,'Everything']].map(([v,n]) => `<button class="${lvl===v?'on':''}" data-act="amLvl" data-v="${v}">${n}<small>${cnt(v)}</small></button>`).join('')}</div>
+    <p class="muted amhint">${lvl === 1 ? 'শুরু করো ছোট দিয়ে। Core নিয়মিত হলে + More চালু করো।' : lvl === 2 ? 'Core আর More। দুর্বল সনদের আমলগুলো Everything এ আছে।' : 'সব আমল। সনদ দুর্বল গুলো আলাদা করে চিহ্ন দেওয়া।'}</p>
+    <div class="row" style="margin:0 0 14px">${k !== t ? `<button class="pbtn ghost small" data-act="amDay" data-v="${t}">Back to today</button>` : ''}<button class="pbtn ghost small" data-act="amEditT">${edit ? 'Done editing' : 'Edit list'}</button>${edit ? `<button class="pbtn small" data-act="amNew">+ My own amal</button>` : ''}</div>`;
+  AM_G.forEach(([g, n, sub]) => { const xs = its.filter(x => x.g === g); if (!xs.length) return; const du = xs.reduce((a,x) => a + amDoneU(x,k), 0), tu = xs.reduce((a,x) => a + amUnits(x), 0);
+    h += `<section class="paper full amsec ${g === nowG ? 'now' : ''}"><h2><span>${n}${sub ? ` <small>${sub}</small>` : ''}${g === nowG ? ' <em class="amnow">এখন</em>' : ''}</span>${edit ? '' : `<span class="amsc ${du >= tu ? 'full' : ''}">${du}/${tu}</span>`}</h2>${xs.map(x => amRow(x, k, edit)).join('')}</section>`; });
+  if (!edit && S.amal.lvl < 3) h += `<p class="muted" style="text-align:center;font-size:12px">${amAll().filter(x => x.p > S.amal.lvl).length} more amal are hidden by level. Tap + More or Everything to add them.</p>`;
+  return h;
+}
+let TB = null;
+function tbDraw(){
+  const x = amAll().find(y => y.id === TB.id), ph = x.n[TB.ph] || x.n[x.n.length-1], fin = TB.ph >= x.n.length;
+  openSheet(`<h3 class="tbh">${esc(x.t)}</h3>${x.g === 'after' ? `<div class="chips tbw">${AM_W.map(([w,b,n]) => `<button class="chip ${TB.w===w?'on':''}" data-act="tbW" data-v="${w}">${n}</button>`).join('')}</div>` : ''}
+    ${x.n.length > 1 ? `<div class="tbph">${x.n.map((z,i) => `<span class="${i < TB.ph ? 'ok' : i === TB.ph ? 'on' : ''}">${esc(z[0])} ${z[1]}</span>`).join('')}</div>` : ''}
+    <button class="tbtap ${fin ? 'fin' : ''}" data-act="tbTap" style="--p:${fin ? 1 : TB.c/ph[1]}"><b>${fin ? '✓' : TB.c}</b><span>${fin ? 'সম্পন্ন, মাশাআল্লাহ' : esc(ph[0])+' · '+ph[1]}</span></button>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:12px">${fin ? '' : 'Tap the circle every time you say it.'}</p>
+    <div class="row"><button class="pbtn ghost" data-act="tbReset">Reset</button><button class="pbtn" data-act="closeSheet">${fin ? 'Close' : 'Close'}</button></div>`);
+}
+function amMark(id, k, w, val){ const L = S.amal.log = S.amal.log || {}, d = L[k] = L[k] || {};
+  if (w){ const o = d[id] && typeof d[id] === 'object' ? d[id] : {}; if (val === undefined) val = !o[w]; if (val) o[w] = 1; else delete o[w]; d[id] = o; }
+  else { if (val === undefined) val = !d[id]; if (val) d[id] = 1; else delete d[id]; }
+  save(); }
+
+/* ---- Time ---- */
+const TQ = {good:['Good','mint'], ok:['Neutral','yellow'], waste:['Waste','cherry']};
+const tmMin = t => { const [h,m] = String(t).split(':').map(Number); return h*60 + (m||0); };
+const tmHM = n => pad(Math.floor(n/60))+':'+pad(n%60);
+const tmDur = n => { n = Math.max(0, Math.round(n)); const h = Math.floor(n/60), m = n%60; return h ? h+'h'+(m ? ' '+m+'m' : '') : m+'m'; };
+const tmClock = t => t === '24:00' ? '12:00 AM' : fmtT(t);
+const tmNowM = () => { const n = new Date(); return n.getHours()*60 + n.getMinutes(); };
+const TM_SEED = [['Sleep','Sleep','ok'],['Study','Study','good'],['Class or coaching','Study','good'],['Online course','Study','good',1],['Salah','Deen','good'],['Quran','Deen','good'],['Eating','Daily life','ok'],['Getting ready','Daily life','ok'],['Chores','Daily life','ok'],['Travel','Travel','ok'],
+  ['Exercise','Health','good'],['Walk or cycling','Health','good'],['YouTube','Entertainment','waste',1],['Movies and series','Entertainment','waste',1],['Games','Entertainment','waste',1],['Social media','Entertainment','waste',1],['Phone scrolling','Entertainment','waste',1],
+  ['Chat and calls','Social','ok',1],['Family time','Social','good'],['Hobby project','Projects','good'],['Doing nothing','Rest','waste']];
+function tmInit(){ const T = S.time = S.time || {acts:[], log:{}, live:null}; T.acts = T.acts || []; T.log = T.log || {};
+  if (!T.seeded && !T.acts.length){ T.acts = TM_SEED.map(([n,c,q,sc], i) => ({id:'ts'+i, name:n, cat:c, q, sc:!!sc, uses:0})); T.seeded = 1; } return T; }
+const tmAct = id => (S.time.acts||[]).find(a => a.id === id);
+const tmA = id => { const a = tmAct(id) || {name:'Deleted', cat:'Other', q:'ok', sc:false}; return TQ[a.q] ? a : Object.assign({}, a, {q:'ok'}); };
+const tmCol = cat => FOLDER_C[hash(cat||'Other') % FOLDER_C.length];
+const tmDayE = k => ((S.time && S.time.log[k]) || []).slice().sort((a,b) => a.s.localeCompare(b.s));
+const tmMins = e => tmMin(e.e) - tmMin(e.s);
+function tmAgg(from, to){
+  const A = {}, C = {}, Q = {good:0, ok:0, waste:0}, scr = {good:0, ok:0, waste:0}, days = {}, hours = [...Array(24)].map(() => ({good:0, ok:0, waste:0}));
+  let tot = 0, nd = 0; const L = (S.time && S.time.log) || {};
+  Object.keys(L).forEach(k => { if (k < from || k > to || !(L[k]||[]).length) return; nd++; const D = days[k] = {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0};
+    L[k].forEach(e => { const a = tmA(e.a), m = tmMins(e); if (m <= 0) return; tot += m; A[e.a] = (A[e.a]||0) + m; C[a.cat] = (C[a.cat]||0) + m; Q[a.q] += m; D[a.q] += m; D.tot += m;
+      if (a.sc){ scr[a.q] += m; D.scr += m; if (a.q === 'waste') D.scrw += m; }
+      let x = tmMin(e.s); const en = tmMin(e.e); while (x < en){ const h = Math.min(23, Math.floor(x/60)), nx = Math.min(en, (h+1)*60); hours[h][a.q] += nx - x; x = nx; } }); });
+  return {A, C, Q, scr, days, hours, tot, nd};
+}
+function tmLiveBar(home){ const L = S.time && S.time.live; if (!L) return ''; const a = tmA(L.a);
+  return `<div class="tmlive ${home ? 'home' : ''}" style="--c:var(--${tmCol(a.cat)})"><span class="tmdot"></span><span class="tmlt"><b>${esc(a.name)}</b><small>since ${new Date(L.start).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}, <span data-since="${L.start}">${tmDur((Date.now() - new Date(L.start))/60000)}</span></small></span><button class="pbtn small" data-act="tmStop">■ Stop</button></div>`; }
+function tmStrip(es, endM){
+  return `<div class="tmbar">${es.map(e => { const a = tmA(e.a), s0 = tmMin(e.s), m = tmMins(e); return `<i style="left:${s0/14.4}%;width:${m/14.4}%;--c:var(--${tmCol(a.cat)})" title="${esc(a.name)}"></i>`; }).join('')}${endM < 1440 ? `<b class="tmnow" style="left:${endM/14.4}%"></b>` : ''}</div>`; }
+function renderTime(){
+  tmInit(); const tab = view.tmTab || 'day';
+  let h = roomHead('Time') + tmLiveBar() + `<div class="ptabs full">${[['day','Day'],['stats','Stats'],['acts','Activities']].map(([v,n]) => `<button class="${tab===v?'on':''}" data-act="tmTab" data-v="${v}">${n}</button>`).join('')}</div>`;
+  return h + (tab === 'stats' ? renderTmStats() : tab === 'acts' ? renderTmActs() : renderTmDay());
+}
+function renderTmDay(){
+  const t = todayKey(), k = view.tmDay && view.tmDay <= t ? view.tmDay : t, es = tmDayE(k), isT = k === t, endM = isT ? tmNowM() : 1440;
+  const D = tmAgg(k, k).days[k] || {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0}, unt = Math.max(0, endM - D.tot);
+  let h = `<div class="tmnav"><button class="arrow" data-act="tmShift" data-v="-1" aria-label="Previous day">‹</button><b>${isT ? 'Today' : parse(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</b>${isT ? '<span class="tmsp"></span>' : `<button class="arrow" data-act="tmShift" data-v="1" aria-label="Next day">›</button>`}</div>`;
+  h += `<div class="tmbtns"><button class="pbtn" data-act="tmLog">+ Log time</button>${isT && !S.time.live ? `<button class="pbtn ghost" data-act="tmStart">▶ Start timer</button>` : ''}${!isT ? `<button class="pbtn ghost" data-act="tmShift" data-v="0">Today</button>` : ''}</div>`;
+  h += `<section class="paper full tmsum">${tmStrip(es, endM)}<div class="tmticks"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div>
+    <div class="tmq">${['good','ok','waste'].map(q => `<span style="--c:var(--${TQ[q][1]})"><i></i>${TQ[q][0]} <b>${tmDur(D[q])}</b></span>`).join('')}</div>
+    <div class="tmq"><span class="tmscr">▣ Screen <b>${tmDur(D.scr)}</b>${D.scrw ? `, ${tmDur(D.scrw)} of it waste` : ''}</span></div>
+    <p class="muted" style="margin:8px 0 0;font-size:12px">Tracked ${tmDur(D.tot)}${unt >= 5 ? `, not tracked ${tmDur(unt)}${isT ? ' so far' : ''}` : ''}</p></section>`;
+  const gap = (a, b) => `<button class="tmgap" data-act="tmFill" data-s="${tmHM(a)}" data-e="${tmHM(b)}"><span>${tmClock(tmHM(a))} to ${tmClock(tmHM(b))}</span><b>Not tracked, ${tmDur(b-a)}</b><em>+ Fill</em></button>`;
+  const blk = e => { const a = tmA(e.a), m = tmMins(e);
+    return `<button class="tmblk" style="--c:var(--${tmCol(a.cat)});min-height:${Math.max(54, Math.min(300, Math.round(m*0.45)))}px" data-act="tmEdit" data-id="${e.id}"><span class="tmtm">${tmClock(e.s)}<small>${tmClock(e.e)}</small></span>
+      <span class="tmbd"><b>${esc(a.name)}</b><small>${esc(a.cat)} · <i class="tq ${a.q}">${TQ[a.q][0]}</i>${a.sc ? ' · ▣ screen' : ''}</small>${e.note ? `<small class="tmnote">${esc(e.note)}</small>` : ''}</span><span class="tmdr">${tmDur(m)}</span></button>`; };
+  let cur = 0; const rows = [];
+  es.forEach(e => { const s0 = tmMin(e.s); if (s0 - cur >= 5) rows.push(gap(cur, Math.min(s0, endM))); rows.push(blk(e)); cur = Math.max(cur, tmMin(e.e)); });
+  if (endM - cur >= 5) rows.push(gap(cur, endM));
+  h += `<section class="paper full tmtl">${rows.join('')}</section>`;
+  if (!Object.keys(S.time.log).length) h += `<p class="muted" style="text-align:center;font-size:13px">Log after each session, every few hours, or once at night. Tap a “Not tracked” gap to fill it fast.</p>`;
+  return h;
+}
+function tmBars(days, ag, mode){
+  const cols = days.map(k => { const D = ag.days[k] || {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0}; return {k, D, v: mode === 'scr' ? D.scr : D.tot}; });
+  const max = Math.max(60, ...cols.map(c => c.v)), H = 110, px = m => Math.round(m/max*H), t = todayKey();
+  const seg = (m, c) => m > 0 ? `<i style="height:${Math.max(2, px(m))}px;background:var(--${c})"></i>` : '';
+  return `<div class="wkscroll"><div class="tmbars" style="min-width:${days.length*30}px;grid-template-columns:repeat(${days.length},minmax(0,1fr))">${cols.map(c => {
+      const d = parse(c.k), st = mode === 'scr' ? seg(c.D.scr - c.D.scrw, 'blue') + seg(c.D.scrw, 'cherry') : seg(c.D.waste, 'cherry') + seg(c.D.ok, 'yellow') + seg(c.D.good, 'mint');
+      return `<button class="tmbc ${c.k===t?'on':''}" data-act="tmGoDay" data-v="${c.k}"><em>${c.v ? (c.v >= 60 ? Math.round(c.v/6)/10 : '<1') : ''}</em><span class="tmst">${st}</span><small>${d.getDate() === 1 || c.k === days[0] ? d.toLocaleDateString('en-GB',{month:'short'}) : d.toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2)}<br><b>${d.getDate()}</b></small></button>`; }).join('')}</div></div>
+    <div class="tmleg">${mode === 'scr' ? '<span style="--c:var(--blue)"><i></i>Other screen</span><span style="--c:var(--cherry)"><i></i>Waste screen</span>' : ['good','ok','waste'].map(q => `<span style="--c:var(--${TQ[q][1]})"><i></i>${TQ[q][0]}</span>`).join('')}<span>hours a day</span></div>`;
+}
+function renderTmStats(){
+  const t = todayKey(), r = view.tmR || 'week', first = Object.keys(S.time.log).filter(k => S.time.log[k].length).sort()[0] || t;
+  const from = r === 'week' ? addDays(t, -6) : r === 'month' ? addDays(t, -29) : first, ag = tmAgg(from, t), mode = view.tmMode || 'q';
+  let h = `<div class="chips full" style="margin-bottom:14px">${[['week','7 days'],['month','30 days'],['all','All time']].map(([v,n]) => `<button class="chip ${r===v?'on':''}" data-act="tmR" data-v="${v}">${n}</button>`).join('')}</div>`;
+  if (!ag.tot) return h + `<section class="paper full"><div class="empty">Nothing logged in this range yet.</div></section>`;
+  const nd = ag.nd, avg = m => tmDur(m/nd), pct = m => Math.round(m/ag.tot*100), scrT = ag.scr.good + ag.scr.ok + ag.scr.waste;
+  h += `<section class="paper full"><h2>Where it went <span class="muted">${nd} day${nd>1?'s':''} logged</span></h2>
+    <div class="tmqbar">${['good','ok','waste'].map(q => ag.Q[q] ? `<i style="flex:${ag.Q[q]};background:var(--${TQ[q][1]})"></i>` : '').join('')}</div>
+    <div class="tmqrows">${['good','ok','waste'].map(q => `<div><span style="--c:var(--${TQ[q][1]})"><i></i>${TQ[q][0]}</span><b>${pct(ag.Q[q])}%</b><small>${avg(ag.Q[q])} a day</small></div>`).join('')}</div>
+    <p class="muted" style="margin:10px 0 0;font-size:12.5px">Tracked ${avg(ag.tot)} a day on average.</p></section>`;
+  h += `<section class="paper full"><h2>▣ Screen time</h2><div class="tmbig"><b>${avg(scrT)}</b><span>a day on screens</span></div>
+    ${scrT ? `<div class="tmqbar">${['good','ok','waste'].map(q => ag.scr[q] ? `<i style="flex:${ag.scr[q]};background:var(--${TQ[q][1]})"></i>` : '').join('')}</div>
+    <div class="tmqrows">${['good','ok','waste'].map(q => `<div><span style="--c:var(--${TQ[q][1]})"><i></i>${TQ[q][0]}</span><b>${Math.round(ag.scr[q]/scrT*100)}%</b><small>${avg(ag.scr[q])} a day</small></div>`).join('')}</div>` : '<p class="muted" style="margin:0">No screen activities logged.</p>'}</section>`;
+  const days = []; for (let k = from, n = 0; k <= t && n < 800; k = addDays(k, 1), n++) days.push(k);
+  h += `<section class="paper full"><h2>Day by day <span class="segm sm"><button class="chip ${mode==='q'?'on':''}" data-act="tmMode" data-v="q">All</button><button class="chip ${mode==='scr'?'on':''}" data-act="tmMode" data-v="scr">Screen</button></span></h2>${tmBars(days, ag, mode)}</section>`;
+  const hmax = Math.max(1, ...ag.hours.map(x => x.good + x.ok + x.waste));
+  h += `<section class="paper full"><h2>Hour by hour</h2><p class="muted" style="margin:-4px 0 10px;font-size:12.5px">What usually fills each hour of your day.</p><div class="tmhrs">${ag.hours.map((x,i) => `<div title="${i}:00">${['waste','ok','good'].map(q => x[q] ? `<i style="height:${Math.round(x[q]/hmax*90)}px;background:var(--${TQ[q][1]})"></i>` : '').join('')}</div>`).join('')}</div><div class="tmticks hrs"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></section>`;
+  const cats = Object.entries(ag.C).sort((a,b) => b[1]-a[1]), cmax = cats[0][1];
+  h += `<section class="paper full"><h2>By category</h2>${cats.map(([c, m]) => { const open = view.tmCat === c, acts = Object.entries(ag.A).filter(([id]) => tmA(id).cat === c).sort((a,b) => b[1]-a[1]);
+      return `<button class="tmrow" data-act="tmCat" data-v="${esc(c)}"><span class="tmrn"><i style="background:var(--${tmCol(c)})"></i>${esc(c)}<small>${open ? '▾' : '▸'}</small></span><span class="tmrt"><b>${tmDur(m)}</b><small>${avg(m)}/day</small></span><span class="tmrb"><i style="width:${Math.round(m/cmax*100)}%;background:var(--${tmCol(c)})"></i></span></button>
+        ${open ? `<div class="tmsub">${acts.map(([id, mm]) => { const a = tmA(id); return `<div><span>${esc(a.name)} <i class="tq ${a.q}">${TQ[a.q][0]}</i>${a.sc ? ' ▣' : ''}</span><b>${tmDur(mm)}</b></div>`; }).join('')}</div>` : ''}`; }).join('')}</section>`;
+  const acts = Object.entries(ag.A).sort((a,b) => b[1]-a[1]), all = view.tmAllA, show = all ? acts : acts.slice(0, 10), amax = acts[0][1];
+  h += `<section class="paper full"><h2>By activity</h2>${show.map(([id, m]) => { const a = tmA(id); return `<div class="tmrow"><span class="tmrn"><i style="background:var(--${TQ[a.q][1]})"></i>${esc(a.name)}${a.sc ? ' <small>▣</small>' : ''}</span><span class="tmrt"><b>${tmDur(m)}</b><small>${avg(m)}/day</small></span><span class="tmrb"><i style="width:${Math.round(m/amax*100)}%;background:var(--${TQ[a.q][1]})"></i></span></div>`; }).join('')}
+    ${acts.length > 10 ? `<button class="link" data-act="tmAllA">${all ? 'Show less' : 'See all '+acts.length}</button>` : ''}</section>`;
+  return h;
+}
+function renderTmActs(){
+  const life = tmAgg('0000-00-00', '9999-99-99'), cats = [...new Set(S.time.acts.map(a => a.cat || 'Other'))].sort();
+  let h = `<div class="tmbtns"><button class="pbtn" data-act="tmActNew">+ New activity</button></div><p class="muted" style="margin:0 0 12px;font-size:12.5px">Each activity has a category, a type (Good, Neutral, Waste) and whether it is screen time. Change them any time, old logs follow.</p>`;
+  cats.forEach(c => { const xs = S.time.acts.filter(a => (a.cat || 'Other') === c).sort((a,b) => (b.uses||0) - (a.uses||0));
+    h += `<section class="paper full"><h2><span><i class="tmcd" style="background:var(--${tmCol(c)})"></i>${esc(c)}</span></h2>${xs.map(a => `<button class="tmact" data-act="tmActEdit" data-id="${a.id}"><span><b>${esc(a.name)}</b><small><i class="tq ${TQ[a.q] ? a.q : 'ok'}">${(TQ[a.q]||TQ.ok)[0]}</i>${a.sc ? ' · ▣ screen' : ''}</small></span><span class="tmau">${life.A[a.id] ? tmDur(life.A[a.id]) : 'not used'}</span></button>`).join('')}</section>`; });
+  return h;
+}
+let TF = null;
+function tfChips(){
+  const q = (TF.q||'').trim().toLowerCase(); let L = S.time.acts.slice().sort((a,b) => (b.uses||0) - (a.uses||0) || a.name.localeCompare(b.name));
+  if (q) L = L.filter(a => a.name.toLowerCase().includes(q) || (a.cat||'').toLowerCase().includes(q));
+  const show = q || TF.all ? L : L.slice(0, 8), exact = q && S.time.acts.some(a => a.name.toLowerCase() === q);
+  return show.map(a => `<button class="tmchip ${TF.a===a.id?'on':''}" style="--c:var(--${tmCol(a.cat)})" data-act="tfPick" data-id="${a.id}"><i></i>${esc(a.name)}</button>`).join('')
+    + (!q && !TF.all && L.length > 8 ? `<button class="tmchip more" data-act="tfAll">See all ${L.length}</button>` : '')
+    + (q && !exact ? `<button class="tmchip new" data-act="tfNewAct">+ New “${esc(TF.q.trim())}”</button>` : '')
+    + (q && !show.length && exact ? '' : '');
+}
+function tfInfo(){ if (!TF.s || !TF.e) return ''; const a = tmMin(TF.s), b = tmMin(TF.e === '00:00' ? '24:00' : TF.e); if (b === a) return 'Start and end are the same.';
+  return b > a ? tmDur(b - a) : tmDur(1440 - a + b)+', goes past midnight (saved on both days)'; }
+function tfSync(){ if (!TF) return; const g = id => $(id) ? $(id).value : null; let v;
+  if ((v = g('tfS')) != null) TF.s = v; if ((v = g('tfE')) != null) TF.e = v; if ((v = g('tfNote')) != null) TF.note = v; if ((v = g('tfQ')) != null) TF.q = v;
+  if (TF.na){ if ((v = g('naName')) != null) TF.na.name = v; if ((v = g('naCatIn')) != null && v.trim()) TF.na.cat = v.trim(); } }
+function tfDraw(){
+  const a = TF.a && tmAct(TF.a), na = TF.na, start = TF.mode === 'start';
+  const title = start ? 'Start a timer' : TF.id ? 'Edit time' : 'Log time', sub = start ? 'Pick what you are doing now.' : parse(TF.d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
+  if (na){ const cats = [...new Set(S.time.acts.map(x => x.cat).filter(Boolean))].sort();
+    return openSheet(`<h3>New activity</h3><label for="naName">Name</label><input class="field" id="naName" value="${esc(na.name)}" autocomplete="off">
+      <label>Category</label><div class="chips">${cats.map(c => `<button class="chip ${na.cat===c?'on':''}" data-act="naCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <input class="field" id="naCatIn" placeholder="or type a new category" value="${na.cat && !cats.includes(na.cat) ? esc(na.cat) : ''}" style="margin-top:8px" autocomplete="off">
+      <label>Type</label><div class="seg" style="margin-bottom:8px">${Object.entries(TQ).map(([q,[n]]) => `<button class="${na.q===q?'on':''}" data-act="naQ" data-v="${q}">${n}</button>`).join('')}</div>
+      <label>Screen time?</label><div class="seg">${[['1','Yes, on a screen'],['','No']].map(([v,n]) => `<button class="${!!na.sc === !!v ? 'on' : ''}" data-act="naSc" data-v="${v}">${n}</button>`).join('')}</div>
+      <div class="row"><button class="pbtn ghost" data-act="naBack">Back</button><button class="pbtn" data-act="naSave">Create</button></div>`); }
+  openSheet(`<h3>${title}</h3><p class="muted" style="margin:-2px 0 8px">${sub}</p>
+    <label>${start ? 'Doing' : 'What did you do'}</label>
+    ${a ? `<div class="tmsel" style="--c:var(--${tmCol(a.cat)})"><i></i><span><b>${esc(a.name)}</b><small>${esc(a.cat)} · ${TQ[a.q] ? TQ[a.q][0] : 'Neutral'}${a.sc ? ' · ▣ screen' : ''}</small></span><button class="link" data-act="tfChange">Change</button></div>`
+      : `<input class="field" id="tfQ" placeholder="Search, or type something new" value="${esc(TF.q||'')}" autocomplete="off"><div class="tmchips" id="tfChips">${tfChips()}</div>`}
+    ${start ? '' : `<div class="mfgrid" style="margin-top:12px"><label>From<input type="time" class="field" id="tfS" value="${TF.s||''}"></label><label>To<input type="time" class="field" id="tfE" value="${TF.e||''}"></label></div>
+      <div class="chips tmdur">${[15,30,60,120].map(m => `<button class="chip" data-act="tfDur" data-v="${m}">${m < 60 ? m+' min' : m/60+' h'}</button>`).join('')}${TF.d === todayKey() ? `<button class="chip" data-act="tfNow">Until now</button>` : ''}</div>
+      <p class="muted" id="tfInfo" style="margin:6px 0 0;font-size:12.5px">${tfInfo()}</p>
+      <textarea class="field" id="tfNote" rows="2" placeholder="Note (optional)" style="margin-top:8px">${esc(TF.note||'')}</textarea>`}
+    <div class="row">${TF.id ? `<button class="pbtn danger" data-act="tfDel">Delete</button>` : ''}<button class="pbtn ghost" data-act="closeSheet">Cancel</button><button class="pbtn" data-act="${start ? 'tfGo' : 'tfSave'}">${start ? '▶ Start' : 'Save'}</button></div>`);
+}
+function tmPut(d, s, e, a, note, keepId){
+  const es = (S.time.log[d] = S.time.log[d] || []), a0 = tmMin(s), b0 = tmMin(e), hit = es.find(x => x.id !== keepId && tmMin(x.s) < b0 && tmMin(x.e) > a0);
+  return {hit, add: () => es.push({id: keepId || uid(), a, s, e, note: note || ''})};
+}
+function tmSplit(d, s, e){ const a = tmMin(s), b = tmMin(e === '00:00' ? '24:00' : e); if (b > a) return [[d, s, b === 1440 ? '24:00' : e]]; return [[d, s, '24:00']].concat(b > 0 ? [[addDays(d, 1), '00:00', e]] : []); }
+function tmStopLive(){ const L = S.time.live; if (!L) return 0; const st = new Date(L.start), now = new Date(); S.time.live = null; if (now - st < 60000) return 0;
+  const k0 = keyOf(st), k1 = keyOf(now), s0 = tmHM(st.getHours()*60 + st.getMinutes()), e1 = tmHM(now.getHours()*60 + now.getMinutes());
+  const parts = []; if (k0 === k1){ if (e1 > s0) parts.push([k0, s0, e1]); } else { parts.push([k0, s0, '24:00']); for (let k = addDays(k0, 1), n = 0; k < k1 && n < 7; k = addDays(k, 1), n++) parts.push([k, '00:00', '24:00']); if (e1 !== '00:00') parts.push([k1, '00:00', e1]); }
+  let m = 0; parts.forEach(([d, s, e]) => { const r = tmPut(d, s, e, L.a); if (!r.hit){ r.add(); m += tmMin(e) - tmMin(s); } }); return m; }
 function roomTile(room, name, sub, colors){
   const pat = [1,0,1,1,1,1,0,1,0];
   return `<button class="room" data-act="go" data-tab="more" data-room="${room}"><span class="ico">${pat.map((p,i) => `<i class="${p?'':'o'}" style="--c:var(--${colors[i%colors.length]})"></i>`).join('')}</span><b>${name}</b><span>${sub}</span></button>`;
@@ -2293,11 +2637,12 @@ function renderMore(){
   if (view.room === 'jar') return renderJar();
   if (view.room === 'save') return renderSave();
   if (view.room === 'money') return renderMoney();
-  if (view.room === 'salah') return renderSalah();
+  if (view.room === 'salah') return view.ibTab === 'amal' ? roomHead('Ibadah') + ibTabs() + renderAmal() : renderSalah();
   if (view.room === 'dates') return renderDates();
   if (view.room === 'board') return renderBoard();
   if (view.room === 'settings') return renderSettings();
   if (view.room === 'meds') return renderMeds();
+  if (view.room === 'time') return renderTime();
   const gps = S.f1.gps.filter(g => g.season === view.season).length;
   const cur = S.board.filter(n => n.col === 1).length;
   return `<div class="rooms">
@@ -2305,10 +2650,11 @@ function renderMore(){
     ${roomTile('about','About Me', S.profile.name ? esc(S.profile.name) : 'Your page', ['lilac','pink'])}
     ${roomTile('jar','Mood Jar', S.jar.length+' notes', ['blue','mint','yellow'])}
     ${roomTile('dates','Dates', (() => { const u = upcomingDates(todayKey(), 30); return u.length ? dateLabel(u[0]).replace(/<[^>]+>/g,'').slice(0,26)+', '+(dayDiff(u[0].k, todayKey()) === 0 ? 'today' : 'in '+dayDiff(u[0].k, todayKey())+'d') : 'Birthdays & more'; })(), ['pink','yellow'])}
-    ${roomTile('salah','Salah', (() => { const n = salahStreak(); return n ? n+' day streak' : salahCount(todayKey())+' of 5 today'; })(), ['teal','mint'])}
+    ${roomTile('salah','Ibadah', (() => { const n = salahStreak(), a = amScore(todayKey()); return (n ? n+' day streak' : salahCount(todayKey())+'/5 salah')+', amal '+a.done+'/'+a.tot; })(), ['teal','mint'])}
     ${roomTile('money','Money', (() => { const a = activeSessions(); return a.length === 1 ? taka(moneyLeft(a[0]))+' left' : a.length ? a.length+' sessions running' : 'Track a session'; })(), ['lime','mint','yellow'])}
     ${roomTile('save','Savings', S.savings.length ? S.savings.length+' challenge'+(S.savings.length>1?'s':'') : 'Save in circles', ['mint','lime'])}
     ${roomTile('board','Task Board', cur ? cur+' in progress' : 'Big long tasks', ['yellow','peach','lime'])}
+    ${roomTile('time','Time', (() => { const D = tmAgg(todayKey(), todayKey()).days[todayKey()]; return S.time && S.time.live ? '▶ running now' : D ? 'Today '+tmDur(D.tot)+' tracked' : 'Where does it go?'; })(), ['blue','cherry','mint'])}
     ${roomTile('meds','Medicine', (() => { const a = (S.meds||[]).filter(x => !x.ended); if (!a.length) return 'Doctor’s courses'; const ds = []; a.forEach(x => medDoses(x, todayKey()).forEach(d => ds.push(medMk(x, todayKey(), d.k)))); return ds.length ? ds.filter(Boolean).length+' of '+ds.length+' today' : a.length+' running'; })(), ['teal','pink','mint'])}
     ${roomTile('settings','Settings', 'Backup, sync, theme', ['slate'])}
   </div><p class="muted" style="text-align:center;margin-top:22px">Built by Mi Robo</p>`;
@@ -2733,11 +3079,12 @@ function salahScore(r, label){
   const c = pctCol(r.pct);
   return `<div class="sscore"><div class="sring" style="--p:${r.pct};--c:var(--${c})"><b>${r.pct}%</b></div><div class="sstx"><b>${label}</b><span>${r.done} of ${r.total} prayers</span><span>${r.perfect} perfect day${r.perfect===1?'':'s'} of ${r.days}</span></div></div>`;
 }
+const ibTabs = () => `<div class="ptabs full"><button class="${view.ibTab !== 'amal' ? 'on' : ''}" data-act="ibTab" data-v="salah">Salah</button><button class="${view.ibTab === 'amal' ? 'on' : ''}" data-act="ibTab" data-v="amal">Amal &amp; Zikr</button></div>`;
 function renderSalah(){
   const d = view.sday || todayKey(), t = todayKey(), day = salahDay(d), past = d < t, tab = view.stab || 'today';
   const st = salahStreak();
   maybeGeo();
-  let h = roomHead('Salah');
+  let h = roomHead('Ibadah') + ibTabs();
   h += `<div class="seg full">${[['today','Today'],['month','Month'],['year','Year']].map(([k,n]) => `<button class="${tab===k?'on':''}" data-act="sTab" data-v="${k}">${n}</button>`).join('')}</div>`;
   if (tab === 'today'){
     h += prayerCard();
@@ -3079,6 +3426,69 @@ const A = {
   logEnd(){ const l = S.logs.find(x => x.id === view.logId); ask('End “'+l.title+'”?', () => { l.ended = todayKey(); save(); window.scrollTo(0,0); toast('Journey saved'); }, 'End session', 'It moves to Finished with a summary. You can continue it any time.'); return false; },
   logResume(){ const l = S.logs.find(x => x.id === view.logId); delete l.ended; save(); },
   dTab(b){ view.dTab = b.dataset.v; },
+  ibTab(b){ view.ibTab = b.dataset.v; },
+  tmTab(b){ view.tmTab = b.dataset.v; },
+  tmFillLast(){ const t = todayKey(), es = tmDayE(t); TF = {mode:'log', d:t, a:'', q:'', all:false, s:es[es.length-1].e, e:tmHM(tmNowM()), note:''}; tfDraw(); return false; },
+  tmShift(b){ const v = +b.dataset.v, t = todayKey(); if (!v){ view.tmDay = null; return; } const k = addDays(view.tmDay || t, v); view.tmDay = k >= t ? null : k; },
+  tmGoDay(b){ view.tmTab = 'day'; view.tmDay = b.dataset.v === todayKey() ? null : b.dataset.v; window.scrollTo(0,0); },
+  tmR(b){ view.tmR = b.dataset.v; },
+  tmMode(b){ view.tmMode = b.dataset.v; },
+  tmCat(b){ view.tmCat = view.tmCat === b.dataset.v ? null : b.dataset.v; },
+  tmAllA(){ view.tmAllA = !view.tmAllA; },
+  tmGo(){ if ($('veil').classList.contains('open')) closeSheet(); view.tab = 'more'; view.room = 'time'; view.tmTab = 'day'; view.tmDay = null; window.scrollTo(0,0); },
+  tmLog(b){ tmInit(); const t = todayKey(), d = (b && b.dataset.d) || view.tmDay || t, es = tmDayE(d), last = es.length ? es[es.length-1].e : null, isT = d === t, now = Math.round(tmNowM()/5)*5;
+    let e = isT ? now : Math.min(1440, (last ? tmMin(last) : 480) + 60), s = last && last !== '24:00' ? tmMin(last) : e - 60; if (s >= e) s = Math.max(0, e - 30);
+    TF = {mode:'log', d, a:'', q:'', all:false, s:tmHM(s), e:tmHM(Math.min(e, 1439)), note:''}; tfDraw(); return false; },
+  tmFill(b){ tmInit(); TF = {mode:'log', d: view.tmDay || todayKey(), a:'', q:'', all:false, s:b.dataset.s, e:b.dataset.e === '24:00' ? '00:00' : b.dataset.e, note:''}; tfDraw(); return false; },
+  tmEdit(b){ const d = view.tmDay || todayKey(), e = (S.time.log[d]||[]).find(x => x.id === b.dataset.id); if (!e) return false;
+    TF = {mode:'log', id:e.id, d, a:e.a, q:'', all:false, s:e.s, e:e.e === '24:00' ? '00:00' : e.e, note:e.note||''}; tfDraw(); return false; },
+  tmStart(){ tmInit(); TF = {mode:'start', d:todayKey(), a:'', q:'', all:false}; tfDraw(); return false; },
+  tmStop(){ const a = S.time.live && tmA(S.time.live.a), m = tmStopLive(); save(); toast(m ? 'Logged '+tmDur(m)+(a ? ' of '+a.name : '') : 'Too short, not logged'); },
+  tfPick(b){ tfSync(); TF.a = b.dataset.id; tfDraw(); return false; },
+  tfAll(){ tfSync(); TF.all = true; const c = $('tfChips'); if (c) c.innerHTML = tfChips(); return false; },
+  tfChange(){ tfSync(); TF.a = ''; tfDraw(); setTimeout(() => { const q = $('tfQ'); if (q) q.focus(); }, 50); return false; },
+  tfNewAct(){ tfSync(); TF.na = {name:TF.q.trim(), cat:'', q:'ok', sc:false}; tfDraw(); return false; },
+  naCat(b){ tfSync(); TF.na.cat = b.dataset.v; if ($('naCatIn')) $('naCatIn').value = ''; tfDraw(); return false; },
+  naQ(b){ tfSync(); TF.na.q = b.dataset.v; tfDraw(); return false; },
+  naSc(b){ tfSync(); TF.na.sc = !!b.dataset.v; tfDraw(); return false; },
+  naBack(){ TF.na = null; tfDraw(); return false; },
+  naSave(){ tfSync(); const na = TF.na, name = (na.name||'').trim(); if (!name){ toast('Give it a name'); return false; }
+    if (S.time.acts.some(x => x.name.toLowerCase() === name.toLowerCase())){ toast('That one already exists'); return false; }
+    const x = {id:'t'+uid(), name, cat: na.cat || 'Other', q: na.q, sc: !!na.sc, uses:0}; S.time.acts.push(x); if (TF.only){ TF = null; closeSheet(); save(); render(); return false; } TF.a = x.id; TF.na = null; TF.q = ''; save(); tfDraw(); return false; },
+  tfDur(b){ tfSync(); if (!TF.s) return false; TF.e = tmHM((tmMin(TF.s) + +b.dataset.v) % 1440); tfDraw(); return false; },
+  tfNow(){ tfSync(); TF.e = tmHM(tmNowM()); tfDraw(); return false; },
+  tfSave(){ tfSync(); if (!TF.a){ toast('Pick what you did'); return false; } if (!TF.s || !TF.e){ toast('Set the times'); return false; } if (TF.s === TF.e){ toast('Start and end are the same'); return false; }
+    const parts = tmSplit(TF.d, TF.s, TF.e), puts = parts.map(([d, s, e], i) => tmPut(d, s, e, TF.a, TF.note, i === 0 ? TF.id : null)), bad = puts.find(p => p.hit);
+    if (bad){ const x = bad.hit, a = tmA(x.a); toast('Overlaps '+a.name+' '+tmClock(x.s)+' to '+tmClock(x.e)); return false; }
+    if (TF.id){ const L = S.time.log[TF.d]; L.splice(L.findIndex(x => x.id === TF.id), 1); } else { const a = tmAct(TF.a); if (a) a.uses = (a.uses||0) + 1; }
+    puts.forEach(p => p.add()); TF = null; closeSheet(); save(); },
+  tfDel(){ const d = TF.d, id = TF.id; ask('Delete this entry?', () => { S.time.log[d] = (S.time.log[d]||[]).filter(x => x.id !== id); TF = null; save(); }, 'Delete'); return false; },
+  tfGo(){ if (!TF.a){ toast('Pick what you are doing'); return false; } if (S.time.live) tmStopLive(); S.time.live = {a:TF.a, start:new Date().toISOString()}; const a = tmAct(TF.a); if (a) a.uses = (a.uses||0) + 1; TF = null; closeSheet(); save(); },
+  tmActNew(){ tmInit(); TF = {mode:'log', d:todayKey(), a:'', q:'', all:false, s:'', e:'', note:'', na:{name:'', cat:'', q:'ok', sc:false}, only:true}; tfDraw(); return false; },
+  tmActEdit(b){ const a = tmAct(b.dataset.id), others = S.time.acts.filter(x => x !== a).sort((x,y) => x.name.localeCompare(y.name)), cats = [...new Set(S.time.acts.map(x => x.cat))].sort();
+    openForm({title:'Edit activity', note:'Categories you have: '+cats.join(', '), fields:[{k:'name',label:'Name',value:a.name},{k:'cat',label:'Category',value:a.cat},{k:'q',label:'Type',type:'select',options:Object.entries(TQ).map(([v,[n]]) => ({v,n})),value:a.q},{k:'sc',label:'Screen time?',type:'select',options:[{v:'1',n:'Yes'},{v:'',n:'No'}],value:a.sc ? '1' : ''},{k:'merge',label:'Merge into (optional, moves all its logs)',type:'select',options:[{v:'',n:'Don’t merge'}].concat(others.map(x => ({v:x.id, n:x.name}))),value:''}],
+      onSave:v => { if (v.merge){ Object.values(S.time.log).forEach(L => L.forEach(e => { if (e.a === a.id) e.a = v.merge; })); const m = tmAct(v.merge); m.uses = (m.uses||0) + (a.uses||0); S.time.acts = S.time.acts.filter(x => x !== a); if (S.time.live && S.time.live.a === a.id) S.time.live.a = v.merge; toast('Merged into '+m.name); return; }
+        if (!v.name) return false; a.name = v.name; a.cat = v.cat || 'Other'; a.q = v.q; a.sc = !!v.sc; },
+      onDelete:() => { const used = Object.values(S.time.log).some(L => L.some(e => e.a === a.id)); if (used){ toast('It has logs. Use Merge instead.'); return; } S.time.acts = S.time.acts.filter(x => x !== a); save(); }}); return false; },
+  amGo(){ view.tab = 'more'; view.room = 'salah'; view.ibTab = 'amal'; view.amDay = null; window.scrollTo(0,0); },
+  amLvl(b){ S.amal.lvl = +b.dataset.v; save(); },
+  amDay(b){ view.amDay = b.dataset.v === todayKey() ? null : b.dataset.v; },
+  amInfo(b){ const k = 'am'+b.dataset.id; EXP.has(k) ? EXP.delete(k) : EXP.add(k); },
+  amTick(b){ amMark(b.dataset.id, view.amDay || todayKey()); },
+  amFard(b){ amMark(b.dataset.id, view.amDay || todayKey(), b.dataset.w); },
+  amEditT(){ view.amEdit = !view.amEdit; },
+  amOff(b){ const o = S.amal.off; if (o[b.dataset.id]) delete o[b.dataset.id]; else o[b.dataset.id] = 1; save(); },
+  amDelMine(b){ ask('Delete this amal?', () => { S.amal.custom = S.amal.custom.filter(c => c.id !== b.dataset.id); save(); }, 'Delete'); return false; },
+  amNew(){ openForm({title:'My own amal', fields:[{k:'t',label:'What',ph:'e.g. A dua or a surah'},{k:'g',label:'When',type:'select',options:AM_G.map(([v,n]) => ({v,n})),value:'day'},{k:'p',label:'Level',type:'select',options:[{v:'1',n:'Core'},{v:'2',n:'More'},{v:'3',n:'Extra'}],value:'1'},{k:'cnt',label:'How many times (optional, adds a counter)',type:'number',ph:'e.g. 100'},{k:'d',label:'Text or note (optional)',type:'textarea',rows:2},{k:'f',label:'Fazilat (optional)',type:'textarea',rows:2}],
+    onSave:v => { if (!v.t) return false; (S.amal.custom = S.amal.custom || []).push({id:'u'+uid(), t:v.t, g:v.g, p:+v.p, cnt:v.cnt ? Math.max(1, Math.round(+v.cnt)) : '', d:v.d, f:v.f}); }}); return false; },
+  amCount(b){ const x = amAll().find(y => y.id === b.dataset.id); TB = {id:x.id, k:view.amDay || todayKey(), ph:0, c:0, w: x.g === 'after' ? amNowW() : ''}; tbDraw(); return false; },
+  tbW(b){ TB.w = b.dataset.v; tbDraw(); return false; },
+  tbReset(){ TB.ph = 0; TB.c = 0; tbDraw(); return false; },
+  tbTap(){ const x = amAll().find(y => y.id === TB.id); if (TB.ph >= x.n.length) return false; TB.c++;
+    if (TB.c >= x.n[TB.ph][1]){ TB.ph++; TB.c = 0; try { navigator.vibrate && navigator.vibrate(TB.ph >= x.n.length ? [80,60,160] : 120); } catch(e){}
+      if (TB.ph >= x.n.length){ amMark(x.id, TB.k, TB.w || null, true); render(); } }
+    else { try { navigator.vibrate && navigator.vibrate(8); } catch(e){} }
+    tbDraw(); return false; },
   dlGo(){ if ($('veil').classList.contains('open')) closeSheet(); view.tab = 'more'; view.room = 'dates'; view.dTab = 'dl'; window.scrollTo(0,0); },
   dlNew(){ dlForm(null); return false; },
   dlEdit(b){ const x = S.deadlines.find(y => y.id === b.dataset.id); if (x) dlForm(x); return false; },
@@ -3330,6 +3740,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q'){ renderSearchResults(); return; }
+  if (e.target.id === 'tfQ' && TF){ TF.q = e.target.value; const c = $('tfChips'); if (c) c.innerHTML = tfChips(); return; }
+  if ((e.target.id === 'tfS' || e.target.id === 'tfE') && TF){ TF[e.target.id === 'tfS' ? 's' : 'e'] = e.target.value; const i = $('tfInfo'); if (i) i.textContent = tfInfo(); return; }
   if (e.target.id === 'mfDays' || e.target.id === 'mfFrom'){ mfSync(); const hn = $('mfHint'); if (hn) hn.textContent = MF.days > 0 && MF.from ? 'Last dose on '+shortDay(addDays(MF.from, MF.days-1))+'.' : 'Leave days empty if it runs for the whole session.'; return; }
   if (e.target.id === 'scrIn'){ view.scrDraft = e.target.value; }
   if (e.target.id === 'scrTitle'){ view.scrTitle = e.target.value; return; }
@@ -3385,12 +3797,13 @@ document.addEventListener('visibilitychange', () => {
   if (todayKey() !== lastToday){ if (view.day === lastToday) view.day = todayKey(); if (view.jday === lastToday) view.jday = todayKey(); lastToday = todayKey(); render(); }
 });
 setInterval(() => { const a = document.activeElement;
-  if (((view.tab === 'more' && view.room === 'salah') || view.tab === 'home') && !$('veil').classList.contains('open') && !(a && a.matches && a.matches('input,textarea,select'))) render(); }, 30000);
+  document.querySelectorAll('[data-since]').forEach(el => { el.textContent = tmDur((Date.now() - new Date(el.dataset.since))/60000); });
+  if (((view.tab === 'more' && (view.room === 'salah' || view.room === 'time')) || view.tab === 'home') && !$('veil').classList.contains('open') && !(a && a.matches && a.matches('input,textarea,select'))) render(); }, 30000);
 setInterval(() => { const t = todayKey(); if (t !== lastToday){ if (view.day === lastToday) view.day = t; if (view.jday === lastToday) view.jday = t; lastToday = t;
   const a = document.activeElement; if (!$('veil').classList.contains('open') && !(a && a.matches && a.matches('input,textarea'))) render(); } }, 20000);
 
 function applyTheme(){ if (S.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', S.theme); }
-const NAV_KEYS = ['tab','room','dTab','medId','j','logId','listId','listEdit','wishEdit','gpId','personId','pTab','moneyId','aboutEdit'];
+const NAV_KEYS = ['tab','room','tmTab','ibTab','dTab','medId','j','logId','listId','listEdit','wishEdit','gpId','personId','pTab','moneyId','aboutEdit'];
 const navSnap = () => { const o = {}; NAV_KEYS.forEach(k => o[k] = view[k] == null ? null : view[k]); return o; };
 const navKey = o => JSON.stringify(o);
 try { const saved = JSON.parse(sessionStorage.getItem('mirobome.view') || 'null'); if (saved) Object.assign(view, saved); } catch(e){}
