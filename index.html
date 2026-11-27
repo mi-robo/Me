@@ -524,6 +524,31 @@ nav.tabs button.on svg .f{fill:var(--accent)}
 .shv button{font-family:var(--pixel);font-size:11px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:1px 7px;cursor:pointer}.shv button.on{background:var(--ink);color:var(--paper)}
 .mcard{display:block;width:100%;text-align:left;color:var(--ink);cursor:pointer;border-left:8px solid var(--teal)}
 .mct{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mct b{font-family:var(--pixel);font-size:17px;font-weight:400}.mct>span{font-size:12px;color:var(--muted);white-space:nowrap}
+.dl{display:flex;gap:10px;align-items:stretch;border:2px solid var(--ink);border-left:8px solid var(--mint);background:var(--paper);margin-top:10px}
+.dl.u7{border-left-color:var(--yellow)}.dl.u3{border-left-color:var(--danger)}.dl.dl-soon{border-left-color:var(--lilac)}.dl.dl-done,.dl.dl-closed{border-left-color:var(--line);opacity:.7}
+.dlmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left;background:none;border:0;padding:10px 0 10px 10px;color:var(--ink);cursor:pointer}
+.dlmain b{font-weight:600;font-size:15px;word-break:break-word}.dl-done .dlmain b{text-decoration:line-through}
+.dld{font-size:12px;color:var(--muted)}.dld i{font-style:normal;margin:0 5px}
+.dln{font-size:12.5px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.dlbar{display:block;height:8px;border:1.5px solid var(--ink);background:var(--empty);margin:4px 0 2px}.dlbar i{display:block;height:100%;background:var(--ink)}
+.u7 .dlbar i{background:var(--yellow)}.u3 .dlbar i{background:var(--danger)}
+.dlside{flex:none;width:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-left:2px dashed var(--line)}
+.dlbig{display:flex;flex-direction:column;align-items:center;line-height:1}.dlbig b{font-family:var(--pixel);font-size:26px;font-weight:400}.dlbig small{font-size:10px;color:var(--muted);margin-top:3px;text-align:center}
+.u3 .dlbig b{color:var(--danger)}
+.dlck{font-family:var(--pixel);font-size:10px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:2px 6px;cursor:pointer}.dlck.on{background:var(--mint);color:#1E2440}
+.dllink{font-size:11px}
+.dlh{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;margin-top:6px;border:2px solid var(--ink);border-left:6px solid var(--mint);background:var(--paper);color:var(--ink);cursor:pointer}
+.dlh.u7{border-left-color:var(--yellow)}.dlh.u3{border-left-color:var(--danger)}.dlh.dl-soon{border-left-color:var(--lilac)}
+.dlh span{min-width:0}.dlh b{display:block;font-weight:600;word-break:break-word}.dlh small{font-size:12px;color:var(--muted)}
+.dlh em{flex:none;font-style:normal;font-family:var(--pixel);font-size:11px;padding:2px 6px;border:1.5px solid var(--ink);background:var(--mint);color:#1E2440}
+.dlh.u7 em{background:var(--yellow)}.dlh.u3 em{background:var(--danger);color:#fff}.dlh.dl-soon em{background:var(--lilac)}
+.journey{position:relative;border-top:6px solid var(--ink)}
+.jstamp{position:absolute;top:12px;right:12px;font-family:var(--pixel);font-size:11px;letter-spacing:1px;color:var(--accent);border:2px solid var(--accent);padding:1px 6px;transform:rotate(4deg)}
+.jt b{display:block;font-family:var(--pixel);font-size:18px;font-weight:400;padding-right:90px}.jt span{font-size:13px;color:var(--muted)}
+.jtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:12px}
+.jtiles div{border:2px solid var(--ink);padding:7px 9px;background:var(--paper);min-width:0}
+.jtiles span{display:block;font-size:11px;color:var(--muted)}.jtiles b{display:block;font-family:var(--pixel);font-size:18px;font-weight:400;word-break:break-word}.jtiles small{font-size:11px;color:var(--muted)}
+.logend{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0 10px}.logend .muted{font-size:12px}
 .mcard .gbar{display:block;margin-top:10px}.mcard>span{display:block}.mcard .mct,.mcard .mcs{display:flex}
 .mcs{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-size:13px;color:var(--muted)}.mcs b{color:var(--ink)}
 .mcwarn{display:inline-block;margin-top:8px;font-size:12px;background:var(--yellow);color:#1E2440;border:1.5px solid var(--ink);padding:1px 7px}
@@ -562,6 +587,7 @@ nav.tabs button.on svg .f{fill:var(--accent)}
 .mtimes.ed{margin-top:10px}.mtimes.ed i{display:flex;align-items:center;gap:6px;font-size:13px;padding:3px 4px 3px 9px}
 .mtimes.ed button{border:0;background:none;color:var(--ink);font-size:16px;line-height:1;cursor:pointer;padding:0 3px}
 .mold{margin-top:6px}
+.mfgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.mfgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px}.mfgrid .field{margin:0}
 .safe{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1.5px dashed var(--line)}
 .safe i{flex:none;width:22px;height:22px;display:grid;place-items:center;font-style:normal;font-family:var(--pixel);font-size:12px;border:2px solid var(--ink);color:#1E2440}
 .safe.ok i{background:var(--mint)}.safe.warn i{background:var(--yellow)}
@@ -967,7 +993,7 @@ const MAP_W = 18, MAP_H = 24;
 function blank(){ return {
   profile:{name:'',birthday:'',from:'',quote:''}, favs:[], tops:[],
   tasks:{}, events:[], habits:[], checks:{}, mood:{},
-  daily:{}, wish:[], lists:[], persona:null, meds:[],
+  daily:{}, wish:[], lists:[], persona:null, meds:[], deadlines:[],
   f1:{seasons:{}, gps:[]}, jar:[], savings:[], money:{sessions:[]}, salah:{}, logs:[], dates:[], dreams:[], dateOff:{}, moon:{}, moonSnooze:{}, quickNote:'', showDaily:false, about:{accent:'pink', photo:null, note:'', fields:[], boxes:[]}, board:[], map:{factions:[], tiles:{}},
   theme:'auto'
 };}
@@ -1378,9 +1404,50 @@ function moonPrompts(){
       <span class="muted">Expected around ${shortDay(calc)}. Tap once it’s announced.</span>
       <div class="chips" style="margin-top:8px"><button class="chip on" data-act="moonSet" data-v="${key}" data-k="${t}">${ram ? 'Starts today' : 'Eid is today'}</button><button class="chip on" data-act="moonSet" data-v="${key}" data-k="${addDays(t,1)}">${ram ? 'Starts tomorrow' : 'Eid is tomorrow'}</button><button class="chip" data-act="moonSnooze" data-v="${key}">Not yet</button></div></div></section>`; }).join('');
 }
+const dlFmt = k => parse(k).toLocaleDateString('en-GB',{day:'numeric',month:'short',year: k.slice(0,4) === todayKey().slice(0,4) ? undefined : 'numeric'});
+function dlState(x, t){ t = t || todayKey();
+  if (x.done) return {k:'done', n:null};
+  if (x.opens && x.opens > t) return {k:'soon', n:dayDiff(x.opens, t)};
+  if (x.due && x.due < t) return {k:'closed', n:dayDiff(t, x.due)};
+  return {k:'open', n: x.due ? dayDiff(x.due, t) : null}; }
+const dlUrg = st => st.k === 'open' && st.n != null ? (st.n <= 3 ? 'u3' : st.n <= 7 ? 'u7' : '') : '';
+const dlBadgeTxt = st => st.k === 'done' ? '✓ Done' : st.k === 'closed' ? 'Closed' : st.k === 'soon' ? (st.n === 1 ? 'Opens tomorrow' : 'Opens in '+st.n+' days') : st.n == null ? 'Open now' : st.n === 0 ? 'Last day today' : st.n === 1 ? '1 day left' : st.n+' days left';
+function dlActive(){ const t = todayKey(); return (S.deadlines||[]).map(x => ({x, st:dlState(x, t)})).filter(o => o.st.k === 'open' || o.st.k === 'soon')
+  .sort((a,b) => (a.st.k === 'open' ? 0 : 1) - (b.st.k === 'open' ? 0 : 1) || (a.st.n == null ? 1e9 : a.st.n) - (b.st.n == null ? 1e9 : b.st.n)); }
+function dlRow(x){
+  const t = todayKey(), st = dlState(x, t), u = dlUrg(st);
+  const big = st.k === 'done' ? '✓' : st.k === 'closed' ? '×' : st.n == null ? '∞' : st.n === 0 ? '!' : st.n, lab = st.k === 'done' ? 'done' : st.k === 'closed' ? 'closed' : st.k === 'soon' ? (st.n === 1 ? 'day to open' : 'days to open') : st.n == null ? 'no last date' : st.n === 0 ? 'last day' : st.n === 1 ? 'day left' : 'days left';
+  const pct = st.k === 'open' && x.opens && x.due && x.due > x.opens ? Math.min(100, Math.max(0, Math.round(dayDiff(t, x.opens) / dayDiff(x.due, x.opens) * 100))) : null;
+  return `<div class="dl dl-${st.k} ${u}"><button class="dlmain" data-act="dlEdit" data-id="${x.id}"><b>${esc(x.title)}</b>
+    <span class="dld">${x.opens ? 'Opens '+dlFmt(x.opens) : ''}${x.opens && x.due ? '<i>→</i>' : ''}${x.due ? 'Closes '+dlFmt(x.due) : (x.opens ? '' : 'No last date yet')}</span>
+    ${pct != null ? `<span class="dlbar"><i style="width:${pct}%"></i></span>` : ''}${x.note ? `<span class="dln">${esc(x.note)}</span>` : ''}</button>
+    <div class="dlside"><span class="dlbig"><b>${big}</b><small>${lab}</small></span>${x.link ? `<a class="dllink" href="${esc(/^https?:\/\//i.test(x.link) ? x.link : 'https://'+x.link)}" target="_blank" rel="noopener">Link ↗</a>` : ''}<button class="dlck ${x.done?'on':''}" data-act="dlDone" data-id="${x.id}">${x.done ? 'Undo' : '✓ Done'}</button></div></div>`;
+}
+function renderDeadlines(){
+  const t = todayKey(), L = (S.deadlines||[]).map(x => ({x, st:dlState(x, t)}));
+  const open = L.filter(o => o.st.k === 'open').sort((a,b) => (a.st.n == null ? 1e9 : a.st.n) - (b.st.n == null ? 1e9 : b.st.n));
+  const soon = L.filter(o => o.st.k === 'soon').sort((a,b) => a.st.n - b.st.n), old = L.filter(o => o.st.k === 'done' || o.st.k === 'closed').sort((a,b) => (b.x.done || b.x.due || '').localeCompare(a.x.done || a.x.due || ''));
+  let h = `<button class="pbtn wide" data-act="dlNew" style="margin-bottom:18px">+ Add a deadline</button>`;
+  if (!L.length) return h + `<section class="paper full"><div class="empty">Applications, forms, fees, anything with a last date. Add when it opens and when it closes, and Home shows how many days are left.</div></section>`;
+  if (open.length) h += `<section class="paper full"><h2>Open now <span class="muted">${open.length}</span></h2>${open.map(o => dlRow(o.x)).join('')}</section>`;
+  if (soon.length) h += `<section class="paper full"><h2>Not open yet <span class="muted">${soon.length}</span></h2>${soon.map(o => dlRow(o.x)).join('')}</section>`;
+  if (old.length) h += `<section class="paper full"><h2>Done and closed <button class="link" data-act="dlOld">${view.dlOld ? 'Hide' : 'Show '+old.length}</button></h2>${view.dlOld ? old.map(o => dlRow(o.x)).join('') : ''}</section>`;
+  return h;
+}
+function dlForm(x){
+  const nw = !x; x = x || {};
+  openForm({title: nw ? 'New deadline' : 'Edit deadline', fields:[{k:'title',label:'What',ph:'e.g. University application',value:x.title||''},
+    {k:'opens',label:'Opens on (empty if already open or not known)',type:'date',value:x.opens||''},{k:'due',label:'Last date (empty if not announced yet)',type:'date',value:x.due||''},
+    {k:'link',label:'Link (optional)',ph:'https://…',value:x.link||''},{k:'note',label:'Note (optional)',type:'textarea',rows:3,ph:'e.g. Fee, documents needed',value:x.note||''}],
+    onSave:v => { if (!v.title){ toast('Write what it is'); return false; } if (v.opens && v.due && v.due < v.opens){ toast('Last date must be after it opens'); return false; }
+      if (nw){ (S.deadlines = S.deadlines || []).push(Object.assign({id:uid(), done:''}, v)); view.dTab = 'dl'; } else Object.assign(x, v); },
+    onDelete: nw ? null : () => { S.deadlines = S.deadlines.filter(y => y !== x); }});
+}
 function renderDates(){
-  const t = todayKey(), all = upcomingDates(t, 364);
-  let h = roomHead('Dates') + `<button class="pbtn wide" data-act="dateNew" style="margin-bottom:18px">+ Add a date</button>`;
+  const t = todayKey(), all = upcomingDates(t, 364), nDl = dlActive().length;
+  const tabs = `<div class="ptabs full"><button class="${view.dTab !== 'dl' ? 'on' : ''}" data-act="dTab" data-v="dates">Dates</button><button class="${view.dTab === 'dl' ? 'on' : ''}" data-act="dTab" data-v="dl">Deadlines${nDl ? ' '+nDl : ''}</button></div>`;
+  if (view.dTab === 'dl') return roomHead('Dates') + tabs + renderDeadlines();
+  let h = roomHead('Dates') + tabs + `<button class="pbtn wide" data-act="dateNew" style="margin-bottom:18px">+ Add a date</button>`;
   const y = +t.slice(0,4), occ = dateOccurrences(y).concat(dateOccurrences(y+1));
   const first = f => occ.filter(o => f(o) && o.k >= t).sort((a,b) => a.k.localeCompare(b.k))[0];
   const calStr = (o, cal) => { const src = o.me ? S.myBday : o.x, c = (src||{})[cal+'Date']; if (!c) return ''; return cal === 'hijri' ? hijriTextO(Object.assign({}, c, {y:hijriOf(o.k).y})) : banglaText(Object.assign({}, c, {y:banglaOf(o.k).y})); };
@@ -1499,6 +1566,8 @@ function renderHome(){
 
   h += datesCard(t, true);
 
+  { const dl = dlActive().filter(o => o.st.k === 'open' || o.st.n <= 30).slice(0, 5);
+    if (dl.length) h += `<section class="paper"><h2>Deadlines <button class="link" data-act="dlGo">All</button></h2>${dl.map(o => { const u = dlUrg(o.st); return `<button class="dlh ${u} dl-${o.st.k}" data-act="dlGo"><span><b>${esc(o.x.title)}</b><small>${o.st.k === 'soon' ? 'Opens '+dlFmt(o.x.opens)+(o.x.due ? ', closes '+dlFmt(o.x.due) : '') : o.x.due ? 'Closes '+dlFmt(o.x.due) : 'Open, no last date yet'}</small></span><em>${dlBadgeTxt(o.st)}</em></button>`; }).join('')}</section>`; }
   h += `<section class="paper"><h2>Habits</h2>${habitChips(t, true)}</section>`;
   { const md = []; (S.meds||[]).filter(x => !x.ended).forEach(x => medDoses(x, t).forEach(o => md.push({x, o}))); md.sort((a,b) => a.o.t.localeCompare(b.o.t));
     if (md.length){ const left = md.filter(r => !medMk(r.x, t, r.o.k)).length;
@@ -1937,13 +2006,14 @@ function compBoard(l){
 function renderLog(l){
   const t = todayKey(), cur = logWeek(l, t), ppl = logPeople(l), comp = (l.people||[]).length > 0, vs = isVs(l), amt = isAmount(l), D = logDeltas(l), g = logGoal(l);
   let h = roomHead(l.title, 'logBack');
-  const last = logLastVal(l);
-  h += `<section class="paper full"><div class="wkhead"><div><b>Week ${cur}</b> <span class="muted">${shortDay(weekRange(l,cur)[0])} to ${shortDay(weekRange(l,cur)[1])}</span></div><span style="display:flex;gap:8px"><button class="pbtn small ghost" data-act="logEdit">Edit log</button><button class="pbtn small" data-act="saveNow">Save</button></span></div>
-    ${!amt && last != null ? `<p style="margin:8px 0 0"><span class="muted">${esc(l.unit||'Now')}</span> <b style="font-family:var(--pixel);font-size:30px">${nf(last)}</b></p>` : ''}
-    ${amt ? amtHero(l) : logChart(l)}
-    <div class="lgpeople">${comp ? `<span class="segm"><button class="chip ${vs?'':'on'}" data-act="logMode" data-v="together">Together</button><button class="chip ${vs?'on':''}" data-act="logMode" data-v="compete">Compete</button></span>` : ''}<span class="muted">${comp ? (vs ? 'Competing with:' : 'Logging with:') : 'Log for someone else too?'}</span>${(l.people||[]).map(p => `<button class="chip" data-act="logPerson" data-id="${p.id}"><i class="pdot" style="background:${pCol(l,p.id)}"></i>${esc(p.name)}</button>`).join('')}<button class="chip" data-act="logPersonAdd">+ Add person</button></div></section>`;
+  const last = logLastVal(l), ended = !!l.ended;
+  if (ended) h += journeyCard(l);
+  h += `<section class="paper full"><div class="wkhead">${ended ? `<div><b>${amt ? 'All days' : 'The whole journey'}</b></div><span style="display:flex;gap:8px"><button class="pbtn small ghost" data-act="logEdit">Edit log</button></span>` : `<div><b>Week ${cur}</b> <span class="muted">${shortDay(weekRange(l,cur)[0])} to ${shortDay(weekRange(l,cur)[1])}</span></div><span style="display:flex;gap:8px"><button class="pbtn small ghost" data-act="logEdit">Edit log</button><button class="pbtn small" data-act="saveNow">Save</button></span>`}</div>
+    ${ended ? '' : !amt && last != null ? `<p style="margin:8px 0 0"><span class="muted">${esc(l.unit||'Now')}</span> <b style="font-family:var(--pixel);font-size:30px">${nf(last)}</b></p>` : ''}
+    ${amt ? (ended ? amtWeek(l) : amtHero(l)) : logChart(l)}
+    ${ended ? '' : `<div class="lgpeople">${comp ? `<span class="segm"><button class="chip ${vs?'':'on'}" data-act="logMode" data-v="together">Together</button><button class="chip ${vs?'on':''}" data-act="logMode" data-v="compete">Compete</button></span>` : ''}<span class="muted">${comp ? (vs ? 'Competing with:' : 'Logging with:') : 'Log for someone else too?'}</span>${(l.people||[]).map(p => `<button class="chip" data-act="logPerson" data-id="${p.id}"><i class="pdot" style="background:${pCol(l,p.id)}"></i>${esc(p.name)}</button>`).join('')}<button class="chip" data-act="logPersonAdd">+ Add person</button></div>`}</section>`;
   if (vs) h += compBoard(l);
-  h += `<section class="paper full"><h2>${amt ? 'Add an amount' : comp ? 'Log a game' : 'New update'}</h2>
+  if (!ended) h += `<section class="paper full"><h2>${amt ? 'Add an amount' : comp ? 'Log a game' : 'New update'}</h2>
     <div class="vsin" style="grid-template-columns:repeat(${Math.min(ppl.length, 3)},minmax(0,1fr))">${ppl.map(p => `<label><span>${comp ? esc(p.name) : esc(l.unit||'Number')}</span><input class="field" id="lgv_${p.id}" inputmode="decimal" placeholder="${esc(l.unit||'')}"></label>`).join('')}</div>
     ${amt ? `<p class="muted" style="margin:6px 0 0">Add each time, like every bottle. The same day adds up.${comp ? ' Fill only whoever you have now.' : ''}</p>` : comp ? `<p class="muted" style="margin:6px 0 0">Rating after this game. Leave someone empty if they didn’t play.</p>` : ''}
     <label class="lbl" for="lgDate">Day</label><input class="field" id="lgDate" type="date" value="${t}">
@@ -1972,7 +2042,22 @@ function renderLog(l){
           <div class="lbody">${comp ? nums : ''}${e.text ? `<span class="tx ${long && !open ? 'clamp' : ''}">${esc(e.text)}</span>` : ''}
             <div class="lacts">${amt && e.at ? `<span class="ltime">${new Date(e.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</span>` : ''}${long ? `<button class="link" data-act="logMore" data-id="${e.id}">${open ? 'See less' : 'See more'}</button>` : ''}<button class="link" data-act="logEntry" data-id="${e.id}">Edit</button></div></div>
           <button class="starbtn ${e.star ? 'on' : ''}" data-act="logStar" data-id="${e.id}" aria-label="${e.star ? 'Unstar' : 'Star for video'}">${e.star ? '★' : '☆'}</button></div>`; }).join('')}</section>`; });
-  return h;
+  return h + logEndRow(l);
+}
+const logEndRow = l => l.ended ? '' : `<div class="logend"><button class="pbtn ghost" data-act="logEnd">End session</button><span class="muted">Reached the goal or done with it? End it and keep the whole journey to look back on.</span></div>`;
+function journeyCard(l){
+  const es = logSorted(l), first = es.length ? es[0].date : l.start, ppl = logPeople(l), comp = (l.people||[]).length > 0, amt = isAmount(l), u = esc(l.unit||'');
+  const days = dayDiff(l.ended, first || l.ended) + 1, active = new Set(es.map(e => e.date)).size, tiles = [];
+  tiles.push(['Days', nf(days), active+' active']); tiles.push([l.type === 'diary' ? 'Entries' : 'Updates', nf(es.length), '']);
+  if (l.type !== 'diary'){
+    if (amt){ const {T, days:dk} = dayTable(l); ppl.forEach(p => { const v = dk.map(k => (T[k][p.id]||{}).v || 0), tot = r2(v.reduce((a,b) => a+b, 0)), lg = v.filter(x => x > 0);
+        tiles.push([comp ? esc(p.name)+' total' : 'Total', nf(tot), u]); if (!comp){ tiles.push(['Avg a day', nf(lg.length ? r2(tot/lg.length) : 0), u]); tiles.push(['Best day', nf(Math.max(0, ...v)), u]); } }); }
+    else ppl.forEach(p => { const v = es.map(e => pVal(e, p.id)).filter(x => x != null); if (!v.length) return; const a = v[0], b = v[v.length-1];
+        tiles.push([comp ? esc(p.name) : 'Start → end', nf(a)+' → '+nf(b), (b-a >= 0 ? '+' : '')+nf(r2(b-a))+' '+u]); if (!comp) tiles.push(['Best', nf(Math.max(...v)), u]); });
+    if (isVs(l)){ const st = compStats(l); if (st.counted) tiles.push(['You won', st.P.me.wins+' of '+st.counted, 'days']); } }
+  return `<section class="paper full journey"><span class="jstamp">FINISHED</span><div class="jt"><b>${esc(l.title)}</b><span>${first ? dlFmt(first) : ''} to ${dlFmt(l.ended)}</span></div>
+    <div class="jtiles">${tiles.map(([a,b,c]) => `<div><span>${a}</span><b>${b}</b>${c ? `<small>${c}</small>` : ''}</div>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="pbtn ghost small" data-act="logResume">Continue this log</button></div></section>`;
 }
 const FOLDER_C = ['yellow','peach','mint','blue','lilac','pink','lime','teal'];
 const growArea = (path, val, ph, cls) => `<textarea class="inline grow ${cls||''}" rows="1" data-b="${path}" placeholder="${esc(ph||'')}">${esc(val)}</textarea>`;
@@ -2043,12 +2128,13 @@ function renderLogsHome(){
   if (view.logId){ const l = S.logs.find(x => x.id === view.logId); if (l) return l.type === 'diary' ? renderDiary(l) : renderLog(l); view.logId = null; }
   const folder = (id, title, sub, ico) => `<button class="folder" style="--c:var(--${FOLDER_C[hash(id) % FOLDER_C.length]})" data-act="logOpen" data-id="${id}"><span class="fi">${ico}</span><b>${esc(title || 'Untitled')}</b><span>${sub}</span></button>`;
   const group = (title, arr, sub) => arr.length ? `<div class="lgroup full">${title}</div><section class="paper full"><div class="folders">${arr.map(l => folder(l.id, l.title, sub(l), logIcon(l))).join('')}</div></section>` : '';
-  const prog = S.logs.filter(l => l.type === 'progress' || !l.type), amt = S.logs.filter(l => l.type === 'amount'), dia = S.logs.filter(l => l.type === 'diary');
+  const live = S.logs.filter(l => !l.ended), done = S.logs.filter(l => l.ended).sort((a,b) => b.ended.localeCompare(a.ended));
+  const prog = live.filter(l => l.type === 'progress' || !l.type), amt = live.filter(l => l.type === 'amount'), dia = live.filter(l => l.type === 'diary');
   const numSub = l => { if (isAmount(l)) return (l.people||[]).length ? (isVs(l) ? 'vs ' : 'with ')+esc(l.people.map(p => p.name).join(', '))+'<br>Today '+nf(dayTot(l,'me',todayKey()))+' '+esc(l.unit||'') : 'Today '+nf(dayTot(l,'me',todayKey()))+' '+esc(l.unit||'')+(logGoal(l) ? ' of '+nf(logGoal(l)) : '')+'<br>'+l.entries.length+' log'+(l.entries.length===1?'':'s');
     if ((l.people||[]).length){ const v = compStats(l); return 'vs '+esc(l.people.map(p => p.name).join(', '))+'<br>'+(v.counted ? 'You won '+v.P.me.wins+' of '+v.counted : 'No days yet'); } const last = logLastVal(l); return 'Week '+logWeek(l, todayKey())+(last != null ? ', '+esc(l.unit||'')+' '+nf(last) : '')+'<br>'+l.entries.length+' update'+(l.entries.length===1?'':'s'); };
   const diaSub = l => { const last = l.entries.map(e => e.date).sort().pop(); return l.entries.length+' entr'+(l.entries.length===1?'y':'ies')+(last ? '<br>last '+shortDay(last) : ''); };
   let h = `<section class="paper full"><h2>Logs <button class="pbtn small" data-act="logNew">+ Log</button></h2><p class="muted" style="margin:0">Progress for levels like a rating, Amount for how much each day, Diary for dated writing like dreams.</p></section>`;
-  h += group('Diary', dia, diaSub) + group('Progress', prog, numSub) + group('Amount', amt, numSub);
+  h += group('Diary', dia, diaSub) + group('Progress', prog, numSub) + group('Amount', amt, numSub) + group('Finished', done, l => { const f = l.entries.map(e => e.date).sort()[0]; return 'Ended '+shortDay(l.ended)+'<br>'+(f ? dayDiff(l.ended, f)+1+' days' : l.entries.length+' updates'); });
   if (!S.logs.length) h += `<section class="paper full"><div class="empty">No logs yet. Tap + Log to start one.</div></section>`;
   return h;
 }
@@ -2060,7 +2146,8 @@ function renderDiary(l){
   const icon = l.theme === 'dream' ? moonSvg : l.theme === 'rose' ? `<span class="dmoon dic">${pxHeart('var(--pink)')}</span>` : `<span class="dmoon dic">${pxStar('var(--yellow)')}</span>`;
   const tagCol = t => FOLDER_C[hash(t) % FOLDER_C.length];
   let h = roomHead(l.title, 'logBack') + `<section class="paper full dreamsky" style="--g1:var(--${th[0]});--g2:var(--${th[1]})">${l.theme === 'dream' ? `<div class="dsk">${'<i></i>'.repeat(9)}</div>` : ''}${icon}<div class="dskt"><b>${esc(l.title)}</b><span>${all.length ? `${all.length} entr${all.length>1?'ies':'y'}, ${month} this month${top ? ', mostly '+esc(top[0].toLowerCase()) : ''}` : 'Nothing written yet.'}</span></div>
-    <span style="display:flex;gap:8px;position:relative"><button class="pbtn ghost small" data-act="logEdit">Edit log</button><button class="pbtn" data-act="diaryNew">+ Write</button></span></section>`;
+    <span style="display:flex;gap:8px;position:relative"><button class="pbtn ghost small" data-act="logEdit">Edit log</button>${l.ended ? '' : `<button class="pbtn" data-act="diaryNew">+ Write</button>`}</span></section>`;
+  if (l.ended) h = roomHead(l.title, 'logBack') + journeyCard(l) + h.slice(roomHead(l.title, 'logBack').length);
   if (all.length) h += `<div class="chips full" style="margin-bottom:14px"><button class="chip ${!f?'on':''}" data-act="dreamF" data-v="">All</button><button class="chip ${f==='star'?'on':''}" data-act="dreamF" data-v="star">★ Favourites</button>${Object.keys(cnt).map(t => `<button class="chip ${f===t?'on':''}" data-act="dreamF" data-v="${esc(t)}">${esc(t)} ${cnt[t]}</button>`).join('')}</div>`;
   let lastM = '';
   list.forEach(d => {
@@ -2073,7 +2160,7 @@ function renderDiary(l){
       <div class="lacts">${long ? `<button class="link" data-act="logMore" data-id="${d.id}">${open ? 'See less' : 'See more'}</button>` : ''}<button class="link" data-act="diaryEdit" data-id="${d.id}">Edit</button></div></section>`;
   });
   if (all.length && !list.length) h += `<section class="paper full"><div class="empty">Nothing with that tag yet.</div></section>`;
-  return h;
+  return h + logEndRow(l);
 }
 function diarySheet(){
   const v = DRF.v, l = DRF.l;
@@ -2173,7 +2260,7 @@ function renderMedSession(x){
       : `<div class="empty">${(x.meds||[]).length ? 'No doses on this day.' : 'Add the medicines the doctor gave you.'}</div>`}</section>`;
   const cur = (x.meds||[]).filter(m => !m.to || m.to >= t), old = (x.meds||[]).filter(m => m.to && m.to < t);
   const mrow = m => `<div class="mrow ${m.to && m.to < t ? 'stopped' : ''}"><div><b>${esc(m.name)}</b>${m.dose || m.food ? `<span>${[m.dose, m.food === 'before' ? 'Before food' : m.food === 'after' ? 'After food' : ''].filter(Boolean).map(esc).join(' · ')}</span>` : ''}
-    <div class="mtimes">${(m.times||[]).map(tt => `<i>${fmtT(tt)}</i>`).join('')}${m.to && m.to < t ? `<em>stopped ${shortDay(m.to)}</em>` : m.from && m.from > x.start ? `<em>from ${shortDay(m.from)}</em>` : ''}</div></div>${m.to && m.to < t ? '' : `<button class="link" data-act="mfEdit" data-m="${m.id}">Edit</button>`}</div>`;
+    <div class="mtimes">${(m.times||[]).map(tt => `<i>${fmtT(tt)}</i>`).join('')}${m.to && m.to < t ? `<em>finished ${shortDay(m.to)}</em>` : `<em>${[m.from && m.from > x.start ? 'from '+shortDay(m.from) : '', m.to ? (m.from && m.from > t ? '' : (dayDiff(m.to, t)+1)+' day'+(dayDiff(m.to, t) ? 's' : '')+' left, ')+'until '+shortDay(m.to) : ''].filter(Boolean).join(', ')}</em>`}</div></div>${m.to && m.to < t ? '' : `<button class="link" data-act="mfEdit" data-m="${m.id}">Edit</button>`}</div>`;
   h += `<section class="paper full"><h2>Medicines <button class="link" data-act="mfNew">+ Add</button></h2>${cur.length ? cur.map(mrow).join('') : '<p class="muted" style="margin:0">None yet.</p>'}${old.length ? `<div class="mold">${old.map(mrow).join('')}</div>` : ''}</section>`;
   h += `<div class="row" style="flex-wrap:wrap"><button class="pbtn ghost" data-act="medEdit">Edit session</button>${x.ended ? `<button class="pbtn ghost" data-act="medResume">Continue session</button>` : `<button class="pbtn" data-act="medEnd">End session</button>`}<button class="pbtn danger" data-act="medDel">Delete</button></div>`;
   return h;
@@ -2184,13 +2271,16 @@ function mfDraw(){
   openSheet(`<h3>${MF.mid ? 'Edit medicine' : 'Add medicine'}</h3>
     <label for="mfName">Name</label><input class="field" id="mfName" placeholder="e.g. Paracetamol 500" value="${esc(MF.name)}" autocomplete="off">
     <label for="mfDose">Dose</label><input class="field" id="mfDose" placeholder="e.g. 1 tablet, 5 ml" value="${esc(MF.dose)}" autocomplete="off">
+    <div class="mfgrid"><label>Starts<input type="date" class="field" id="mfFrom" value="${esc(MF.from||'')}"></label><label>For how many days<input type="number" class="field" id="mfDays" min="1" inputmode="numeric" placeholder="Whole session" value="${esc(MF.days||'')}"></label></div>
+    <p class="muted" id="mfHint" style="margin:4px 0 8px;font-size:12px">${MF.days > 0 && MF.from ? 'Last dose on '+shortDay(addDays(MF.from, MF.days-1))+'.' : 'Leave days empty if it runs for the whole session.'}</p>
     <label>Food</label><div class="seg" style="margin-bottom:6px">${[['','Any time'],['before','Before food'],['after','After food']].map(([v,n]) => `<button class="${MF.food===v?'on':''}" data-act="mfFood" data-v="${v}">${n}</button>`).join('')}</div>
     <label>When to take</label><div class="chips">${P3.map(([tt,n]) => `<button class="chip ${MF.times.includes(tt)?'on':''}" data-act="mfTime" data-v="${tt}">${n} ${fmtT(tt)}</button>`).join('')}</div>
     <div class="scrow"><input type="time" class="field" id="mfT"><button class="pbtn ghost" data-act="mfAddT">+ Other time</button></div>
     ${MF.times.length ? `<div class="mtimes ed">${[...MF.times].sort().map(tt => `<i>${fmtT(tt)}<button data-act="mfDelT" data-v="${tt}" aria-label="Remove">×</button></i>`).join('')}</div>` : '<p class="muted" style="margin:8px 0 0;font-size:13px">Pick at least one time.</p>'}
     <div class="row">${MF.mid ? `<button class="pbtn danger" data-act="mfRemove">Remove</button>` : ''}<button class="pbtn ghost" data-act="closeSheet">Cancel</button><button class="pbtn" data-act="mfSave">Save</button></div>`);
 }
-const mfSync = () => { if (!MF) return; const a = $('mfName'), b = $('mfDose'); if (a) MF.name = a.value; if (b) MF.dose = b.value; };
+const mfSync = () => { if (!MF) return; const a = $('mfName'), b = $('mfDose'), c = $('mfFrom'), d = $('mfDays'); if (a) MF.name = a.value; if (b) MF.dose = b.value; if (c) MF.from = c.value; if (d) MF.days = d.value ? Math.max(1, Math.round(+d.value)) || '' : ''; };
+const mfDefFrom = x => { const t = todayKey(); return Object.values(x.mark||{}).some(v => Object.keys(v).length) && t > x.start ? t : x.start; };
 const medCur = () => S.meds.find(y => y.id === view.medId);
 const medHasMarks = (x, m, day) => Object.entries(x.mark||{}).some(([d, o]) => (!day || d === day) && Object.keys(o).some(k => k.startsWith(m.id+'|')));
 function roomTile(room, name, sub, colors){
@@ -2986,6 +3076,14 @@ const A = {
       onDelete:() => { l.people = l.people.filter(x => x.id !== p.id); l.entries.forEach(e => { if (e.others) delete e.others[p.id]; }); }}); return false; },
   logOpen(b){ view.logId = b.dataset.id; window.scrollTo(0,0); },
   logBack(){ view.logId = null; view.logStar = false; },
+  logEnd(){ const l = S.logs.find(x => x.id === view.logId); ask('End “'+l.title+'”?', () => { l.ended = todayKey(); save(); window.scrollTo(0,0); toast('Journey saved'); }, 'End session', 'It moves to Finished with a summary. You can continue it any time.'); return false; },
+  logResume(){ const l = S.logs.find(x => x.id === view.logId); delete l.ended; save(); },
+  dTab(b){ view.dTab = b.dataset.v; },
+  dlGo(){ if ($('veil').classList.contains('open')) closeSheet(); view.tab = 'more'; view.room = 'dates'; view.dTab = 'dl'; window.scrollTo(0,0); },
+  dlNew(){ dlForm(null); return false; },
+  dlEdit(b){ const x = S.deadlines.find(y => y.id === b.dataset.id); if (x) dlForm(x); return false; },
+  dlDone(b){ const x = S.deadlines.find(y => y.id === b.dataset.id); x.done = x.done ? '' : todayKey(); save(); if (x.done) toast('Done ✓'); },
+  dlOld(){ view.dlOld = !view.dlOld; },
   logMore(b){ const id = b.dataset.id; if (EXP.has(id)) EXP.delete(id); else EXP.add(id); },
   logStar(b){ const l = S.logs.find(x => x.id === view.logId), e = l && l.entries.find(x => x.id === b.dataset.id); if (!e) return false; e.star = !e.star; save(); toast(e.star ? 'Starred for your video' : 'Unstarred'); },
   logStarF(b){ view.logStar = !!b.dataset.v; },
@@ -3119,7 +3217,7 @@ const A = {
     onSave:v => { if (!v.title){ toast('Give it a name'); return false; } const st = v.start || todayKey(), L = MED_LEN.find(z => z[0] === v.len); let end = '';
       if (v.len === 'custom'){ if (!v.end || v.end < st){ toast('Pick an end date after the start'); return false; } end = v.end; } else if (L && L[2]) end = addDays(st, L[2]-1);
       const x = {id:uid(), title:v.title, doctor:v.doctor, start:st, end, ended:'', note:v.note, meds:[], mark:{}}; (S.meds = S.meds || []).push(x); view.medId = x.id; view.medDay = null;
-      setTimeout(() => { MF = {mid:null, name:'', dose:'', food:'', times:[]}; mfDraw(); }, 80); }}); return false; },
+      setTimeout(() => { MF = {mid:null, name:'', dose:'', food:'', times:[], from:x.start, days:''}; mfDraw(); }, 80); }}); return false; },
   medOpen(b){ view.medId = b.dataset.id; view.medDay = null; window.scrollTo(0,0); },
   medBack(){ view.medId = null; window.scrollTo(0,0); },
   medDay(b){ view.medDay = b.dataset.v; },
@@ -3131,18 +3229,18 @@ const A = {
   medEnd(){ const x = medCur(); ask('End this session?', () => { x.ended = x.end && x.end < todayKey() ? x.end : todayKey(); save(); toast('Session ended'); }, 'End session', 'It moves to Past sessions. You can continue it later.'); return false; },
   medResume(){ const x = medCur(); x.ended = ''; save(); },
   medDel(){ const x = medCur(); ask('Delete this session and its history?', () => { S.meds = S.meds.filter(y => y !== x); view.medId = null; save(); }, 'Delete'); return false; },
-  mfNew(){ MF = {mid:null, name:'', dose:'', food:'', times:[]}; mfDraw(); return false; },
-  mfEdit(b){ const m = medCur().meds.find(z => z.id === b.dataset.m); MF = {mid:m.id, name:m.name, dose:m.dose||'', food:m.food||'', times:[...(m.times||[])]}; mfDraw(); return false; },
+  mfNew(){ MF = {mid:null, name:'', dose:'', food:'', times:[], from:mfDefFrom(medCur()), days:''}; mfDraw(); return false; },
+  mfEdit(b){ const m = medCur().meds.find(z => z.id === b.dataset.m); const fr = m.from || medCur().start; MF = {mid:m.id, name:m.name, dose:m.dose||'', food:m.food||'', times:[...(m.times||[])], from:fr, days: m.to ? dayDiff(m.to, fr)+1 : ''}; mfDraw(); return false; },
   mfFood(b){ mfSync(); MF.food = b.dataset.v; mfDraw(); return false; },
   mfTime(b){ mfSync(); const v = b.dataset.v; MF.times = MF.times.includes(v) ? MF.times.filter(z => z !== v) : [...MF.times, v]; mfDraw(); return false; },
   mfAddT(){ mfSync(); const v = ($('mfT').value || '').slice(0,5); if (!v){ toast('Pick a time first'); return false; } if (!MF.times.includes(v)) MF.times.push(v); mfDraw(); return false; },
   mfDelT(b){ mfSync(); MF.times = MF.times.filter(z => z !== b.dataset.v); mfDraw(); return false; },
   mfSave(){ mfSync(); const x = medCur(), name = MF.name.trim(); if (!name){ toast('Write the medicine name'); return false; } if (!MF.times.length){ toast('Pick at least one time'); return false; }
-    const times = [...MF.times].sort(), t = todayKey(), start = t < x.start ? x.start : t;
-    if (!MF.mid) x.meds.push({id:uid(), name, dose:MF.dose.trim(), food:MF.food, times, from: Object.values(x.mark||{}).some(v => Object.keys(v).length) ? start : x.start});
+    const times = [...MF.times].sort(), t = todayKey(), start = t < x.start ? x.start : t, from = MF.from || x.start, to = MF.days ? addDays(from, MF.days - 1) : '';
+    if (!MF.mid) x.meds.push({id:uid(), name, dose:MF.dose.trim(), food:MF.food, times, from, to});
     else { const m = x.meds.find(z => z.id === MF.mid), changed = JSON.stringify(m.times) !== JSON.stringify(times);
-      if (changed && medHasMarks(x, m) && start > (m.from || x.start)){ m.to = addDays(start, -1); x.meds.push({id:uid(), name, dose:MF.dose.trim(), food:MF.food, times, from:start}); }
-      else Object.assign(m, {name, dose:MF.dose.trim(), food:MF.food, times}); }
+      if (changed && medHasMarks(x, m) && start > from){ m.to = addDays(start, -1); x.meds.push({id:uid(), name, dose:MF.dose.trim(), food:MF.food, times, from:start, to: to && to >= start ? to : ''}); }
+      else Object.assign(m, {name, dose:MF.dose.trim(), food:MF.food, times, from, to}); }
     MF = null; closeSheet(); save(); },
   mfRemove(){ mfSync(); const x = medCur(), m = x.meds.find(z => z.id === MF.mid), t = todayKey();
     ask('Remove '+m.name+'?', () => { if (medHasMarks(x, m)){ m.to = medHasMarks(x, m, t) ? t : addDays(t, -1); toast('Stopped. Its history stays.'); } else x.meds = x.meds.filter(z => z !== m); MF = null; save(); }, 'Remove', 'If you already took it, its history is kept and it shows as stopped.'); return false; },
@@ -3232,6 +3330,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q'){ renderSearchResults(); return; }
+  if (e.target.id === 'mfDays' || e.target.id === 'mfFrom'){ mfSync(); const hn = $('mfHint'); if (hn) hn.textContent = MF.days > 0 && MF.from ? 'Last dose on '+shortDay(addDays(MF.from, MF.days-1))+'.' : 'Leave days empty if it runs for the whole session.'; return; }
   if (e.target.id === 'scrIn'){ view.scrDraft = e.target.value; }
   if (e.target.id === 'scrTitle'){ view.scrTitle = e.target.value; return; }
   if (e.target.id === 'scrDate'){ view.scrDate = e.target.value; return; }
@@ -3291,7 +3390,7 @@ setInterval(() => { const t = todayKey(); if (t !== lastToday){ if (view.day ===
   const a = document.activeElement; if (!$('veil').classList.contains('open') && !(a && a.matches && a.matches('input,textarea'))) render(); } }, 20000);
 
 function applyTheme(){ if (S.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', S.theme); }
-const NAV_KEYS = ['tab','room','medId','j','logId','listId','listEdit','wishEdit','gpId','personId','pTab','moneyId','aboutEdit'];
+const NAV_KEYS = ['tab','room','dTab','medId','j','logId','listId','listEdit','wishEdit','gpId','personId','pTab','moneyId','aboutEdit'];
 const navSnap = () => { const o = {}; NAV_KEYS.forEach(k => o[k] = view[k] == null ? null : view[k]); return o; };
 const navKey = o => JSON.stringify(o);
 try { const saved = JSON.parse(sessionStorage.getItem('mirobome.view') || 'null'); if (saved) Object.assign(view, saved); } catch(e){}
