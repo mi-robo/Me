@@ -2376,7 +2376,7 @@ function rdStats(l){ const L = rdLeaves(l), done = L.filter(x => x.done), t = to
 function rdShow(n, f){ if (f === 'all') return true; if (!rdKids(n).length) return f === 'left' ? !n.done : !!n.done; return n.kids.some(k => rdShow(k, f)); }
 function rdNode(l, n, depth, f){
   if (!rdShow(n, f)) return '';
-  const kids = rdKids(n), has = kids.length, c = rdCount(n), done = rdNodeDone(n), open = !(view.rdC||{})[n.id], sm = !!view.rdSelM, picked = sm && (view.rdSel||[]).includes(n.id), kind = n.k || (depth ? 'lesson' : 'unit');
+  const kids = rdKids(n), has = kids.length, c = rdCount(n), done = rdNodeDone(n), open = !!(view.rdO||{})[n.id], sm = !!view.rdSelM, picked = sm && (view.rdSel||[]).includes(n.id), kind = n.k || (depth ? 'lesson' : 'unit');
   const sub = has ? `${c.d}/${c.t} done` : [n.done ? '✓ '+shortDay(n.done) : '', n.score ? 'score '+esc(n.score) : '', n.note ? esc(n.note.length > 60 ? n.note.slice(0,60)+'…' : n.note) : ''].filter(Boolean).join(' · ');
   const box = sm ? `<button class="rdck sel ${picked?'on':''}" data-act="rdPick" data-id="${n.id}">${picked ? '■' : ''}</button>` : `<button class="rdck" data-act="${has ? 'rdTickU' : 'rdTick'}" data-id="${n.id}">${done ? '✓' : has && c.d ? '<i style="height:'+Math.round(c.d/c.t*100)+'%"></i>' : ''}</button>`;
   return `<div class="rdn ${depth ? '' : 'rdroot'}"><div class="rdi ${done ? 'on' : ''} ${picked ? 'picked' : ''}">${box}
@@ -3746,7 +3746,7 @@ const A = {
   rdF(b){ view.rdF = b.dataset.v; },
   rdDay(b){ view.rdDay = b.dataset.v || null; },
   rdAllD(){ view.rdAllD = !view.rdAllD; },
-  rdFold(b){ const c = view.rdC = view.rdC || {}; c[b.dataset.id] = !c[b.dataset.id]; },
+  rdFold(b){ const c = view.rdO = view.rdO || {}; c[b.dataset.id] = !c[b.dataset.id]; },
   rdTick(b){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, b.dataset.id); if (!r) return false; const n = r.node; n.done = n.done ? '' : todayKey(); save();
     if (n.done){ const pd = r.par && rdNodeDone(r.par); toast(pd ? r.par.t+' finished ✓' : 'Done ✓ Tap the name to add a note'); } },
   rdTickU(b){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, b.dataset.id), n = r && r.node; if (!n) return false; const L = []; rdAll(n, x => { if (!rdKids(x).length) L.push(x); });
@@ -3757,7 +3757,7 @@ const A = {
   rdfSave(){ const l = S.logs.find(x => x.id === view.logId); let names = $('rdfNames').value.split('\n').map(x => x.trim()).filter(Boolean); const qn = ($('rdfQN').value||'').trim(), qc = Math.round(+$('rdfQC').value);
     if (!names.length && qc > 0) names = [...Array(Math.min(qc, 300))].map((_, i) => (qn || 'Item')+' '+(i+1)); if (!names.length){ toast('Write at least one name'); return false; }
     const items = names.map(t => ({id:uid(), t, k:RDF.k, done:''}));
-    if (RDF.p){ const r = rdFind(l, RDF.p); if (!rdKids(r.node).length) r.node.done = ''; (r.node.kids = r.node.kids || []).push(...items); if (view.rdC) delete view.rdC[RDF.p]; } else (l.nodes = l.nodes || []).push(...items);
+    if (RDF.p){ const r = rdFind(l, RDF.p); if (!rdKids(r.node).length) r.node.done = ''; (r.node.kids = r.node.kids || []).push(...items); (view.rdO = view.rdO || {})[RDF.p] = true; } else (l.nodes = l.nodes || []).push(...items);
     RDF = null; closeSheet(); save(); toast('Added '+items.length); },
   rdEdit(b){ RDE = {id:b.dataset.id}; rdeDraw(); return false; },
   rdeK(b){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id); r.node.t = $('rdeT').value; r.node.k = b.dataset.v; rdeDraw(); return false; },
@@ -3775,7 +3775,7 @@ const A = {
     const roots = ids.filter(id => !ids.some(o => o !== id && (() => { const r = rdFind(l, o); let inside = false; if (r) rdAll(r.node, x => { if (x.id === id && x !== r.node) inside = true; }); return inside; })()));
     const moving = roots.map(id => rdFind(l, id)).filter(Boolean).map(r => { r.list.splice(r.list.indexOf(r.node), 1); return r.node; });
     let dest = l.nodes = l.nodes || [], name = 'the top level';
-    if (to){ const t = rdFind(l, to); if (!t) return false; if (!rdKids(t.node).length) t.node.done = ''; dest = t.node.kids = t.node.kids || []; name = t.node.t; if (view.rdC) delete view.rdC[to]; }
+    if (to){ const t = rdFind(l, to); if (!t) return false; if (!rdKids(t.node).length) t.node.done = ''; dest = t.node.kids = t.node.kids || []; name = t.node.t; (view.rdO = view.rdO || {})[to] = true; }
     dest.push(...moving); view.rdSel = []; view.rdSelM = false; closeSheet(); save(); toast('Moved '+moving.length+' into '+name); },
   rdSelM(){ view.rdSelM = !view.rdSelM; view.rdSel = []; },
   rdPick(b){ const s = view.rdSel = view.rdSel || [], id = b.dataset.id; view.rdSel = s.includes(id) ? s.filter(x => x !== id) : s.concat(id); },
