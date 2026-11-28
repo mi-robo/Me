@@ -622,6 +622,9 @@ nav.tabs button.on svg .f{fill:var(--accent)}
 .rdplus{flex:none;width:28px;height:28px;border:1.5px dashed var(--line);background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:0}
 .rdck{position:relative;overflow:hidden}.rdck i{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--blue) 55%,transparent)}
 .rdck.sel{border-style:dashed}.rdck.sel.on{border-style:solid;background:var(--accent);color:var(--accent-ink)}.rdi.picked{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.rdmvl{display:flex;flex-direction:column;max-height:55vh;overflow:auto;border:2px solid var(--ink)}
+.rdmv{display:flex;align-items:baseline;gap:6px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1.5px dashed var(--line);background:var(--paper);color:var(--ink);font-size:14.5px;cursor:pointer}
+.rdmv:last-child{border-bottom:0}.rdmv i{font-style:normal;color:var(--muted)}.rdmv small{font-size:11.5px;color:var(--muted)}.rdmv.top{font-weight:600;background:color-mix(in srgb,var(--accent) 8%,var(--paper))}.rdmv:active{background:var(--empty)}
 .rdtools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 .rdselbar{position:sticky;top:8px;z-index:5;display:flex;flex-direction:column;gap:4px;padding:10px 12px;margin-bottom:12px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--accent)}
 .rdselbar span{font-size:12px;color:var(--muted)}.rdselbar .chips{margin-top:4px}.chip.danger{border-color:var(--danger);color:var(--danger)}.chip:disabled{opacity:.4}
@@ -2392,7 +2395,7 @@ function renderRoad(l){
   const days = [...Array(84)].map((_, i) => addDays(t, i - 83)), mx = Math.max(1, ...days.map(d => st.by[d]||0));
   h += `<section class="paper full"><h2>Days you worked on it</h2><div class="rdheat">${days.map(d => `<button style="--a:${(st.by[d]||0)/mx}" class="${st.by[d] ? 'has' : ''} ${view.rdDay===d?'sel':''}" data-act="rdDay" data-v="${d}" title="${shortDay(d)}: ${st.by[d]||0}"></button>`).join('')}</div><div class="tmticks"><span>12 weeks ago</span><span>today</span></div></section>`;
   h += `<div class="rdtools full"><div class="chips">${[['all','All '+st.total],['left','Left '+st.left],['done','Done '+st.done]].map(([v,n]) => `<button class="chip ${f===v?'on':''}" data-act="rdF" data-v="${v}">${n}</button>`).join('')}</div><button class="chip ${sm?'on':''}" data-act="rdSelM">${sm ? 'Cancel' : 'Select'}</button></div>`;
-  if (sm) h += `<div class="rdselbar full"><b>${nSel} selected</b><span>Picking something picks everything inside it.</span><div class="chips"><button class="chip" data-act="rdSelAll">Pick all shown</button><button class="chip" data-act="rdBulk" data-v="done" ${nSel?'':'disabled'}>✓ Done</button><button class="chip" data-act="rdBulk" data-v="undo" ${nSel?'':'disabled'}>Not done</button><button class="chip danger" data-act="rdBulk" data-v="del" ${nSel?'':'disabled'}>Delete</button></div></div>`;
+  if (sm) h += `<div class="rdselbar full"><b>${nSel} selected</b><span>Picking something picks everything inside it.</span><div class="chips"><button class="chip" data-act="rdSelAll">Pick all shown</button><button class="chip" data-act="rdBulk" data-v="done" ${nSel?'':'disabled'}>✓ Done</button><button class="chip" data-act="rdBulk" data-v="undo" ${nSel?'':'disabled'}>Not done</button><button class="chip" data-act="rdMove" ${nSel?'':'disabled'}>↳ Move into…</button><button class="chip danger" data-act="rdBulk" data-v="del" ${nSel?'':'disabled'}>Delete</button></div></div>`;
   (l.nodes||[]).forEach(n => { const row = rdNode(l, n, 0, f); if (row) h += `<section class="paper full rdu ${rdNodeDone(n) ? 'done' : ''}">${row}</section>`; });
   if (!(l.nodes||[]).length) h += `<section class="paper full"><div class="empty">Add sections (like units), then put parts inside them with ＋. Anything can have parts inside, as deep as you need.</div></section>`;
   if (!sm) h += `<div class="row" style="flex-wrap:wrap;margin-top:4px"><button class="pbtn" data-act="rdAdd" data-p="">+ Add</button></div>`;
@@ -3763,6 +3766,17 @@ const A = {
   rdeSave(){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id), n = r.node, t = $('rdeT').value.trim(); if (!t){ toast('Name it'); return false; } n.t = t; n.note = $('rdeN').value.trim();
     if ($('rdeD')){ n.done = $('rdeD').value; n.score = $('rdeS').value.trim(); } RDE = null; closeSheet(); save(); },
   rdeDel(){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id); ask('Delete '+r.node.t+(rdKids(r.node).length ? ' and everything inside it' : '')+'?', () => { r.list.splice(r.list.indexOf(r.node), 1); RDE = null; save(); }, 'Delete'); return false; },
+  rdMove(){ const l = S.logs.find(x => x.id === view.logId), ids = view.rdSel || []; if (!ids.length) return false;
+    const block = new Set(); ids.forEach(id => { const r = rdFind(l, id); if (r) rdAll(r.node, x => block.add(x.id)); });
+    const rows = []; const walk = (ns, d) => ns.forEach(n => { if (block.has(n.id)) return; rows.push(`<button class="rdmv" style="padding-left:${12 + d*16}px" data-act="rdMoveTo" data-id="${n.id}">${d ? '<i>└</i>' : ''}${esc(n.t)}${rdKids(n).length ? ` <small>${rdKids(n).length} inside</small>` : ''}</button>`); walk(rdKids(n), d + 1); }); walk(l.nodes||[], 0);
+    openSheet(`<h3>Move ${ids.length} item${ids.length>1?'s':''} into…</h3><p class="muted" style="margin:0 0 8px;font-size:13px">Pick where they should go. Everything inside them moves too.</p>
+      <div class="rdmvl"><button class="rdmv top" data-act="rdMoveTo" data-id="">⌂ Top level (no parent)</button>${rows.join('')}</div><div class="row"><button class="pbtn ghost" data-act="closeSheet">Cancel</button></div>`); return false; },
+  rdMoveTo(b){ const l = S.logs.find(x => x.id === view.logId), ids = view.rdSel || [], to = b.dataset.id;
+    const roots = ids.filter(id => !ids.some(o => o !== id && (() => { const r = rdFind(l, o); let inside = false; if (r) rdAll(r.node, x => { if (x.id === id && x !== r.node) inside = true; }); return inside; })()));
+    const moving = roots.map(id => rdFind(l, id)).filter(Boolean).map(r => { r.list.splice(r.list.indexOf(r.node), 1); return r.node; });
+    let dest = l.nodes = l.nodes || [], name = 'the top level';
+    if (to){ const t = rdFind(l, to); if (!t) return false; if (!rdKids(t.node).length) t.node.done = ''; dest = t.node.kids = t.node.kids || []; name = t.node.t; if (view.rdC) delete view.rdC[to]; }
+    dest.push(...moving); view.rdSel = []; view.rdSelM = false; closeSheet(); save(); toast('Moved '+moving.length+' into '+name); },
   rdSelM(){ view.rdSelM = !view.rdSelM; view.rdSel = []; },
   rdPick(b){ const s = view.rdSel = view.rdSel || [], id = b.dataset.id; view.rdSel = s.includes(id) ? s.filter(x => x !== id) : s.concat(id); },
   rdSelAll(){ const l = S.logs.find(x => x.id === view.logId), f = view.rdF || 'all'; view.rdSel = (l.nodes||[]).filter(n => rdShow(n, f)).map(n => n.id); },
