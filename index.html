@@ -1238,9 +1238,11 @@ function mergeVal(b, l, r, k){
   if (lc && !rc) return l; if (rc && !lc) return r; if (!lc && !rc) return l;
   if (SY_ATOMIC.has(k)) return l;
   if (sObj(l) && sObj(r)) return mergeObj(sObj(b) ? b : {}, l, r);
-  if (sIdArr(l) && sIdArr(r)){
+  const idOk = a => sIdArr(a) || (Array.isArray(a) && !a.length);
+  if (Array.isArray(l) && Array.isArray(r) && idOk(l) && idOk(r) && (l.length || r.length)){
     const mp = a => new Map((Array.isArray(a) ? a : []).filter(x => x && x.id != null).map(x => [x.id, x])), bm = mp(b), lm = mp(l), rm = mp(r), res = [];
-    [...l.map(x => x.id), ...r.map(x => x.id).filter(id => !lm.has(id))].forEach(id => { const v = mergeVal(bm.get(id), lm.get(id), rm.get(id), 'item'); if (v !== undefined) res.push(v); });
+    [...l.map(x => x.id), ...r.map(x => x.id).filter(id => !lm.has(id))].forEach(id => { const lv = lm.get(id), rv = rm.get(id);
+      const v = !bm.has(id) && lv && rv && lv.seed && !rv.seed ? rv : !bm.has(id) && lv && rv && rv.seed && !lv.seed ? lv : mergeVal(bm.get(id), lv, rv, 'item'); if (v !== undefined) res.push(v); });
     return res;
   }
   return l;
@@ -1279,6 +1281,7 @@ async function syncNow(silent){
   } catch(e){ syncState = e.message; if (!silent) toast(e.message); }
   syncBusy = false;
   if (syncPending){ syncPending = false; setTimeout(() => syncNow(true), 300); }
+  if (!TM_REPAIR && S.time && tmMissing().length) setTimeout(tmRepair, 500);
 }
 async function syncConnect(token){
   SY = {token};
@@ -2572,7 +2575,7 @@ const TM_SEED = [['Sleep','Sleep','ok'],['Study','Study','good'],['Class or coac
   ['Exercise','Health','good'],['Walk or cycling','Health','good'],['YouTube','Entertainment','waste',1],['Movies and series','Entertainment','waste',1],['Games','Entertainment','waste',1],['Social media','Entertainment','waste',1],['Phone scrolling','Entertainment','waste',1],
   ['Chat and calls','Social','ok',1],['Family time','Social','good'],['Hobby project','Projects','good'],['Doing nothing','Rest','waste']];
 function tmInit(){ const T = S.time = S.time || {acts:[], log:{}, live:null}; T.acts = T.acts || []; T.log = T.log || {};
-  if (!T.seeded && !T.acts.length){ T.acts = TM_SEED.map(([n,c,q,sc], i) => ({id:'ts'+i, name:n, cat:c, q, sc:!!sc, uses:0})); T.seeded = 1; } return T; }
+  if (!T.seeded && !T.acts.length){ T.acts = TM_SEED.map(([n,c,q,sc], i) => ({id:'ts'+i, name:n, cat:c, q, sc:!!sc, uses:0, seed:1})); T.seeded = 1; } return T; }
 const tmAct = id => (S.time.acts||[]).find(a => a.id === id);
 const tmA = id => { const a = tmAct(id) || {name:'Deleted', cat:'Other', q:'ok', sc:false}; return TQ[a.q] ? a : Object.assign({}, a, {q:'ok'}); };
 const tmCol = cat => FOLDER_C[hash(cat||'Other') % FOLDER_C.length];
@@ -2598,7 +2601,7 @@ function tmStrip(es, endM){
     const bg = cs.length > 1 ? `background:linear-gradient(180deg,${cs.map((c,i) => c+' '+(i*100/cs.length)+'% '+((i+1)*100/cs.length)+'%').join(',')})` : `--c:${cs[0]}`;
     return `<i style="left:${s0/14.4}%;width:${m/14.4}%;${bg}" title="${esc(ids.map(id => tmA(id).name).join(' + '))}"></i>`; }).join('')}${endM < 1440 ? `<b class="tmnow" style="left:${endM/14.4}%"></b>` : ''}</div>`; }
 function renderTime(){
-  tmInit(); const tab = view.tmTab || 'day';
+  tmInit(); if (!TM_REPAIR && tmMissing().length) setTimeout(tmRepair, 300); const tab = view.tmTab || 'day';
   let h = roomHead('Time') + tmLiveBar() + `<div class="ptabs full">${[['day','Day'],['stats','Stats'],['acts','Activities']].map(([v,n]) => `<button class="${tab===v?'on':''}" data-act="tmTab" data-v="${v}">${n}</button>`).join('')}</div>`;
   return h + (tab === 'stats' ? renderTmStats() : tab === 'acts' ? renderTmActs() : renderTmDay());
 }
@@ -2716,6 +2719,20 @@ function tmLastEnd(){ const t = todayKey(), now = tmNowM(), es = tmDayE(t);
   if (es.length) return {d:t, e:tmMin(es[es.length-1].e), gap: now - tmMin(es[es.length-1].e)};
   const y = addDays(t, -1), ys = tmDayE(y); if (ys.length){ const e = tmMin(ys[ys.length-1].e); if (e < 1440 && now < e) return {d:y, e, gap: 1440 - e + now, prev:true}; }
   return null; }
+let TM_REPAIR = false;
+function tmMissing(){ const T = S.time; if (!T || !T.log) return []; const have = new Set((T.acts||[]).map(a => a.id)), miss = new Set();
+  Object.values(T.log).forEach(L => (L||[]).forEach(e => tmIds(e).forEach(id => { if (!have.has(id)) miss.add(id); }))); if (T.live && !have.has(T.live.a)) miss.add(T.live.a); return [...miss]; }
+async function tmRepair(){
+  if (TM_REPAIR) return; let miss = tmMissing(); if (!miss.length) return; TM_REPAIR = true; let got = 0;
+  try { if (SY.token && SY.gist){ const seen = new Set(); let tries = 0;
+      for (let pg = 1; pg <= 3 && miss.length && tries < 40; pg++){ const cs = await gh('/gists/'+SY.gist+'/commits?per_page=100&page='+pg); if (!cs.length) break;
+        for (const c of cs){ if (!miss.length || tries >= 40) break; tries++;
+          try { const g = await gh('/gists/'+SY.gist+'/'+c.version), fl = g.files[GIST_FILE]; const txt = fl.truncated ? await (await fetch(fl.raw_url)).text() : fl.content, d = JSON.parse(txt);
+            ((d.time && d.time.acts) || []).forEach(a => { if (miss.includes(a.id) && !seen.has(a.id)){ seen.add(a.id); S.time.acts.push(a); got++; } }); miss = tmMissing(); } catch(e){} }
+        if (cs.length < 100) break; } } } catch(e){}
+  tmMissing().forEach(id => { const m = /^ts(\d+)$/.exec(id), sd = m && TM_SEED[+m[1]]; if (sd){ S.time.acts.push({id, name:sd[0], cat:sd[1], q:sd[2], sc:!!sd[3], uses:0}); got++; } });
+  if (got){ save(); render(); toast('Restored '+got+' activit'+(got > 1 ? 'ies' : 'y')+' from your history'); }
+  TM_REPAIR = !!tmMissing().length ? 'tried' : false; }
 function tmStopLive(){ const L = S.time.live; if (!L) return 0; const st = new Date(L.start), now = new Date(); S.time.live = null; if (now - st < 60000) return 0;
   const k0 = keyOf(st), k1 = keyOf(now), s0 = tmHM(st.getHours()*60 + st.getMinutes()), e1 = tmHM(now.getHours()*60 + now.getMinutes());
   const parts = []; if (k0 === k1){ if (e1 > s0) parts.push([k0, s0, e1]); } else { parts.push([k0, s0, '24:00']); for (let k = addDays(k0, 1), n = 0; k < k1 && n < 7; k = addDays(k, 1), n++) parts.push([k, '00:00', '24:00']); if (e1 !== '00:00') parts.push([k1, '00:00', e1]); }
@@ -3555,7 +3572,7 @@ const A = {
       m.uses = (m.uses||0) + (a.uses||0); S.time.acts = S.time.acts.filter(x => x !== a); if (S.time.live && S.time.live.a === a.id) S.time.live.a = m.id; TF = null; closeSheet(); save(); render(); toast('Merged into '+m.name); return false; }
     if (S.time.acts.some(x => x !== ed && x.name.toLowerCase() === name.toLowerCase())){ toast('That one already exists'); return false; }
     const nc = (na.newc||'').trim(); if (nc && !(na.cats||[]).some(x => x.toLowerCase() === nc.toLowerCase())) (na.cats = na.cats || []).push(nc); const cs = (na.cats||[]).length ? na.cats.slice() : ['Other'];
-    if (ed){ Object.assign(ed, {name, cat: cs[0], cats: cs, q: na.q, sc: !!na.sc}); TF = null; closeSheet(); save(); render(); return false; }
+    if (ed){ Object.assign(ed, {name, cat: cs[0], cats: cs, q: na.q, sc: !!na.sc}); delete ed.seed; TF = null; closeSheet(); save(); render(); return false; }
     const x = {id:'t'+uid(), name, cat: cs[0], cats: cs, q: na.q, sc: !!na.sc, uses:0}; S.time.acts.push(x); if (TF.only){ TF = null; closeSheet(); save(); render(); return false; } TF.as = TF.mode === 'start' ? [x.id] : (TF.as||[]).concat(x.id); TF.a = TF.as[0]; TF.adding = false; TF.na = null; TF.q = ''; save(); tfDraw(); return false; },
   tfDur(b){ tfSync(); if (!TF.s) return false; TF.e = tmHM((tmMin(TF.s) + +b.dataset.v) % 1440); tfDraw(); return false; },
   tfNow(){ tfSync(); TF.e = tmHM(tmNowM()); tfDraw(); return false; },
