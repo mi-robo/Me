@@ -616,16 +616,24 @@ nav.tabs button.on svg .f{fill:var(--accent)}
 .rdhero{position:relative;border-top:6px solid var(--blue)}.rdtop{display:flex;align-items:center;gap:14px;margin-bottom:12px}.rdtx b{display:block;font-size:17px}.rdtx span{font-size:13px;color:var(--muted)}
 .rdheat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px}
 .rdheat button{aspect-ratio:1;border:1.5px solid var(--line);background:var(--paper);padding:0;cursor:pointer}.rdheat button.has{border-color:var(--ink);background:color-mix(in srgb,var(--blue) calc(25% + var(--a)*75%),var(--paper))}.rdheat .sel{outline:2px solid var(--accent)}
-.rdu{padding-top:12px;padding-bottom:12px}.rdu.done{opacity:.75}
+.rdu{padding-top:10px;padding-bottom:10px}.rdu.done{opacity:.75}
+.rdn.rdroot>.rdi{border-bottom:0}.rdn.rdroot>.rdi .rdt b{font-family:var(--body);font-weight:700;font-size:16px}
+.rdsub{margin-left:12px;padding-left:10px;border-left:2px solid var(--line)}
+.rdplus{flex:none;width:28px;height:28px;border:1.5px dashed var(--line);background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:0}
+.rdck{position:relative;overflow:hidden}.rdck i{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--blue) 55%,transparent)}
+.rdck.sel{border-style:dashed}.rdck.sel.on{border-style:solid;background:var(--accent);color:var(--accent-ink)}.rdi.picked{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.rdtools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.rdselbar{position:sticky;top:8px;z-index:5;display:flex;flex-direction:column;gap:4px;padding:10px 12px;margin-bottom:12px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--accent)}
+.rdselbar span{font-size:12px;color:var(--muted)}.rdselbar .chips{margin-top:4px}.chip.danger{border-color:var(--danger);color:var(--danger)}.chip:disabled{opacity:.4}
 .rduh{display:flex;align-items:center;gap:10px}.rduh .rdt b{font-family:var(--body);font-weight:700;font-size:16px}
-.rdfold{flex:none;border:0;background:none;color:var(--ink);font-size:16px;cursor:pointer;padding:4px 6px}
+.rdfold{flex:none;width:26px;text-align:center;border:0;background:none;color:var(--ink);font-size:16px;cursor:pointer;padding:4px 6px}
 .rdub{height:8px;border:1.5px solid var(--ink);background:var(--empty);margin:10px 0 2px}.rdub i{display:block;height:100%;background:var(--blue)}
 .rdkids{margin-top:6px}
 .rdi{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1.5px dashed var(--line)}.rdi:last-child{border-bottom:0}
 .rdck{flex:none;width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--ink);background:var(--paper);color:#1E2440;font-family:var(--pixel);font-size:13px;cursor:pointer}
-.rdi.on .rdck,.rdu.done .rduh .rdck{background:var(--blue)}
+.rdi.on .rdck{background:var(--blue)}
 .rdt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:none;border:0;padding:0;color:var(--ink);text-align:left;cursor:pointer}.rdt b{font-weight:600;font-size:14.5px;word-break:break-word}.rdt small{font-size:12px;color:var(--muted)}
-.rdu.done .rduh .rdt b,.rdi.on .rdt b{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.65}
+.rdi.on .rdt b{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.65}
 .rdex{font-style:normal;font-family:var(--pixel);font-size:9px;background:var(--cherry);color:#fff;border:1.5px solid var(--ink);padding:0 4px;vertical-align:2px}
 .rdu.solo .rdi{border:0;padding:0}
 .rdadd{margin-top:8px;font-size:13px}
@@ -2349,61 +2357,70 @@ function chfDraw(){ const f = CHF;
     <div class="row">${f.id ? `<button class="pbtn danger" data-act="chfRemove">Delete</button>` : ''}<button class="pbtn ghost" data-act="closeSheet">Cancel</button><button class="pbtn" data-act="chfSave">${f.id ? 'Save' : 'Start'}</button></div>`); }
 const chfSync = () => { if (!CHF) return; const g = id => $(id) ? $(id).value : null; let v; if ((v = g('chfT')) != null) CHF.title = v; if ((v = g('chfS')) != null) CHF.start = v; if ((v = g('chfL')) != null) CHF.len = v; CHF.goals.forEach((x, i) => { const w = g('chfG'+i); if (w != null) x.t = w; }); };
 
-/* ---- Roadmap logs (things to finish, no deadline) ---- */
-const RK = {unit:['Unit','▣'], lesson:['Lesson','·'], exam:['Exam','✎'], task:['Task','○']};
-const rdLeaves = l => (l.nodes||[]).flatMap(n => (n.kids||[]).length ? n.kids.map(k => Object.assign({par:n}, k, {ref:k})) : [Object.assign({par:null}, n, {ref:n})]);
-const rdNodeDone = n => (n.kids||[]).length ? n.kids.every(k => k.done) : !!n.done;
-function rdFind(l, id){ for (const n of (l.nodes||[])){ if (n.id === id) return {node:n, list:l.nodes, par:null}; const k = (n.kids||[]).find(x => x.id === id); if (k) return {node:k, list:n.kids, par:n}; } return null; }
+/* ---- Roadmap logs (things to finish, no deadline, nest as deep as you like) ---- */
+const RK = {unit:'Section', lesson:'Lesson', exam:'Exam', task:'Task'};
+const rdKids = n => n.kids || [];
+function rdLeaves(l){ const out = []; const walk = (ns, path) => ns.forEach(n => { if (rdKids(n).length) walk(n.kids, path.concat(n.t)); else out.push(Object.assign({}, n, {path, ref:n})); }); walk(l.nodes||[], []); return out; }
+const rdNodeDone = n => rdKids(n).length ? n.kids.every(rdNodeDone) : !!n.done;
+function rdCount(n){ if (!rdKids(n).length) return {d: n.done ? 1 : 0, t: 1}; return n.kids.reduce((a, k) => { const c = rdCount(k); return {d: a.d + c.d, t: a.t + c.t}; }, {d:0, t:0}); }
+function rdFind(l, id){ let res = null; const walk = (list, par) => { for (const n of list){ if (res) return; if (n.id === id){ res = {node:n, list, par}; return; } if (rdKids(n).length) walk(n.kids, n); } }; walk(l.nodes||[], null); return res; }
+function rdAll(n, fn){ fn(n); rdKids(n).forEach(k => rdAll(k, fn)); }
 function rdStats(l){ const L = rdLeaves(l), done = L.filter(x => x.done), t = todayKey(), by = {}; done.forEach(x => by[x.done] = (by[x.done]||0) + 1);
-  const ex = L.filter(x => x.k === 'exam'), units = (l.nodes||[]).filter(n => (n.kids||[]).length || n.k === 'unit'), last14 = done.filter(x => x.done > addDays(t, -14)).length, active = Object.keys(by).length;
-  const rate = last14 / 14, left = L.length - done.length;
-  return {L, total:L.length, done:done.length, left, pct: L.length ? Math.round(done.length/L.length*100) : 0, by, exT:ex.length, exD:ex.filter(x => x.done).length, uT:units.length, uD:units.filter(rdNodeDone).length,
-    week: done.filter(x => x.done > addDays(t, -7)).length, avg: active ? Math.round(done.length/active*10)/10 : 0, eta: left && rate > 0 ? Math.ceil(left/rate) : null}; }
-function rdRow(l, x, par){ const kind = x.k || (par ? 'lesson' : 'task');
-  return `<div class="rdi ${x.done ? 'on' : ''} k-${kind}"><button class="rdck" data-act="rdTick" data-id="${x.id}">${x.done ? '✓' : ''}</button><button class="rdt" data-act="rdEdit" data-id="${x.id}"><b>${kind === 'exam' ? '<em class="rdex">EXAM</em> ' : ''}${esc(x.t)}</b>${x.done || x.score || x.note ? `<small>${x.done ? '✓ '+shortDay(x.done) : ''}${x.score ? ' · score '+esc(x.score) : ''}${x.note ? ' · '+esc(x.note.length > 60 ? x.note.slice(0,60)+'…' : x.note) : ''}</small>` : ''}</button></div>`; }
+  const ex = []; (l.nodes||[]).forEach(n => rdAll(n, x => { if (x.k === 'exam') ex.push(x); }));
+  const tops = l.nodes||[], last14 = done.filter(x => x.done > addDays(t, -14)).length, active = Object.keys(by).length, left = L.length - done.length;
+  return {L, total:L.length, done:done.length, left, pct: L.length ? Math.round(done.length/L.length*100) : 0, by, exT:ex.length, exD:ex.filter(rdNodeDone).length, uT:tops.length, uD:tops.filter(rdNodeDone).length,
+    week: done.filter(x => x.done > addDays(t, -7)).length, avg: active ? Math.round(done.length/active*10)/10 : 0, eta: left && last14 ? Math.ceil(left/(last14/14)) : null}; }
+function rdShow(n, f){ if (f === 'all') return true; if (!rdKids(n).length) return f === 'left' ? !n.done : !!n.done; return n.kids.some(k => rdShow(k, f)); }
+function rdNode(l, n, depth, f){
+  if (!rdShow(n, f)) return '';
+  const kids = rdKids(n), has = kids.length, c = rdCount(n), done = rdNodeDone(n), open = !(view.rdC||{})[n.id], sm = !!view.rdSelM, picked = sm && (view.rdSel||[]).includes(n.id), kind = n.k || (depth ? 'lesson' : 'unit');
+  const sub = has ? `${c.d}/${c.t} done` : [n.done ? '✓ '+shortDay(n.done) : '', n.score ? 'score '+esc(n.score) : '', n.note ? esc(n.note.length > 60 ? n.note.slice(0,60)+'…' : n.note) : ''].filter(Boolean).join(' · ');
+  const box = sm ? `<button class="rdck sel ${picked?'on':''}" data-act="rdPick" data-id="${n.id}">${picked ? '■' : ''}</button>` : `<button class="rdck" data-act="${has ? 'rdTickU' : 'rdTick'}" data-id="${n.id}">${done ? '✓' : has && c.d ? '<i style="height:'+Math.round(c.d/c.t*100)+'%"></i>' : ''}</button>`;
+  return `<div class="rdn ${depth ? '' : 'rdroot'}"><div class="rdi ${done ? 'on' : ''} ${picked ? 'picked' : ''}">${box}
+      <button class="rdt" data-act="${sm ? 'rdPick' : 'rdEdit'}" data-id="${n.id}"><b>${kind === 'exam' ? '<em class="rdex">EXAM</em> ' : ''}${esc(n.t)}</b>${sub ? `<small>${sub}</small>` : ''}</button>
+      ${sm ? '' : `<button class="rdplus" data-act="rdAdd" data-p="${n.id}" aria-label="Add inside">＋</button>`}${has ? `<button class="rdfold" data-act="rdFold" data-id="${n.id}" aria-label="Open or close">${open ? '▾' : '▸'}</button>` : sm ? '' : '<span class="rdfold" aria-hidden="true"></span>'}</div>
+    ${!depth && has ? `<div class="rdub"><i style="width:${Math.round(c.d/c.t*100)}%"></i></div>` : ''}
+    ${has && open ? `<div class="rdsub">${kids.map(k => rdNode(l, k, depth + 1, f)).join('')}</div>` : ''}</div>`;
+}
 function renderRoad(l){
-  const st = rdStats(l), t = todayKey(), f = view.rdF || 'all', open = id => !(view.rdC||{})[id];
+  const st = rdStats(l), t = todayKey(), f = view.rdF || 'all', sm = !!view.rdSelM, nSel = (view.rdSel||[]).length;
   let h = roomHead(l.title, 'logBack');
   h += `<section class="paper full rdhero">${l.ended ? '<span class="jstamp">FINISHED</span>' : st.total && !st.left ? '<span class="jstamp">ALL DONE</span>' : ''}
     <div class="rdtop"><div class="amring" style="--p:${st.pct}"><b>${st.pct}%</b></div><div class="rdtx"><b>${st.done} of ${st.total} done</b><span>${st.left} left${st.eta ? ` · about ${st.eta} day${st.eta>1?'s':''} at your pace` : ''}</span></div></div>
-    <div class="chstats"><div><b>${st.uD}/${st.uT}</b><span>units</span></div><div><b>${st.exD}/${st.exT}</b><span>exams</span></div><div><b>${st.week}</b><span>last 7 days</span></div></div>
-    <p class="muted" style="margin:10px 0 0;font-size:12.5px">${st.avg ? 'About '+nf(st.avg)+' a day on days you work on it.' : 'Tick things off as you finish them. Each tick is saved on that day.'}</p></section>`;
+    <div class="chstats"><div><b>${st.uD}/${st.uT}</b><span>top sections</span></div><div><b>${st.exD}/${st.exT}</b><span>exams</span></div><div><b>${st.week}</b><span>last 7 days</span></div></div>
+    <p class="muted" style="margin:10px 0 0;font-size:12.5px">${st.avg ? 'About '+nf(st.avg)+' a day on days you work on it. ' : ''}Only the smallest parts are counted, so splitting things up gives a truer picture.</p></section>`;
   const days = [...Array(84)].map((_, i) => addDays(t, i - 83)), mx = Math.max(1, ...days.map(d => st.by[d]||0));
   h += `<section class="paper full"><h2>Days you worked on it</h2><div class="rdheat">${days.map(d => `<button style="--a:${(st.by[d]||0)/mx}" class="${st.by[d] ? 'has' : ''} ${view.rdDay===d?'sel':''}" data-act="rdDay" data-v="${d}" title="${shortDay(d)}: ${st.by[d]||0}"></button>`).join('')}</div><div class="tmticks"><span>12 weeks ago</span><span>today</span></div></section>`;
-  h += `<div class="chips full" style="margin-bottom:12px">${[['all','All '+st.total],['left','Left '+st.left],['done','Done '+st.done]].map(([v,n]) => `<button class="chip ${f===v?'on':''}" data-act="rdF" data-v="${v}">${n}</button>`).join('')}</div>`;
-  const show = x => f === 'all' || (f === 'left' ? !x.done : !!x.done);
-  (l.nodes||[]).forEach(n => { const kids = n.kids||[];
-    if (kids.length || n.k === 'unit'){ const d = kids.filter(k => k.done).length, all = kids.length ? d === kids.length : !!n.done, vis = kids.filter(show); if (f !== 'all' && (kids.length ? !vis.length : !show(n))) return;
-      h += `<section class="paper full rdu ${all ? 'done' : ''}"><div class="rduh"><button class="rdck" data-act="rdTickU" data-id="${n.id}">${all ? '✓' : ''}</button><button class="rdt" data-act="rdEdit" data-id="${n.id}"><b>${esc(n.t)}</b><small>${kids.length ? d+'/'+kids.length+' done' : n.done ? '✓ '+shortDay(n.done) : 'No lessons inside, tick it when done'}</small></button><button class="rdfold" data-act="rdFold" data-id="${n.id}">${open(n.id) ? '▾' : '▸'}</button></div>
-        ${kids.length ? `<div class="rdub"><i style="width:${Math.round(d/kids.length*100)}%"></i></div>` : ''}
-        ${open(n.id) ? `<div class="rdkids">${vis.map(k => rdRow(l, k, n)).join('')}</div><button class="link rdadd" data-act="rdAdd" data-p="${n.id}">+ Add inside ${esc(n.t)}</button>` : ''}</section>`; }
-    else if (show(n)) h += `<section class="paper full rdu solo">${rdRow(l, n, null)}</section>`; });
-  if (!(l.nodes||[]).length) h += `<section class="paper full"><div class="empty">Add units (like chapters), lessons inside them, exams or simple tasks.</div></section>`;
-  h += `<div class="row" style="flex-wrap:wrap;margin-top:4px"><button class="pbtn" data-act="rdAdd" data-p="">+ Add</button></div>`;
+  h += `<div class="rdtools full"><div class="chips">${[['all','All '+st.total],['left','Left '+st.left],['done','Done '+st.done]].map(([v,n]) => `<button class="chip ${f===v?'on':''}" data-act="rdF" data-v="${v}">${n}</button>`).join('')}</div><button class="chip ${sm?'on':''}" data-act="rdSelM">${sm ? 'Cancel' : 'Select'}</button></div>`;
+  if (sm) h += `<div class="rdselbar full"><b>${nSel} selected</b><span>Picking something picks everything inside it.</span><div class="chips"><button class="chip" data-act="rdSelAll">Pick all shown</button><button class="chip" data-act="rdBulk" data-v="done" ${nSel?'':'disabled'}>✓ Done</button><button class="chip" data-act="rdBulk" data-v="undo" ${nSel?'':'disabled'}>Not done</button><button class="chip danger" data-act="rdBulk" data-v="del" ${nSel?'':'disabled'}>Delete</button></div></div>`;
+  (l.nodes||[]).forEach(n => { const row = rdNode(l, n, 0, f); if (row) h += `<section class="paper full rdu ${rdNodeDone(n) ? 'done' : ''}">${row}</section>`; });
+  if (!(l.nodes||[]).length) h += `<section class="paper full"><div class="empty">Add sections (like units), then put parts inside them with ＋. Anything can have parts inside, as deep as you need.</div></section>`;
+  if (!sm) h += `<div class="row" style="flex-wrap:wrap;margin-top:4px"><button class="pbtn" data-act="rdAdd" data-p="">+ Add</button></div>`;
   const dates = Object.keys(st.by).sort().reverse(), dsel = view.rdDay;
   if (dates.length){ const list = dsel ? [dsel] : dates.slice(0, view.rdAllD ? 999 : 7);
-    h += `<section class="paper full"><h2>${dsel ? shortDay(dsel) : 'Done log'}${dsel ? ` <button class="link" data-act="rdDay" data-v="">Show all days</button>` : ''}</h2>${list.map(d => { const xs = st.L.filter(x => x.done === d); return `<div class="rdlog"><div><b>${parse(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</b><span>${xs.length} done</span></div>${xs.length ? xs.map(x => `<p>✓ ${x.par ? esc(x.par.t)+' · ' : ''}${esc(x.t)}${x.score ? ' <em>score '+esc(x.score)+'</em>' : ''}${x.note ? '<small>'+esc(x.note)+'</small>' : ''}</p>`).join('') : '<p class="muted">Nothing that day.</p>'}</div>`; }).join('')}
+    h += `<section class="paper full"><h2>${dsel ? shortDay(dsel) : 'Done log'}${dsel ? ` <button class="link" data-act="rdDay" data-v="">Show all days</button>` : ''}</h2>${list.map(d => { const xs = st.L.filter(x => x.done === d); return `<div class="rdlog"><div><b>${parse(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</b><span>${xs.length} done</span></div>${xs.length ? xs.map(x => `<p>✓ ${x.path.length ? `<span class="muted">${esc(x.path.join(' › '))} › </span>` : ''}${esc(x.t)}${x.score ? ' <em>score '+esc(x.score)+'</em>' : ''}${x.note ? '<small>'+esc(x.note)+'</small>' : ''}</p>`).join('') : '<p class="muted">Nothing that day.</p>'}</div>`; }).join('')}
       ${!dsel && dates.length > 7 ? `<button class="link" data-act="rdAllD">${view.rdAllD ? 'Show less' : 'Show all '+dates.length+' days'}</button>` : ''}</section>`; }
   h += `<div class="row" style="flex-wrap:wrap"><button class="pbtn ghost" data-act="rdRename">Rename</button>${l.ended ? `<button class="pbtn ghost" data-act="logResume">Continue</button>` : `<button class="pbtn ghost" data-act="logEnd">End</button>`}<button class="pbtn danger" data-act="rdDelLog">Delete</button></div>`;
   return h;
 }
 let RDF = null;
-function rdfDraw(){ const f = RDF, l = S.logs.find(x => x.id === view.logId), par = f.p && rdFind(l, f.p).node;
-  const kinds = par ? [['lesson','Lessons'],['exam','Exams'],['task','Tasks']] : [['unit','Units (can hold lessons)'],['exam','Exams'],['task','Tasks']];
-  openSheet(`<h3>Add ${par ? 'inside '+esc(par.t) : 'to '+esc(l.title)}</h3>
-    <label>What</label><div class="seg">${kinds.map(([v,n]) => `<button class="${f.k===v?'on':''}" data-act="rdfK" data-v="${v}">${n.split(' ')[0]}</button>`).join('')}</div>
-    <label for="rdfNames">Names, one per line</label><textarea class="field" id="rdfNames" rows="4" placeholder="${f.k === 'exam' ? 'e.g.\nPractice test 1\nPractice test 2' : f.k === 'unit' ? 'e.g.\nChapter 1\nChapter 2' : 'e.g.\nPart 1\nPart 2'}">${esc(f.names||'')}</textarea>
+function rdfDraw(){ const f = RDF, l = S.logs.find(x => x.id === view.logId), par = f.p && rdFind(l, f.p), pn = par && par.node;
+  const kinds = [['unit','Sections'],['lesson','Lessons'],['exam','Exams'],['task','Tasks']], base = {unit:'Unit', lesson:'Lesson', exam:'Exam', task:'Task'}[f.k];
+  openSheet(`<h3>Add ${pn ? 'inside '+esc(pn.t) : 'to '+esc(l.title)}</h3>
+    <label>What</label><div class="seg">${kinds.map(([v,n]) => `<button class="${f.k===v?'on':''}" data-act="rdfK" data-v="${v}">${n}</button>`).join('')}</div>
+    <label for="rdfNames">Names, one per line</label><textarea class="field" id="rdfNames" rows="4" placeholder="${f.k === 'exam' ? 'e.g.\nPractice test 1\nPractice test 2' : 'e.g.\nPart 1\nPart 2'}">${esc(f.names||'')}</textarea>
     <p class="muted" style="margin:10px 0 4px;font-size:12.5px">Or make a numbered set quickly:</p>
-    <div class="rdq"><input class="field" id="rdfQN" placeholder="Name" value="${esc(f.qn||(f.k === 'exam' ? 'Exam' : f.k === 'unit' ? 'Unit' : f.k === 'lesson' ? 'Lesson' : 'Task'))}" autocomplete="off"><span>1 to</span><input class="field" id="rdfQC" type="number" min="1" inputmode="numeric" placeholder="10" value="${esc(f.qc||'')}"></div>
+    <div class="rdq"><input class="field" id="rdfQN" placeholder="Name" value="${esc(f.qn||base)}" autocomplete="off"><span>1 to</span><input class="field" id="rdfQC" type="number" min="1" inputmode="numeric" placeholder="10" value="${esc(f.qc||'')}"></div>
+    ${pn && pn.done && !rdKids(pn).length ? '<p class="muted" style="font-size:12px;margin:8px 0 0">This was ticked as done. Once it has parts inside, it counts as done only when all its parts are done.</p>' : ''}
     <div class="row"><button class="pbtn ghost" data-act="closeSheet">Cancel</button><button class="pbtn" data-act="rdfSave">Add</button></div>`); }
 let RDE = null;
-function rdeDraw(){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id); if (!r) return closeSheet(); const n = r.node, top = !r.par, kids = (n.kids||[]).length;
+function rdeDraw(){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id); if (!r) return closeSheet(); const n = r.node, kids = rdKids(n).length, c = rdCount(n);
   openSheet(`<h3>Edit</h3><label for="rdeT">Name</label><input class="field" id="rdeT" value="${esc(n.t)}" autocomplete="off">
-    <label>Kind</label><div class="seg">${(top ? [['unit','Unit'],['exam','Exam'],['task','Task']] : [['lesson','Lesson'],['exam','Exam'],['task','Task']]).map(([v,nm]) => `<button class="${(n.k || (top ? 'task' : 'lesson')) === v ? 'on' : ''}" data-act="rdeK" data-v="${v}">${nm}</button>`).join('')}</div>
-    ${kids ? '' : `<div class="mfgrid"><label>Done on (empty = not done)<input type="date" class="field" id="rdeD" value="${n.done||''}"></label><label>Score (optional)<input class="field" id="rdeS" value="${esc(n.score||'')}" placeholder="e.g. 1350" autocomplete="off"></label></div>
-    <label for="rdeN">Note</label><textarea class="field" id="rdeN" rows="3" placeholder="What did you learn or notice? (optional)">${esc(n.note||'')}</textarea>`}
-    <div class="chips" style="margin-top:10px"><button class="chip" data-act="rdeMove" data-v="-1">↑ Move up</button><button class="chip" data-act="rdeMove" data-v="1">↓ Move down</button></div>
-    <div class="row"><button class="pbtn danger" data-act="rdeDel">Delete${kids ? ' with '+kids+' inside' : ''}</button><button class="pbtn ghost" data-act="closeSheet">Cancel</button><button class="pbtn" data-act="rdeSave">Save</button></div>`); }
+    <label>Kind</label><div class="seg">${Object.entries(RK).map(([v,nm]) => `<button class="${(n.k || (r.par ? 'lesson' : 'unit')) === v ? 'on' : ''}" data-act="rdeK" data-v="${v}">${nm}</button>`).join('')}</div>
+    ${kids ? `<p class="muted" style="font-size:13px;margin:10px 0 0">Has ${kids} part${kids>1?'s':''} inside (${c.t} smallest, ${c.d} done). It ticks itself when all are done.</p>` : `<div class="mfgrid"><label>Done on (empty = not done)<input type="date" class="field" id="rdeD" value="${n.done||''}"></label><label>Score (optional)<input class="field" id="rdeS" value="${esc(n.score||'')}" placeholder="e.g. 1350" autocomplete="off"></label></div>`}
+    <label for="rdeN">Note</label><textarea class="field" id="rdeN" rows="3" placeholder="What did you learn or notice? (optional)">${esc(n.note||'')}</textarea>
+    <div class="chips" style="margin-top:10px"><button class="chip" data-act="rdeMove" data-v="-1">↑ Move up</button><button class="chip" data-act="rdeMove" data-v="1">↓ Move down</button><button class="chip" data-act="rdeAddIn">＋ Add parts inside</button></div>
+    <div class="row"><button class="pbtn danger" data-act="rdeDel">Delete${kids ? ' with all inside' : ''}</button><button class="pbtn ghost" data-act="closeSheet">Cancel</button><button class="pbtn" data-act="rdeSave">Save</button></div>`); }
 function logIcon(l){ if (l.type === 'chal') return '◎'; if (l.type === 'road') return '☰'; if (l.type !== 'diary') return isVs(l) ? '⚔' : (l.people||[]).length ? '⚇' : isAmount(l) ? '▤' : '≡'; return l.theme === 'dream' ? '☾' : l.theme === 'sun' ? '☀' : l.theme === 'rose' ? '♥' : '✎'; }
 function renderLogsHome(){
   if (view.logId){ const l = S.logs.find(x => x.id === view.logId); if (l) return l.type === 'diary' ? renderDiary(l) : l.type === 'chal' ? renderChal(l) : l.type === 'road' ? renderRoad(l) : renderLog(l); view.logId = null; }
@@ -3438,6 +3455,7 @@ function safetyCard(){
     ${row(!!SY.token, 'Version history', SY.token ? 'Every change is kept as a version on GitHub. You can go back to any earlier day.' : 'Needs sync on.')}
     ${row(STORE_OK === true, 'Phone storage', STORE_OK ? 'Protected. The browser won’t clear it on its own.' : 'Not protected yet. Add the app to your home screen and open it from there.')}
     ${row(fa != null && fa <= 30, 'Backup file', fa == null ? 'Never downloaded. Keep one in Google Drive or your files.' : fa === 0 ? 'Downloaded today.' : 'Last one '+fa+' day'+(fa>1?'s':'')+' ago.')}
+    ${(() => { const kb = Math.round(new Blob([localStorage.getItem(KEY)||'']).size/1024); return row(kb < 3000, 'Data size', (kb < 1024 ? kb+' KB' : (kb/1024).toFixed(1)+' MB')+' of text. The phone keeps about 5 MB per app and sync handles about 10 MB, so you have plenty of room'+(kb >= 3000 ? ', but it is getting big. Tell me and I will slim it down.' : '.')+' Photos are stored separately and do not count.'); })()}
     ${row(true, 'Persona password', 'Only you know it. If you forget it, nobody can open Persona, not even me. Write it on paper.')}
     <div class="row" style="flex-wrap:wrap"><button class="pbtn" data-act="dlBackup">Download backup file</button><button class="pbtn ghost" data-act="pickBk">Restore from file</button>${SY.token ? `<button class="pbtn ghost" data-act="histOpen">Go back in time</button>` : ''}${undo ? `<button class="pbtn ghost" data-act="undoRestore">Undo last restore</button>` : ''}</div>
     <input type="file" id="bkFile" accept="application/json,.json" hidden>
@@ -3727,24 +3745,31 @@ const A = {
   rdAllD(){ view.rdAllD = !view.rdAllD; },
   rdFold(b){ const c = view.rdC = view.rdC || {}; c[b.dataset.id] = !c[b.dataset.id]; },
   rdTick(b){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, b.dataset.id); if (!r) return false; const n = r.node; n.done = n.done ? '' : todayKey(); save();
-    if (n.done){ const pd = r.par && rdNodeDone(r.par); toast(pd ? r.par.t+' finished ✓' : 'Done ✓ Tap it to add a note'); } },
-  rdTickU(b){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, b.dataset.id), n = r && r.node; if (!n) return false; const kids = n.kids||[];
-    if (!kids.length){ n.done = n.done ? '' : todayKey(); save(); return; }
-    const left = kids.filter(k => !k.done); if (!left.length){ ask('Untick everything in '+n.t+'?', () => { kids.forEach(k => k.done = ''); save(); }, 'Untick', 'Their done dates will be cleared.'); return false; }
+    if (n.done){ const pd = r.par && rdNodeDone(r.par); toast(pd ? r.par.t+' finished ✓' : 'Done ✓ Tap the name to add a note'); } },
+  rdTickU(b){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, b.dataset.id), n = r && r.node; if (!n) return false; const L = []; rdAll(n, x => { if (!rdKids(x).length) L.push(x); });
+    const left = L.filter(k => !k.done); if (!left.length){ ask('Untick everything in '+n.t+'?', () => { L.forEach(k => k.done = ''); save(); }, 'Untick', 'Their done dates will be cleared.'); return false; }
     ask('Mark '+left.length+' left in '+n.t+' as done today?', () => { left.forEach(k => k.done = todayKey()); save(); }, 'Mark done', 'You can change any date later.'); return false; },
   rdAdd(b){ const p = b.dataset.p || ''; RDF = {p, k: p ? 'lesson' : 'unit'}; rdfDraw(); return false; },
   rdfK(b){ RDF.names = $('rdfNames').value; RDF.qc = $('rdfQC').value; RDF.qn = ''; RDF.k = b.dataset.v; rdfDraw(); return false; },
   rdfSave(){ const l = S.logs.find(x => x.id === view.logId); let names = $('rdfNames').value.split('\n').map(x => x.trim()).filter(Boolean); const qn = ($('rdfQN').value||'').trim(), qc = Math.round(+$('rdfQC').value);
     if (!names.length && qc > 0) names = [...Array(Math.min(qc, 300))].map((_, i) => (qn || 'Item')+' '+(i+1)); if (!names.length){ toast('Write at least one name'); return false; }
-    const items = names.map(t => Object.assign({id:uid(), t, k:RDF.k, done:''}, RDF.k === 'unit' ? {kids:[]} : {}));
-    if (RDF.p){ const r = rdFind(l, RDF.p); (r.node.kids = r.node.kids || []).push(...items); if (view.rdC) delete view.rdC[RDF.p]; } else (l.nodes = l.nodes || []).push(...items);
+    const items = names.map(t => ({id:uid(), t, k:RDF.k, done:''}));
+    if (RDF.p){ const r = rdFind(l, RDF.p); if (!rdKids(r.node).length) r.node.done = ''; (r.node.kids = r.node.kids || []).push(...items); if (view.rdC) delete view.rdC[RDF.p]; } else (l.nodes = l.nodes || []).push(...items);
     RDF = null; closeSheet(); save(); toast('Added '+items.length); },
   rdEdit(b){ RDE = {id:b.dataset.id}; rdeDraw(); return false; },
-  rdeK(b){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id); r.node.t = $('rdeT').value; r.node.k = b.dataset.v; if (b.dataset.v === 'unit') r.node.kids = r.node.kids || []; rdeDraw(); return false; },
+  rdeK(b){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id); r.node.t = $('rdeT').value; r.node.k = b.dataset.v; rdeDraw(); return false; },
+  rdeAddIn(){ const id = RDE.id; RDE = null; RDF = {p:id, k:'lesson'}; rdfDraw(); return false; },
   rdeMove(b){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id), i = r.list.indexOf(r.node), j = i + +b.dataset.v; if (j < 0 || j >= r.list.length) return false; r.list.splice(i, 1); r.list.splice(j, 0, r.node); save(); render(); rdeDraw(); return false; },
-  rdeSave(){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id), n = r.node, t = $('rdeT').value.trim(); if (!t){ toast('Name it'); return false; } n.t = t;
-    if ($('rdeD')){ n.done = $('rdeD').value; n.score = $('rdeS').value.trim(); n.note = $('rdeN').value.trim(); } RDE = null; closeSheet(); save(); },
-  rdeDel(){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id); ask('Delete '+r.node.t+'?', () => { r.list.splice(r.list.indexOf(r.node), 1); RDE = null; save(); }, 'Delete'); return false; },
+  rdeSave(){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id), n = r.node, t = $('rdeT').value.trim(); if (!t){ toast('Name it'); return false; } n.t = t; n.note = $('rdeN').value.trim();
+    if ($('rdeD')){ n.done = $('rdeD').value; n.score = $('rdeS').value.trim(); } RDE = null; closeSheet(); save(); },
+  rdeDel(){ const l = S.logs.find(x => x.id === view.logId), r = rdFind(l, RDE.id); ask('Delete '+r.node.t+(rdKids(r.node).length ? ' and everything inside it' : '')+'?', () => { r.list.splice(r.list.indexOf(r.node), 1); RDE = null; save(); }, 'Delete'); return false; },
+  rdSelM(){ view.rdSelM = !view.rdSelM; view.rdSel = []; },
+  rdPick(b){ const s = view.rdSel = view.rdSel || [], id = b.dataset.id; view.rdSel = s.includes(id) ? s.filter(x => x !== id) : s.concat(id); },
+  rdSelAll(){ const l = S.logs.find(x => x.id === view.logId), f = view.rdF || 'all'; view.rdSel = (l.nodes||[]).filter(n => rdShow(n, f)).map(n => n.id); },
+  rdBulk(b){ const l = S.logs.find(x => x.id === view.logId), ids = (view.rdSel||[]).slice(), v = b.dataset.v; if (!ids.length) return false;
+    const leaves = []; ids.forEach(id => { const r = rdFind(l, id); if (r) rdAll(r.node, x => { if (!rdKids(x).length && !leaves.includes(x)) leaves.push(x); }); });
+    if (v === 'del'){ ask('Delete '+ids.length+' picked item'+(ids.length>1?'s':'')+' and everything inside them?', () => { ids.forEach(id => { const r = rdFind(l, id); if (r) r.list.splice(r.list.indexOf(r.node), 1); }); view.rdSel = []; view.rdSelM = false; save(); toast('Deleted'); }, 'Delete'); return false; }
+    leaves.forEach(x => x.done = v === 'done' ? (x.done || todayKey()) : ''); view.rdSel = []; view.rdSelM = false; save(); toast(v === 'done' ? leaves.length+' marked done' : leaves.length+' marked not done'); },
   rdRename(){ const l = S.logs.find(x => x.id === view.logId); openForm({title:'Rename', fields:[{k:'title',label:'Name',value:l.title}], onSave:v => { if (!v.title) return false; l.title = v.title; }}); return false; },
   rdDelLog(){ const l = S.logs.find(x => x.id === view.logId); ask('Delete '+l.title+' and everything in it?', () => { S.logs = S.logs.filter(x => x !== l); view.logId = null; save(); }, 'Delete'); return false; },
   logResume(){ const l = S.logs.find(x => x.id === view.logId); delete l.ended; save(); },
