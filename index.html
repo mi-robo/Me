@@ -2606,6 +2606,7 @@ function renderTime(){
   return h + (tab === 'stats' ? renderTmStats() : tab === 'acts' ? renderTmActs() : renderTmDay());
 }
 function renderTmDay(){
+  if (tmCompact(view.tmDay && view.tmDay <= todayKey() ? view.tmDay : todayKey())) save();
   const t = todayKey(), k = view.tmDay && view.tmDay <= t ? view.tmDay : t, es = tmDayE(k), isT = k === t, endM = isT ? tmNowM() : 1440;
   const D = tmAgg(k, k).days[k] || {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0}, unt = Math.max(0, endM - D.tot);
   let h = `<div class="tmnav"><button class="arrow" data-act="tmShift" data-v="-1" aria-label="Previous day">‹</button><b>${isT ? 'Today' : parse(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</b>${isT ? '<span class="tmsp"></span>' : `<button class="arrow" data-act="tmShift" data-v="1" aria-label="Next day">›</button>`}</div>`;
@@ -2719,6 +2720,11 @@ function tmLastEnd(){ const t = todayKey(), now = tmNowM(), es = tmDayE(t);
   if (es.length) return {d:t, e:tmMin(es[es.length-1].e), gap: now - tmMin(es[es.length-1].e)};
   const y = addDays(t, -1), ys = tmDayE(y); if (ys.length){ const e = tmMin(ys[ys.length-1].e); if (e < 1440 && now < e) return {d:y, e, gap: 1440 - e + now, prev:true}; }
   return null; }
+function tmCompact(d){ const L = S.time.log[d]; if (!L || L.length < 2) return 0; L.sort((a,b) => a.s.localeCompare(b.s)); let n = 0;
+  const key = e => tmIds(e).slice().sort().join('|');
+  for (let i = 0; i < L.length - 1; ){ const a = L[i], b = L[i+1];
+    if (a.e === b.s && key(a) === key(b)){ a.e = b.e; if (b.note) a.note = a.note ? a.note+'\n'+b.note : b.note; L.splice(i+1, 1); n++; } else i++; }
+  return n; }
 let TM_REPAIR = false;
 function tmMissing(){ const T = S.time; if (!T || !T.log) return []; const have = new Set((T.acts||[]).map(a => a.id)), miss = new Set();
   Object.values(T.log).forEach(L => (L||[]).forEach(e => tmIds(e).forEach(id => { if (!have.has(id)) miss.add(id); }))); if (T.live && !have.has(T.live.a)) miss.add(T.live.a); return [...miss]; }
@@ -2736,7 +2742,7 @@ async function tmRepair(){
 function tmStopLive(){ const L = S.time.live; if (!L) return 0; const st = new Date(L.start), now = new Date(); S.time.live = null; if (now - st < 60000) return 0;
   const k0 = keyOf(st), k1 = keyOf(now), s0 = tmHM(st.getHours()*60 + st.getMinutes()), e1 = tmHM(now.getHours()*60 + now.getMinutes());
   const parts = []; if (k0 === k1){ if (e1 > s0) parts.push([k0, s0, e1]); } else { parts.push([k0, s0, '24:00']); for (let k = addDays(k0, 1), n = 0; k < k1 && n < 7; k = addDays(k, 1), n++) parts.push([k, '00:00', '24:00']); if (e1 !== '00:00') parts.push([k1, '00:00', e1]); }
-  let m = 0; parts.forEach(([d, s, e]) => { const r = tmPut(d, s, e, L.a); if (!r.hit){ r.add(); m += tmMin(e) - tmMin(s); } }); return m; }
+  let m = 0; parts.forEach(([d, s, e]) => { const r = tmPut(d, s, e, L.a); if (!r.hit){ r.add(); m += tmMin(e) - tmMin(s); tmCompact(d); } }); return m; }
 function roomTile(room, name, sub, colors){
   const pat = [1,0,1,1,1,1,0,1,0];
   return `<button class="room" data-act="go" data-tab="more" data-room="${room}"><span class="ico">${pat.map((p,i) => `<i class="${p?'':'o'}" style="--c:var(--${colors[i%colors.length]})"></i>`).join('')}</span><b>${name}</b><span>${sub}</span></button>`;
@@ -3580,7 +3586,7 @@ const A = {
     const parts = tmSplit(TF.d, TF.s, TF.e), puts = parts.map(([d, s, e], i) => tmPut(d, s, e, TF.as, TF.note, i === 0 ? TF.id : null)), bad = puts.find(p => p.hit);
     if (bad){ const x = bad.hit; toast('Overlaps '+tmIds(x).map(id => tmA(id).name).join(' + ')+' '+tmClock(x.s)+' to '+tmClock(x.e)); return false; }
     if (TF.id){ const L = S.time.log[TF.d]; L.splice(L.findIndex(x => x.id === TF.id), 1); } else TF.as.forEach(id => { const a = tmAct(id); if (a) a.uses = (a.uses||0) + 1; });
-    puts.forEach(p => p.add()); TF = null; closeSheet(); save(); },
+    puts.forEach(p => p.add()); const mg = parts.reduce((a, [d]) => a + tmCompact(d), 0); TF = null; closeSheet(); save(); if (mg) toast('Joined with the block next to it'); },
   tfDel(){ const d = TF.d, id = TF.id; ask('Delete this entry?', () => { S.time.log[d] = (S.time.log[d]||[]).filter(x => x.id !== id); TF = null; save(); }, 'Delete'); return false; },
   tfGo(){ TF.a = (TF.as||[])[0]; if (!TF.a){ toast('Pick what you are doing'); return false; } if (S.time.live) tmStopLive(); S.time.live = {a:TF.a, start:new Date().toISOString()}; const a = tmAct(TF.a); if (a) a.uses = (a.uses||0) + 1; TF = null; closeSheet(); save(); },
   tmActNew(){ tmInit(); TF = {mode:'log', d:todayKey(), a:'', q:'', all:false, s:'', e:'', note:'', na:{name:'', cat:'', q:'ok', sc:false}, only:true}; tfDraw(); return false; },
