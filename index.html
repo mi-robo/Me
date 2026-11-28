@@ -625,7 +625,7 @@ nav.tabs button.on svg .f{fill:var(--accent)}
 .rdck{flex:none;width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--ink);background:var(--paper);color:#1E2440;font-family:var(--pixel);font-size:13px;cursor:pointer}
 .rdi.on .rdck,.rdu.done .rduh .rdck{background:var(--blue)}
 .rdt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:none;border:0;padding:0;color:var(--ink);text-align:left;cursor:pointer}.rdt b{font-weight:600;font-size:14.5px;word-break:break-word}.rdt small{font-size:12px;color:var(--muted)}
-.rdi.on .rdt b{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.65}
+.rdu.done .rduh .rdt b,.rdi.on .rdt b{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.65}
 .rdex{font-style:normal;font-family:var(--pixel);font-size:9px;background:var(--cherry);color:#fff;border:1.5px solid var(--ink);padding:0 4px;vertical-align:2px}
 .rdu.solo .rdi{border:0;padding:0}
 .rdadd{margin-top:8px;font-size:13px}
@@ -2373,8 +2373,8 @@ function renderRoad(l){
   h += `<div class="chips full" style="margin-bottom:12px">${[['all','All '+st.total],['left','Left '+st.left],['done','Done '+st.done]].map(([v,n]) => `<button class="chip ${f===v?'on':''}" data-act="rdF" data-v="${v}">${n}</button>`).join('')}</div>`;
   const show = x => f === 'all' || (f === 'left' ? !x.done : !!x.done);
   (l.nodes||[]).forEach(n => { const kids = n.kids||[];
-    if (kids.length || n.k === 'unit'){ const d = kids.filter(k => k.done).length, all = kids.length && d === kids.length, vis = kids.filter(show); if (!vis.length && f !== 'all' && !(f === 'left' && !kids.length)) return;
-      h += `<section class="paper full rdu ${all ? 'done' : ''}"><div class="rduh"><button class="rdck" data-act="rdTickU" data-id="${n.id}">${all ? '✓' : ''}</button><button class="rdt" data-act="rdEdit" data-id="${n.id}"><b>${esc(n.t)}</b><small>${kids.length ? d+'/'+kids.length+' done' : 'No lessons yet'}</small></button><button class="rdfold" data-act="rdFold" data-id="${n.id}">${open(n.id) ? '▾' : '▸'}</button></div>
+    if (kids.length || n.k === 'unit'){ const d = kids.filter(k => k.done).length, all = kids.length ? d === kids.length : !!n.done, vis = kids.filter(show); if (f !== 'all' && (kids.length ? !vis.length : !show(n))) return;
+      h += `<section class="paper full rdu ${all ? 'done' : ''}"><div class="rduh"><button class="rdck" data-act="rdTickU" data-id="${n.id}">${all ? '✓' : ''}</button><button class="rdt" data-act="rdEdit" data-id="${n.id}"><b>${esc(n.t)}</b><small>${kids.length ? d+'/'+kids.length+' done' : n.done ? '✓ '+shortDay(n.done) : 'No lessons inside, tick it when done'}</small></button><button class="rdfold" data-act="rdFold" data-id="${n.id}">${open(n.id) ? '▾' : '▸'}</button></div>
         ${kids.length ? `<div class="rdub"><i style="width:${Math.round(d/kids.length*100)}%"></i></div>` : ''}
         ${open(n.id) ? `<div class="rdkids">${vis.map(k => rdRow(l, k, n)).join('')}</div><button class="link rdadd" data-act="rdAdd" data-p="${n.id}">+ Add inside ${esc(n.t)}</button>` : ''}</section>`; }
     else if (show(n)) h += `<section class="paper full rdu solo">${rdRow(l, n, null)}</section>`; });
