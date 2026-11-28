@@ -1,5 +1,5 @@
 // Mi Robo Me service worker: works offline, updates in the background.
-const CACHE = 'mirobome-v98';
+const CACHE = 'mirobome-v99';
 const SHELL = ['./', './index.html', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
