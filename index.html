@@ -305,6 +305,10 @@ nav.tabs button.on svg .f{fill:var(--accent)}
   #main.r-money > .paper, #main.r-salah > .paper, #main.r-f1 > .paper, #main.r-about > .paper, #main.r-save > .paper, #main.r-settings > .paper{grid-column:span 3}
   #main.r-board > section{grid-column:span 2}
   #main.t-home > .strip, #main > .paper.full{grid-column:1 / -1}
+  #main.t-home > .hgrid{column-count:2;column-gap:26px}
+  #main.t-home > .moodrow{grid-column:1 / -1}
+  .hgrid > *{break-inside:avoid;page-break-inside:avoid}
+  .hgrid > button{width:100%}
   #main.r-jar > *, #main.j-wish > *{grid-column:2 / span 4}
   #main.j-wish > .seg{grid-column:1 / -1}
   .hello{margin-top:0}
@@ -1736,29 +1740,29 @@ function renderHome(){
     <div class="srow"><span class="sl">Habits</span><div class="bar">${activeHabits().length ? activeHabits().map(x=>`<i class="${(S.checks[x.id]||{})[t]?'on':''}" style="--c:var(--${x.color})"></i>`).join('') : '<i></i>'}</div><span class="sn">${hDone}/${activeHabits().length}</span></div>
   </section>`;
 
+  h += '<div class="hgrid">';
   h += `<section class="paper"><h2>Today’s tasks <button class="link" data-act="go" data-tab="days">Open day</button></h2>`;
   if (lo.length) h += `<div class="banner"><span>${lo.length} unfinished from before</span><button class="carry" data-act="copyAll">Copy all</button><button class="carry" data-act="go" data-tab="days">Pick</button></div>`;
   h += taskList(t, true) + addTaskRow(t) + `</section>`;
 
-  h += datesCard(t, true);
-
+  h += `<section class="paper"><h2>Habits</h2>${habitChips(t, true)}</section>`;
+  { const cs = S.logs.filter(l => l.type === 'chal' && !l.ended && l.start <= t && t <= chLast(l) && (l.goals||[]).length);
+    if (cs.length) h += `<section class="paper chhome"><h2>Challenges</h2>${cs.map(l => { const d = chDone(l, t), n = l.goals.length; return `<div class="chh ${d >= n ? 'full' : ''}"><button class="chht" data-act="srLog" data-id="${l.id}"><b>${esc(l.title)}</b><span>Day ${dayDiff(t, l.start)+1} of ${l.len} · ${d}/${n}${d >= n ? ' ✓' : ''}</span></button><div class="chgoals sm">${l.goals.map(g => chGoalRow(l, t, g)).join('')}</div></div>`; }).join('')}</section>`; }
+  const sst = salahStreak();
+  h += `<section class="paper"><h2>Salah <small>${sst ? sst+' day streak' : salahCount(t)+' of 5'}</small></h2>${prayerCard(true)}<div class="minipray">${SALAH.map((p,i) => `<button class="${salahDay(t)[i]?'on':''}" data-act="pray" data-k="${t}" data-v="${i}">${salahName(i, t)}</button>`).join('')}</div></section>`;
+  if (Object.keys(S.amal.log||{}).length){ const a = amScore(t), g = amNowG(), gx = amItems(t).filter(x => x.g === g), left = gx.filter(x => amDoneU(x,t) < amUnits(x)).length, gn = amGN(g, t);
+    h += `<button class="paper amhome" data-act="amGo"><span class="amstar sm"><span>✦</span></span><span><b>${nf(a.pts)} হাসানাত পয়েন্ট আজ</b><small>Core ${a.cD}/${a.cN}${gn && gx.length ? ', '+gn+': '+(left ? left+'টা বাকি' : 'সব শেষ ✓') : ''}</small></span><em>Open</em></button>`; }
+  { const md = []; (S.meds||[]).filter(x => !x.ended).forEach(x => medDoses(x, t).forEach(o => md.push({x, o}))); md.sort((a,b) => a.o.t.localeCompare(b.o.t));
+    if (md.length){ const left = md.filter(r => !medMk(r.x, t, r.o.k)).length;
+      h += `<section class="paper"><h2>Medicine <button class="link" data-act="go" data-tab="more" data-room="meds">Open</button></h2>${left ? md.map(r => doseRow(r.x, t, r.o, true)).join('') : `<p class="muted" style="margin:0">All ${md.length} dose${md.length>1?'s':''} marked today ✓</p>`}</section>`; } }
+  { const dl = dlActive().filter(o => o.st.k === 'open' || o.st.n <= 30).slice(0, 5);
+    if (dl.length) h += `<section class="paper"><h2>Deadlines <button class="link" data-act="dlGo">All</button></h2>${dl.map(o => { const u = dlUrg(o.st); return `<button class="dlh ${u} dl-${o.st.k}" data-act="dlGo"><span><b>${esc(o.x.title)}</b><small>${o.st.k === 'soon' ? 'Opens '+dlFmt(o.x.opens)+(o.x.due ? ', closes '+dlFmt(o.x.due) : '') : o.x.due ? 'Closes '+dlFmt(o.x.due) : 'Open, no last date yet'}</small></span><em>${dlBadgeTxt(o.st)}</em></button>`; }).join('')}</section>`; }
   if (S.time && (S.time.live || Object.keys(S.time.log||{}).length)){ tmInit(); const es = tmDayE(t), D = tmAgg(t, t).days[t] || {good:0, ok:0, waste:0, scr:0, scrw:0, tot:0}, LE = tmLastEnd(), last = LE ? LE.e : null, gapM = LE ? LE.gap : null;
     h += `<section class="paper tmhome"><h2>Time today <button class="link" data-act="tmGo">Open</button></h2>${tmLiveBar(true)}${tmStrip(es, tmNowM())}
       <div class="tmq">${['good','ok','waste'].map(q => `<span style="--c:var(--${TQ[q][1]})"><i></i>${TQ[q][0]} <b>${tmDur(D[q])}</b></span>`).join('')}<span class="tmscr">▣ <b>${tmDur(D.scr)}</b></span></div>
       ${S.time.live ? '' : `<div class="tmbtns" style="margin:10px 0 0">${gapM != null && gapM >= 15 ? `<button class="pbtn small" data-act="tmFillLast">Fill ${tmDur(gapM)} since ${tmClock(tmHM(last))}${LE.prev ? ' yesterday' : ''}</button>` : `<button class="pbtn small" data-act="tmLog">+ Log time</button>`}<button class="pbtn small ghost" data-act="tmStart">▶ Start</button></div>`}</section>`; }
-  if (Object.keys(S.amal.log||{}).length){ const a = amScore(t), g = amNowG(), gx = amItems(t).filter(x => x.g === g), left = gx.filter(x => amDoneU(x,t) < amUnits(x)).length, gn = amGN(g, t);
-    h += `<button class="paper amhome" data-act="amGo"><span class="amstar sm"><span>✦</span></span><span><b>${nf(a.pts)} হাসানাত পয়েন্ট আজ</b><small>Core ${a.cD}/${a.cN}${gn && gx.length ? ', '+gn+': '+(left ? left+'টা বাকি' : 'সব শেষ ✓') : ''}</small></span><em>Open</em></button>`; }
-  { const dl = dlActive().filter(o => o.st.k === 'open' || o.st.n <= 30).slice(0, 5);
-    if (dl.length) h += `<section class="paper"><h2>Deadlines <button class="link" data-act="dlGo">All</button></h2>${dl.map(o => { const u = dlUrg(o.st); return `<button class="dlh ${u} dl-${o.st.k}" data-act="dlGo"><span><b>${esc(o.x.title)}</b><small>${o.st.k === 'soon' ? 'Opens '+dlFmt(o.x.opens)+(o.x.due ? ', closes '+dlFmt(o.x.due) : '') : o.x.due ? 'Closes '+dlFmt(o.x.due) : 'Open, no last date yet'}</small></span><em>${dlBadgeTxt(o.st)}</em></button>`; }).join('')}</section>`; }
-  { const cs = S.logs.filter(l => l.type === 'chal' && !l.ended && l.start <= t && t <= chLast(l) && (l.goals||[]).length);
-    if (cs.length) h += `<section class="paper chhome"><h2>Challenges</h2>${cs.map(l => { const d = chDone(l, t), n = l.goals.length; return `<div class="chh ${d >= n ? 'full' : ''}"><button class="chht" data-act="srLog" data-id="${l.id}"><b>${esc(l.title)}</b><span>Day ${dayDiff(t, l.start)+1} of ${l.len} · ${d}/${n}${d >= n ? ' ✓' : ''}</span></button><div class="chgoals sm">${l.goals.map(g => chGoalRow(l, t, g)).join('')}</div></div>`; }).join('')}</section>`; }
-  h += `<section class="paper"><h2>Habits</h2>${habitChips(t, true)}</section>`;
-  { const md = []; (S.meds||[]).filter(x => !x.ended).forEach(x => medDoses(x, t).forEach(o => md.push({x, o}))); md.sort((a,b) => a.o.t.localeCompare(b.o.t));
-    if (md.length){ const left = md.filter(r => !medMk(r.x, t, r.o.k)).length;
-      h += `<section class="paper"><h2>Medicine <button class="link" data-act="go" data-tab="more" data-room="meds">Open</button></h2>${left ? md.map(r => doseRow(r.x, t, r.o, true)).join('') : `<p class="muted" style="margin:0">All ${md.length} dose${md.length>1?'s':''} marked today ✓</p>`}</section>`; } }
-  const sst = salahStreak();
-  h += `<section class="paper"><h2>Salah <small>${sst ? sst+' day streak' : salahCount(t)+' of 5'}</small></h2>${prayerCard(true)}<div class="minipray">${SALAH.map((p,i) => `<button class="${salahDay(t)[i]?'on':''}" data-act="pray" data-k="${t}" data-v="${i}">${salahName(i, t)}</button>`).join('')}</div></section>`;
-
+  h += datesCard(t, true);
+  h += '</div>';
   h += `<section class="paper moodrow"><span class="q">How’s today?${mv ? `<span class="muted" style="display:block;font-family:var(--body)">Feeling ${MOODS[mv-1].n.toLowerCase()}</span>` : ''}</span><div class="mini">${MOODS.map((m,i) => `<button class="${mv===i+1?'on':''}" style="--mc:${m.c}" data-act="mood" data-v="${i+1}" aria-label="${m.n}" title="${m.n}"></button>`).join('')}</div></section>`;
 
   const tiles = [];
