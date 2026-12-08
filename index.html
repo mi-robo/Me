@@ -673,9 +673,12 @@ section .dtrow:has(.burn){border-left-color:var(--mint);background:color-mix(in 
 .dtburn{display:block;height:4px;background:var(--mint);border:1px solid var(--ink);margin-top:3px;align-self:flex-start}
 .dtplan.now{border-top:6px solid var(--peach)}.dtplan h2{display:flex;justify-content:space-between;align-items:center}
 .dthome .dthr{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.dthome .dtring{width:84px;height:84px}.dthome .dtring::before{inset:9px}.dthome .dtring b{font-size:15px}
-.jmline{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:8px 10px;border:2px solid var(--ink);background:color-mix(in srgb,var(--mint) 14%,var(--paper));color:var(--ink);cursor:pointer;text-align:left;flex-wrap:wrap}
-.jmline span{font-family:var(--pixel);font-size:11px;background:var(--ink);color:var(--paper);padding:2px 6px}.jmline b{font-weight:700;font-size:14px}.jmline em{font-style:normal;font-size:12.5px;color:var(--muted);margin-left:auto}
-.jmline.go{background:color-mix(in srgb,var(--cherry) 18%,var(--paper))}.jmline.go em{color:var(--danger);font-weight:700}
+.jmline{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:11px 2px 0;border:0;border-top:1.5px dashed var(--line);background:none;color:var(--ink);cursor:pointer;text-align:left}
+.jmline .jml{font-family:var(--pixel);font-size:11px;color:var(--muted);letter-spacing:.3px;white-space:nowrap}
+.jmline .jmm{font-size:14.5px;white-space:nowrap}.jmline .jmm b{font-weight:700}
+.jmline em{font-style:normal;font-size:12.5px;margin-left:auto;padding:3px 8px;border:1.5px solid var(--ink);background:color-mix(in srgb,var(--mint) 22%,var(--paper));white-space:nowrap}
+.jmwrap .jmline{margin-top:0;padding-top:0;border-top:0}
+.jmline.go em{background:var(--cherry);color:#1b1b2f;font-weight:700}
 .jmhero{border-top:6px solid var(--mint)}.jmhero.go{border-top-color:var(--cherry)}.jmhero .pbig span{font-family:var(--pixel);font-size:.75em;margin-left:6px}
 .jmrow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:9px 6px;border-bottom:1.5px dashed var(--line)}.jmrow:last-of-type{border-bottom:0}
 .jmrow .pn{font-weight:700}.jmrow.past .pn,.jmrow.past .jmt{opacity:.5}.jmrow.on{background:color-mix(in srgb,var(--mint) 16%,var(--paper));border-left:4px solid var(--mint)}
@@ -1826,7 +1829,7 @@ function renderHome(){
   { const cs = S.logs.filter(l => l.type === 'chal' && !l.ended && l.start <= t && t <= chLast(l) && (l.goals||[]).length);
     if (cs.length) h += `<section class="paper chhome"><h2>Challenges</h2>${cs.map(l => { const d = chDone(l, t), n = l.goals.length; return `<div class="chh ${d >= n ? 'full' : ''}"><button class="chht" data-act="srLog" data-id="${l.id}"><b>${esc(l.title)}</b><span>Day ${dayDiff(t, l.start)+1} of ${l.len} · ${d}/${n}${d >= n ? ' ✓' : ''}</span></button><div class="chgoals sm">${l.goals.map(g => chGoalRow(l, t, g)).join('')}</div></div>`; }).join('')}</section>`; }
   const sst = salahStreak();
-  h += `<section class="paper"><h2>Salah <small>${sst ? sst+' day streak' : salahCount(t)+' of 5'}</small></h2>${prayerCard(true)}${jmLine()}<div class="minipray">${SALAH.map((p,i) => `<button class="${salahDay(t)[i]?'on':''}" data-act="pray" data-k="${t}" data-v="${i}">${salahName(i, t)}</button>`).join('')}</div></section>`;
+  h += `<section class="paper"><h2>Salah <small>${sst ? sst+' day streak' : salahCount(t)+' of 5'}</small></h2>${prayerCard(true)}<div class="minipray">${SALAH.map((p,i) => `<button class="${salahDay(t)[i]?'on':''}" data-act="pray" data-k="${t}" data-v="${i}">${salahName(i, t)}</button>`).join('')}</div>${jmLine()}</section>`;
   if (Object.keys(S.amal.log||{}).length){ const a = amScore(t), g = amNowG(), gx = amItems(t).filter(x => x.g === g), left = gx.filter(x => amDoneU(x,t) < amUnits(x)).length, gn = amGN(g, t);
     h += `<button class="paper amhome" data-act="amGo"><span class="amstar sm"><span>✦</span></span><span><b>${nf(a.pts)} হাসানাত পয়েন্ট আজ</b><small>Core ${a.cD}/${a.cN}${gn && gx.length ? ', '+gn+': '+(left ? left+'টা বাকি' : 'সব শেষ ✓') : ''}</small></span><em>Open</em></button>`; }
   if (S.diet && (Object.keys(S.diet.log||{}).length || (S.diet.cfg||{}).h)){ dtInit(); const e = dtEat(t), b = dtBurn(t), tg = dtTarget(t), w = dtDay(t).w;
@@ -3609,7 +3612,8 @@ function jmDay(k){ const x = jmSet(k); if (!x) return []; const fri = parse(k).g
 function jmNext(){ const now = new Date(), t = todayKey(); let L = jmDay(t).filter(x => x.at > now); if (!L.length) L = jmDay(addDays(t, 1)); return L[0] || null; }
 const jmDone = k => (S.jamat && S.jamat.done[k]) || [0,0,0,0,0];
 function jmLine(){ if (!jmHas()) return ''; const x = jmNext(); if (!x) return ''; const now = new Date(), go = x.leave <= now;
-  return `<button class="jmline ${go ? 'go' : ''}" data-act="jmGo"><span>Jamat</span><b>${x.n} ${fmtClock(x.at)}</b><em>${go ? 'Leave now, '+fmtLeft(x.at - now)+' left' : 'leave by '+fmtClock(x.leave)}</em></button>`; }
+  const tmr = keyOf(x.at) !== todayKey();
+  return `<button class="jmline ${go ? 'go' : ''}" data-act="jmGo"><span class="jml">Jamat${tmr ? ' · tomorrow' : ''}</span><span class="jmm"><b>${x.n}</b> ${fmtClock(x.at)}</span><em>${go ? 'Leave now · '+fmtLeft(x.at - now) : 'Leave '+fmtClock(x.leave)}</em></button>`; }
 function renderJamat(){
   jmInit(); const t = todayKey(), now = new Date(), J = S.jamat;
   if (!J.hist.length) return `<section class="paper full jmempty"><h2>Jamat times</h2><p class="muted">Write down your masjid’s jamat times. The app shows the next jamat and when to leave home, and keeps every change so you can update it whenever the masjid does.</p><button class="pbtn" data-act="jmEdit">Add jamat times</button></section>`;
@@ -3639,7 +3643,7 @@ function renderSalah(){
   h += `<div class="seg full">${[['today','Today'],['jamat','Jamat'],['month','Month'],['year','Year']].map(([k,n]) => `<button class="${tab===k?'on':''}" data-act="sTab" data-v="${k}">${n}</button>`).join('')}</div>`;
   if (tab === 'jamat') return h + renderJamat();
   if (tab === 'today'){
-    h += prayerCard() + (jmHas() ? `<div class="full" style="margin-bottom:14px">${jmLine()}</div>` : '');
+    h += prayerCard() + (jmHas() ? `<section class="paper full jmwrap">${jmLine()}</section>` : '');
     h += `<section class="paper full"><div class="streakbig"><div><b>${st}</b><span class="muted">day streak</span></div><div><b style="font-size:28px">${salahBest()}</b><span class="muted">best</span></div></div>
       <p class="muted" style="margin:10px 0 0">${salahCount(t) === 5 ? 'All 5 done today. Alhamdulillah.' : 'Pray all 5 today to '+(st ? 'keep' : 'start')+' your streak.'}</p></section>`;
     h += `<section class="paper full"><div class="dayhead" style="margin-bottom:14px"><button class="arrow" data-act="sprevDay" aria-label="Previous day">&lsaquo;</button>
