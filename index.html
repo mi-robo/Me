@@ -673,10 +673,10 @@ section .dtrow:has(.burn){border-left-color:var(--mint);background:color-mix(in 
 .dtburn{display:block;height:4px;background:var(--mint);border:1px solid var(--ink);margin-top:3px;align-self:flex-start}
 .dtplan.now{border-top:6px solid var(--peach)}.dtplan h2{display:flex;justify-content:space-between;align-items:center}
 .dthome .dthr{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.dthome .dtring{width:84px;height:84px}.dthome .dtring::before{inset:9px}.dthome .dtring b{font-size:15px}
-.jmline{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:11px 2px 0;border:0;border-top:1.5px dashed var(--line);background:none;color:var(--ink);cursor:pointer;text-align:left}
-.jmline .jml{font-family:var(--pixel);font-size:11px;color:var(--muted);letter-spacing:.3px;white-space:nowrap}
-.jmline .jmm{font-size:14.5px;white-space:nowrap}.jmline .jmm b{font-weight:700}
-.jmline em{font-style:normal;font-size:12.5px;margin-left:auto;padding:3px 8px;border:1.5px solid var(--ink);background:color-mix(in srgb,var(--mint) 22%,var(--paper));white-space:nowrap}
+.jmline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;width:100%;margin-top:14px;padding:11px 0 0;border:0;border-top:1.5px dashed var(--line);background:none;color:var(--ink);cursor:pointer;text-align:left;box-sizing:border-box}
+.jmline .jml{grid-column:1/-1;font-family:var(--pixel);font-size:11px;color:var(--muted);letter-spacing:.3px}
+.jmline .jmm{font-size:15px;min-width:0}.jmline .jmm b{font-weight:700}
+.jmline em{font-style:normal;font-size:12.5px;padding:3px 8px;border:1.5px solid var(--ink);background:color-mix(in srgb,var(--mint) 22%,var(--paper));white-space:nowrap}
 .jmwrap .jmline{margin-top:0;padding-top:0;border-top:0}
 .jmline.go em{background:var(--cherry);color:#1b1b2f;font-weight:700}
 .jmhero{border-top:6px solid var(--mint)}.jmhero.go{border-top-color:var(--cherry)}.jmhero .pbig span{font-family:var(--pixel);font-size:.75em;margin-left:6px}
@@ -1022,6 +1022,8 @@ body.sharemode .wrap{padding-bottom:30px}
 .vmid{font-family:var(--pixel);font-size:12px;color:var(--muted);white-space:nowrap}
 .vnote{grid-column:1 / -1;font-size:13px;color:var(--muted)}
 .spark{width:100%;height:70px;display:block;margin:6px 0 2px}
+.spark.lgchart{height:auto;aspect-ratio:320/120;margin:10px 0 4px}.lgchart .sg{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.lgfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.lgfoot b{color:var(--ink);font-family:var(--pixel);font-weight:400;font-size:12px;padding:2px 7px;border:1.5px solid var(--ink)}.lgfoot b.up{background:color-mix(in srgb,var(--mint) 30%,var(--paper))}.lgfoot b.down{background:color-mix(in srgb,var(--cherry) 25%,var(--paper))}
 .wkhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .wkhead b{font-family:var(--pixel);font-size:20px}
 .wkstat{font-size:13px;color:var(--muted)}
@@ -2208,9 +2210,16 @@ function logChart(l){
     const es = logSorted(l), series = ppl.map(p => es.map((e,i) => [i, pVal(e, p.id)]).filter(x => x[1] != null));
     const vals = series.flat().map(x => x[1]); if (vals.length < 2) return '';
     const min = Math.min(...vals), max = Math.max(...vals), rng = (max - min) || 1, n = Math.max(1, es.length - 1);
-    const X = i => Math.round(i/n*(W-8))+4, Y = v => Math.round(H-6-(v-min)/rng*(H-12));
-    return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Progress chart">${series.map((sr,si) => sr.length ? `<polyline points="${sr.map(p => X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${pCol(l, ppl[si].id)}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${sr.map(p => `<rect x="${X(p[0])-3}" y="${Y(p[1])-3}" width="6" height="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join('')}` : '').join('')}</svg>
-      <div class="muted" style="display:flex;justify-content:space-between"><span>Low ${nf(min)}</span><span>High ${nf(max)}</span></div>${legend}`;
+    const CW = 320, CH = 120, PL = 6, PR = 10, PT = 12, PB = 10, many = es.length > 14;
+    const X = i => +(PL + i/n*(CW-PL-PR)).toFixed(1), Y = v => +(CH-PB-(v-min)/rng*(CH-PT-PB)).toFixed(1);
+    const grid = [0, .5, 1].map(f => `<line x1="0" x2="${CW}" y1="${Y(min + f*rng)}" y2="${Y(min + f*rng)}" class="sg"/>`).join('');
+    const body = series.map((sr, si) => { if (!sr.length) return ''; const c = pCol(l, ppl[si].id), pts = sr.map(p => X(p[0])+','+Y(p[1])).join(' '), last = sr[sr.length-1];
+      const area = !multi ? `<polygon points="${X(sr[0][0])},${CH-PB} ${pts} ${X(last[0])},${CH-PB}" fill="${c}" opacity=".14"/>` : '';
+      const dots = (many ? [last] : sr).map(p => `<rect x="${X(p[0])-3.5}" y="${Y(p[1])-3.5}" width="7" height="7" fill="${p === last ? c : 'var(--paper)'}" stroke="var(--ink)" stroke-width="1.5"/>`).join('');
+      return area + `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` + dots; }).join('');
+    const s0 = series[0] || [], first = s0.length ? s0[0][1] : null, now = s0.length ? s0[s0.length-1][1] : null, diff = first != null ? now - first : 0;
+    return `<svg class="spark lgchart" viewBox="0 0 ${CW} ${CH}" aria-label="Progress chart">${grid}${body}</svg>
+      <div class="muted lgfoot"><span>Low ${nf(min)}</span>${!multi && s0.length > 1 ? `<b class="${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '+' : ''}${nf(diff)} since start</b>` : ''}<span>High ${nf(max)}</span></div>${legend}`;
   }
   const {days, T} = dayTable(l), ds = days.slice(-14); if (!ds.length) return '';
   const max = Math.max(1, ...ds.flatMap(k => Object.values(T[k]).map(r => r.v))), gw = W / ds.length, bw = Math.max(2, (gw - 4) / ppl.length);
