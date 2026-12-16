@@ -653,7 +653,7 @@ nav.tabs button.on svg .f{fill:var(--accent)}
 .dtring.over{background:conic-gradient(var(--cherry) 360deg,var(--cherry) 0)}
 .dtring::before{content:'';position:absolute;inset:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
 .dtring b,.dtring span{position:relative}.dtring b{font-family:var(--pixel);font-size:19px;font-weight:400;line-height:1.1}.dtring span{font-size:10.5px;color:var(--muted)}
-.dtnums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dtnums div{border:2px solid var(--ink);padding:5px 7px;min-width:0}.dtnums span{display:block;font-size:11px;color:var(--muted)}.dtnums b{font-family:var(--pixel);font-weight:400;font-size:16px}
+.dtnums{display:flex;flex-direction:column;gap:5px;min-width:0}.dtnums div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border:2px solid var(--ink);padding:5px 9px;min-width:0}.dtnums span{font-size:12px;color:var(--muted)}.dtnums b{font-family:var(--pixel);font-weight:400;font-size:15px;white-space:nowrap}
 .dtnums .neg b{color:var(--danger)}
 .dtw{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1.5px dashed var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
 .dtwv{font-family:var(--pixel);font-size:18px;background:none;border:2px solid var(--ink);color:var(--ink);padding:3px 10px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
@@ -672,6 +672,25 @@ section .dtrow:has(.burn){border-left-color:var(--mint);background:color-mix(in 
 .dtst{position:relative}.dtst b{position:absolute;left:-5px;right:-5px;border-top:2px dashed var(--muted)}
 .dtburn{display:block;height:4px;background:var(--mint);border:1px solid var(--ink);margin-top:3px;align-self:flex-start}
 .dtplan.now{border-top:6px solid var(--peach)}.dtplan h2{display:flex;justify-content:space-between;align-items:center}
+.wcard{border-top:6px solid var(--blue)}.wcard.done{border-top-color:var(--mint)}
+.wtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}.wtop b{font-family:var(--pixel);font-weight:400;font-size:24px}.wtop b small{font-size:13px;color:var(--muted)}.wtop span{font-size:13px;color:var(--muted)}
+.wcells{display:grid;gap:5px;margin-bottom:12px}.wcells i{height:22px;border:2px solid var(--ink);background:var(--empty)}.wcells i.on{background:var(--blue);box-shadow:inset 0 -6px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap}
+.wmini{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}.wmini .wtop{margin-bottom:8px}.wmini .wtop>span{font-family:var(--pixel);font-size:12px;color:var(--ink)}.wmini .wtop b{font-size:17px;margin-right:auto}.wmini .wtop em{font-style:normal;font-size:12px;color:var(--accent);font-weight:700}.wmini .wcells i{height:14px}
+.wcal{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 6px}.wcal i,.wl i{width:15px;height:15px;border:1.5px solid var(--ink);background:var(--empty);display:inline-block}
+.wcal i.f1,.wl i.f1{background:color-mix(in srgb,var(--blue) 25%,var(--paper))}.wcal i.f2,.wl i.f2{background:color-mix(in srgb,var(--blue) 55%,var(--paper))}.wcal i.f3,.wl i.f3{background:color-mix(in srgb,var(--blue) 80%,var(--paper))}.wcal i.f4,.wl i.f4{background:var(--blue)}
+.wcal i.today{outline:2px solid var(--accent);outline-offset:1px}.wl{display:inline-flex;align-items:center;gap:5px}
+.lhero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}.lhero b{display:block;font-family:var(--pixel);font-weight:400;font-size:40px;line-height:1;color:var(--accent)}.lhero b.neg{color:var(--danger)}.lhero span{font-size:12.5px;color:var(--muted)}
+.lnow{text-align:right}.lnow b{font-size:22px;color:var(--ink)}
+.lgoal{margin-bottom:12px}.lcells{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-bottom:5px}.lcells i{height:14px;border:1.5px solid var(--ink);background:var(--empty)}.lcells i.on{background:var(--mint)}.lgoal span{font-size:12.5px;color:var(--muted)}
+.lper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lper div{border:2px solid var(--ink);padding:6px 8px;min-width:0}.lper span{display:block;font-size:11.5px;color:var(--muted)}.lper b{font-family:var(--pixel);font-weight:400;font-size:14px;white-space:nowrap}
+.lper b.g,.lbc em.g{color:var(--accent)}.lper b.r,.lbc em.r{color:var(--danger)}
+.lbars{display:flex;gap:6px;align-items:stretch;padding:4px 2px}.lbc{flex:1;min-width:38px;display:flex;flex-direction:column;align-items:center}
+.lbc em{font-style:normal;font-family:var(--pixel);font-size:10px;margin-bottom:3px;white-space:nowrap}
+.lbup,.lbdn{width:24px;display:flex;flex-direction:column;gap:2px}.lbup{justify-content:flex-end;border-bottom:2px solid var(--ink);padding-bottom:2px}.lbdn{justify-content:flex-start;padding-top:2px}
+.lbup i,.lbdn i{display:block;height:10px;border:1.5px solid var(--ink);flex:none}.lbup i{background:var(--mint)}.lbdn i{background:var(--cherry)}
+.lbc small{font-size:10.5px;color:var(--muted);white-space:nowrap;margin-top:3px}
+.dth3{font-family:var(--pixel);font-weight:400;font-size:13px;margin:16px 0 0}
 .dthome .dthr{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.dthome .dtring{width:84px;height:84px}.dthome .dtring::before{inset:9px}.dthome .dtring b{font-size:15px}
 .jmline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;width:100%;margin-top:14px;padding:11px 0 0;border:0;border-top:1.5px dashed var(--line);background:none;color:var(--ink);cursor:pointer;text-align:left;box-sizing:border-box}
 .jmline .jml{grid-column:1/-1;font-family:var(--pixel);font-size:11px;color:var(--muted);letter-spacing:.3px}
@@ -1834,9 +1853,9 @@ function renderHome(){
   h += `<section class="paper"><h2>Salah <small>${sst ? sst+' day streak' : salahCount(t)+' of 5'}</small></h2>${prayerCard(true)}<div class="minipray">${SALAH.map((p,i) => `<button class="${salahDay(t)[i]?'on':''}" data-act="pray" data-k="${t}" data-v="${i}">${salahName(i, t)}</button>`).join('')}</div>${jmLine()}</section>`;
   if (Object.keys(S.amal.log||{}).length){ const a = amScore(t), g = amNowG(), gx = amItems(t).filter(x => x.g === g), left = gx.filter(x => amDoneU(x,t) < amUnits(x)).length, gn = amGN(g, t);
     h += `<button class="paper amhome" data-act="amGo"><span class="amstar sm"><span>✦</span></span><span><b>${nf(a.pts)} হাসানাত পয়েন্ট আজ</b><small>Core ${a.cD}/${a.cN}${gn && gx.length ? ', '+gn+': '+(left ? left+'টা বাকি' : 'সব শেষ ✓') : ''}</small></span><em>Open</em></button>`; }
-  if (S.diet && (Object.keys(S.diet.log||{}).length || (S.diet.cfg||{}).h)){ dtInit(); const e = dtEat(t), b = dtBurn(t), tg = dtTarget(t), w = dtDay(t).w;
-    h += `<section class="paper dthome"><h2>Diet today <button class="link" data-act="dtGo" data-v="${t}">Open</button></h2><div class="dthr">${dtRing(e, tg)}<div class="dtnums"><div><span>Eaten</span><b>${kc(e)}</b></div><div><span>Burned</span><b>${kc(b)}</b></div><div><span>Weight</span><b>${w ? nf(w) : '-'}</b></div></div></div>
-      <div class="tmbtns" style="margin:10px 0 0"><button class="pbtn small" data-act="dtAddF" data-d="${t}">+ Food</button><button class="pbtn small ghost" data-act="dtAddX" data-d="${t}">+ Exercise</button>${w ? '' : `<button class="pbtn small ghost" data-act="dtW" data-d="${t}">Weigh in</button>`}</div></section>`; }
+  if (S.diet && (Object.keys(S.diet.log||{}).length || (S.diet.cfg||{}).h || (S.diet.cfg||{}).target)){ dtInit(); const e = dtEat(t), tg = dtTarget(t), w = dtDay(t).w;
+    h += `<section class="paper dthome"><h2>Diet today <button class="link" data-act="dtGo" data-v="${t}">Open</button></h2><div class="dthr">${dtRing(e, tg)}<div class="dtnums"><div><span>Eaten</span><b>${kc(e)}</b></div><div><span>Left</span><b>${tg ? kc(Math.max(0, tg - e)) : '-'}</b></div><div><span>Weight</span><b>${w ? nf(w) : '-'}</b></div></div></div>
+      <div class="tmbtns" style="margin:10px 0 0"><button class="pbtn small" data-act="dtAddF" data-d="${t}">+ Food</button>${w ? '' : `<button class="pbtn small ghost" data-act="dtW" data-d="${t}">Weigh in</button>`}</div>${dtWaterCard(t, true)}</section>`; }
   { const md = []; (S.meds||[]).filter(x => !x.ended).forEach(x => medDoses(x, t).forEach(o => md.push({x, o}))); md.sort((a,b) => a.o.t.localeCompare(b.o.t));
     if (md.length){ const left = md.filter(r => !medMk(r.x, t, r.o.k)).length;
       h += `<section class="paper"><h2>Medicine <button class="link" data-act="go" data-tab="more" data-room="meds">Open</button></h2>${left ? md.map(r => doseRow(r.x, t, r.o, true)).join('') : `<p class="muted" style="margin:0">All ${md.length} dose${md.length>1?'s':''} marked today ✓</p>`}</section>`; } }
@@ -3045,22 +3064,6 @@ function renderDiet(){
   dtInit(); const tab = view.dtTab || 'day';
   return roomHead('Diet') + `<div class="ptabs full">${[['day','Today'],['prog','Progress'],['plan','Plan']].map(([v,n]) => `<button class="${tab===v?'on':''}" data-act="dtTab" data-v="${v}">${n}</button>`).join('')}</div>` + (tab === 'prog' ? renderDietProg() : tab === 'plan' ? renderDietPlan() : renderDietDay());
 }
-function renderDietDay(){
-  const t = todayKey(), k = view.dtDay && view.dtDay <= t ? view.dtDay : t, D = dtDay(k), eat = dtEat(k), burn = dtBurn(k), tgt = dtTarget(k), c = S.diet.cfg, left = tgt ? tgt - eat + burn : 0;
-  let h = `<div class="tmnav"><button class="arrow" data-act="dtShift" data-v="-1">‹</button><b>${k === t ? 'Today' : parse(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</b>${k === t ? '<span class="tmsp"></span>' : `<button class="arrow" data-act="dtShift" data-v="1">›</button>`}</div>`;
-  if (!c.h || !c.age || !dtWeightOn(k)) h += `<section class="paper full dtsetup"><b>Set your body and goal first</b><span>Height, age and weight let the app work out how many calories you need, your daily target and how much exercise burns.</span><button class="pbtn small" data-act="dtCfg">Set up</button></section>`;
-  h += `<section class="paper full dttop">${dtRing(eat, tgt)}<div class="dtnums">
-      <div><span>Eaten</span><b>${kc(eat)}</b></div><div><span>Burned</span><b>${kc(burn)}</b></div>
-      <div class="${tgt && left < 0 ? 'neg' : ''}"><span>${tgt ? (left >= 0 ? 'Left' : 'Over') : 'Net'}</span><b>${tgt ? kc(Math.abs(left)) : kc(eat - burn)}</b></div></div>
-    <div class="dtw"><span>Weight ${k === t ? 'today' : 'that day'}</span>${D.w ? `<button class="dtwv" data-act="dtW">${nf(D.w)} kg</button>` : `<button class="pbtn small ghost" data-act="dtW">+ Weigh in</button>`}</div>
-    ${tgt ? `<p class="muted dtnote">Target ${kc(tgt)} kcal${+c.target ? ' (set by you)' : ', from your body and a '+(+c.def||500)+' kcal daily deficit'}. Exercise you log adds back to what's left.</p>` : ''}</section>`;
-  h += `<section class="paper full"><h2>Food <button class="link" data-act="dtPaste">Paste a list</button></h2>`;
-  MEALS.forEach(([m, n]) => { const xs = (D.f||[]).filter(e => (e.meal||'s') === m); const sum = xs.reduce((a, e) => a + (+e.kcal||0), 0);
-    h += `<div class="dtmeal"><div class="dtmh"><b>${n}</b><span>${sum ? kc(sum)+' kcal' : ''}</span><button class="rdplus" data-act="dtAddF" data-m="${m}" aria-label="Add to ${n}">＋</button></div>${xs.map(e => `<button class="dtrow" data-act="dtEditF" data-id="${e.id}"><span><b>${esc(e.name)}</b><small>${e.q && +e.q !== 1 ? nf(+e.q)+' × ' : ''}${esc(e.unit||'')}</small></span><em>${kc(e.kcal)}</em></button>`).join('')}</div>`; });
-  h += `</section>`;
-  h += `<section class="paper full"><h2>Exercise <button class="link" data-act="dtAddX">+ Add</button></h2>${(D.x||[]).length ? D.x.map(e => `<button class="dtrow" data-act="dtEditX" data-id="${e.id}"><span><b>${esc(e.name||e.type)}</b><small>${e.min} min${e.int && e.int !== 'Normal' ? ', '+esc(e.int.toLowerCase()) : ''}${e.watch ? ', from watch' : ''}</small></span><em class="burn">−${kc(e.kcal)}</em></button>`).join('') : '<p class="muted" style="margin:0">Nothing yet.</p>'}</section>`;
-  return h;
-}
 function dtSeries(from, to){ const days = []; for (let k = from, n = 0; k <= to && n < 800; k = addDays(k, 1), n++) days.push(k); return days; }
 function dtLine(pts, goal){
   if (pts.length < 1) return '';
@@ -3073,35 +3076,95 @@ function dtLine(pts, goal){
     ${pts.map(p => `<rect x="${X(p[0])-3}" y="${Y(p[1])-3}" width="6" height="6"/>`).join('')}
     <text x="${P}" y="${H-5}">${shortDay(d0)}</text><text x="${W-P}" y="${H-5}" text-anchor="end">${shortDay(xs[xs.length-1])}</text></svg>`;
 }
+function renderDietDay(){
+  const t = todayKey(), k = view.dtDay && view.dtDay <= t ? view.dtDay : t, D = dtDay(k), eat = dtEat(k), tgt = dtTarget(k), c = S.diet.cfg, left = tgt ? tgt - eat : 0;
+  let h = `<div class="tmnav"><button class="arrow" data-act="dtShift" data-v="-1">‹</button><b>${k === t ? 'Today' : parse(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</b>${k === t ? '<span class="tmsp"></span>' : `<button class="arrow" data-act="dtShift" data-v="1">›</button>`}</div>`;
+  if (!+c.target && (!c.h || !c.age || !dtWeightOn(k))) h += `<section class="paper full dtsetup"><b>Set your body and goal first</b><span>Height, age and weight let the app work out your daily calorie target. Or just type the target your diet chat gave you.</span><button class="pbtn small" data-act="dtCfg">Set up</button></section>`;
+  h += `<section class="paper full dttop">${dtRing(eat, tgt)}<div class="dtnums">
+      <div><span>Eaten</span><b>${kc(eat)}</b></div><div><span>Target</span><b>${tgt ? kc(tgt) : '-'}</b></div>
+      <div class="${tgt && left < 0 ? 'neg' : ''}"><span>${left >= 0 ? 'Left' : 'Over'}</span><b>${tgt ? kc(Math.abs(left)) : '-'}</b></div></div>
+    <div class="dtw"><span>Weight ${k === t ? 'today' : 'that day'}</span>${D.w ? `<button class="dtwv" data-act="dtW">${nf(D.w)} kg</button>` : `<button class="pbtn small ghost" data-act="dtW">+ Weigh in</button>`}</div></section>`;
+  h += dtWaterCard(k);
+  h += `<section class="paper full"><h2>Food <button class="link" data-act="dtPaste">Paste a list</button></h2>`;
+  MEALS.forEach(([m, n]) => { const xs = (D.f||[]).filter(e => (e.meal||'s') === m); const sum = xs.reduce((a, e) => a + (+e.kcal||0), 0);
+    h += `<div class="dtmeal"><div class="dtmh"><b>${n}</b><span>${sum ? kc(sum)+' kcal' : ''}</span><button class="rdplus" data-act="dtAddF" data-m="${m}" aria-label="Add to ${n}">＋</button></div>${xs.map(e => `<button class="dtrow" data-act="dtEditF" data-id="${e.id}"><span><b>${esc(e.name)}</b><small>${e.q && +e.q !== 1 ? nf(+e.q)+' × ' : ''}${esc(e.unit||'')}</small></span><em>${kc(e.kcal)}</em></button>`).join('')}</div>`; });
+  h += `</section>`;
+  if (tgt) h += `<p class="muted dtnote full" style="margin:0 0 14px">Target ${kc(tgt)} kcal${+c.target ? ' (set by you)' : ', from your body and a '+(+c.def||500)+' kcal daily deficit'}. <button class="link" data-act="dtCfg">Change</button></p>`;
+  return h;
+}
+/* water */
+const dtWGoal = () => +S.diet.cfg.water || 4000;
+const dtWater = k => (dtDay(k).wa||[]).reduce((a, v) => a + (+v||0), 0);
+const lit = ml => nf(Math.round(ml/10)/100);
+function dtWaterCard(k, mini){
+  const ml = dtWater(k), g = dtWGoal(), cells = Math.max(4, Math.round(g/250)), full = Math.min(cells, Math.floor(ml/250)), done = ml >= g;
+  const grid = `<div class="wcells" style="grid-template-columns:repeat(${Math.min(cells, 8)},1fr)">${Array.from({length:cells}, (_, i) => `<i class="${i < full ? 'on' : ''}"></i>`).join('')}</div>`;
+  const btns = `<div class="wbtns"><button class="pbtn small" data-act="waAdd" data-v="250" data-d="${k}">+ Glass</button><button class="pbtn small ghost" data-act="waAdd" data-v="500" data-d="${k}">+ 500 ml</button>${mini ? '' : `<button class="pbtn small ghost" data-act="waAdd" data-v="1000" data-d="${k}">+ 1 L</button><button class="pbtn small ghost" data-act="waCustom" data-d="${k}">Other</button>`}</div>`;
+  if (mini) return `<div class="wmini"><div class="wtop"><span>Water</span><b>${lit(ml)} <small>/ ${lit(g)} L</small></b>${done ? '<em>Done ✓</em>' : ''}</div>${grid}${btns}</div>`;
+  return `<section class="paper full wcard ${done ? 'done' : ''}"><h2>Water <span style="display:flex;gap:12px;align-items:center">${(dtDay(k).wa||[]).length ? `<button class="link" data-act="waUndo" data-d="${k}">Undo</button>` : ''}<button class="link" data-act="waGoal">Goal</button></span></h2>
+    <div class="wtop"><b>${lit(ml)} <small>/ ${lit(g)} L</small></b><span>${done ? 'Goal reached ✓' : lit(g - ml)+' L to go'}</span></div>${grid}${btns}<p class="muted" style="font-size:12px;margin:8px 0 0">Each square is one glass (250 ml).</p></section>`;
+}
+/* weight lost */
+function dtWAt(k){ const ws = dtWeights(); let r = null; for (const p of ws){ if (p[0] <= k) r = p; else break; } return r; }
+function dtLostIn(a, b){ const ws = dtWeights(), inR = ws.filter(p => p[0] >= a && p[0] <= b); if (!inR.length) return null; const before = dtWAt(addDays(a, -1)), s = before ? before[1] : inR[0][1];
+  if (!before && inR.length < 2) return null; return Math.round((s - inR[inR.length-1][1])*10)/10; }
+const wkStart = k => addDays(k, -((parse(k).getDay() + 1) % 7)); // weeks start Saturday
+const moStart = k => k.slice(0, 8) + '01';
+function dtLostBars(mode){
+  const t = todayKey(), B = [];
+  if (mode === 'mo'){ for (let i = 11; i >= 0; i--){ const d = parse(moStart(t)); d.setMonth(d.getMonth() - i); const a = keyOf(d), e = new Date(d.getFullYear(), d.getMonth()+1, 0), b = keyOf(e) > t ? t : keyOf(e); B.push({a, b, lab:d.toLocaleDateString('en-GB',{month:'short'}), v:dtLostIn(a, b)}); } }
+  else { const s0 = wkStart(t); for (let i = 11; i >= 0; i--){ const a = addDays(s0, -7*i), b = addDays(a, 6) > t ? t : addDays(a, 6); B.push({a, b, lab:parse(a).getDate()+' '+parse(a).toLocaleDateString('en-GB',{month:'short'}), v:dtLostIn(a, b)}); } }
+  const first = B.findIndex(x => x.v != null), L = first < 0 ? [] : B.slice(first); if (!L.length) return '<p class="muted" style="margin:0">Weigh in a few times to see this.</p>';
+  const mx = Math.max(...L.map(x => Math.abs(x.v||0)), .1), unit = [0.1,0.2,0.25,0.5,1,2,5].find(u => mx/u <= 6) || 5, Nu = Math.max(1, Math.ceil(Math.max(0, ...L.map(x => x.v||0))/unit)), Nd = Math.ceil(Math.max(0, ...L.map(x => -(x.v||0)))/unit);
+  const col = x => { const n = x.v == null ? 0 : Math.round(Math.abs(x.v)/unit) || (x.v ? 1 : 0), up = x.v > 0;
+    return `<div class="lbc"><em class="${x.v == null ? '' : up ? 'g' : x.v < 0 ? 'r' : ''}">${x.v == null ? '·' : (x.v > 0 ? '−' : x.v < 0 ? '+' : '')+nf(Math.abs(x.v))}</em>
+      <div class="lbup" style="height:${Nu*12+4}px">${up ? '<i></i>'.repeat(n) : ''}</div><div class="lbdn" style="height:${Nd*12+2}px">${x.v < 0 ? '<i></i>'.repeat(n) : ''}</div><small>${x.lab}</small></div>`; };
+  return `<div class="wkscroll"><div class="lbars" style="min-width:${L.length*44}px">${L.map(col).join('')}</div></div><p class="muted" style="font-size:12px;margin:6px 0 0">Green going up = kg lost. Red going down = kg gained. Each block ≈ ${nf(unit)} kg.</p>`;
+}
 function renderDietProg(){
   const t = todayKey(), c = S.diet.cfg, ws = dtWeights(), r = view.dtR || 'week', first = Object.keys(S.diet.log).sort()[0] || t;
-  const from = r === 'week' ? addDays(t, -6) : r === 'month' ? addDays(t, -29) : r === 'year' ? addDays(t, -364) : first, days = dtSeries(from, t), logged = days.filter(k => (dtDay(k).f||[]).length);
-  let h = `<section class="paper full"><h2>Weight <button class="link" data-act="dtCfg">Body &amp; goal</button></h2>`;
+  let h = `<section class="paper full"><h2>Weight lost <button class="link" data-act="dtCfg">Body &amp; goal</button></h2>`;
   if (!ws.length) h += `<p class="muted" style="margin:0">Weigh in on the Today tab to see your progress here. Same time each day works best, like right after waking up.</p>`;
-  else { const s0 = +c.start || ws[0][1], now = ws[ws.length-1][1], lost = s0 - now, wk = ws.length > 1 ? (ws[0][1] - now) / Math.max(1, dayDiff(ws[ws.length-1][0], ws[0][0]))*7 : 0, goal = +c.goal, togo = goal ? now - goal : 0;
-    h += `<div class="chstats"><div><b>${nf(now)}</b><span>now (kg)</span></div><div><b>${lost >= 0 ? '−'+nf(Math.round(lost*10)/10) : '+'+nf(Math.round(-lost*10)/10)}</b><span>since ${nf(s0)} kg</span></div><div><b>${goal ? nf(Math.round(Math.max(0, togo)*10)/10) : '-'}</b><span>${goal ? 'kg to '+nf(goal) : 'set a goal'}</span></div></div>
-      ${dtLine(ws.slice(-120), goal)}
-      <p class="muted dtnote">${wk > 0.05 ? `Losing about ${nf(Math.round(wk*100)/100)} kg a week${goal && togo > 0 ? `, so about ${Math.ceil(togo/wk)} weeks to your goal` : ''}.` : ws.length > 1 ? 'Not dropping yet. Daily weight jumps with water and food, so judge the dotted 7-day average line, not single days.' : 'One weigh-in so far.'} ${wk > 1 ? 'More than 1 kg a week is fast; slow and steady keeps muscle and is easier to keep up.' : ''}</p>`; }
+  else { const s0 = +c.start || ws[0][1], now = ws[ws.length-1][1], lost = Math.round((s0 - now)*10)/10, goal = +c.goal, need = goal ? s0 - goal : 0, pct = need > 0 ? Math.max(0, Math.min(1, lost/need)) : 0;
+    const per = [['This week', wkStart(t)], ['This month', moStart(t)], ['This year', t.slice(0,4)+'-01-01']].map(([n, a]) => [n, dtLostIn(a, t)]);
+    const wk = ws.length > 1 ? (ws[0][1] - now) / Math.max(1, dayDiff(ws[ws.length-1][0], ws[0][0]))*7 : 0;
+    h += `<div class="lhero"><div><b class="${lost < 0 ? 'neg' : ''}">${lost >= 0 ? nf(lost) : '+'+nf(-lost)}</b><span>kg ${lost >= 0 ? 'lost' : 'gained'} since ${nf(s0)} kg</span></div><div class="lnow"><b>${nf(now)}</b><span>kg now</span></div></div>
+      ${goal ? `<div class="lgoal"><div class="lcells">${Array.from({length:20}, (_, i) => `<i class="${i < Math.round(pct*20) ? 'on' : ''}"></i>`).join('')}</div><span>${Math.round(pct*100)}% of the way to ${nf(goal)} kg${now > goal ? ', '+nf(Math.round((now-goal)*10)/10)+' kg to go' : ' ✓'}</span></div>` : ''}
+      <div class="lper">${per.map(([n, v]) => `<div><span>${n}</span><b class="${v == null ? '' : v > 0 ? 'g' : v < 0 ? 'r' : ''}">${v == null ? '-' : (v > 0 ? '−' : v < 0 ? '+' : '')+nf(Math.abs(v))+' kg'}</b></div>`).join('')}</div>
+      <div class="seg" style="margin:14px 0 8px">${[['wk','By week'],['mo','By month']].map(([v, n]) => `<button class="${(view.dtLB||'wk')===v?'on':''}" data-act="dtLB" data-v="${v}">${n}</button>`).join('')}</div>
+      ${dtLostBars(view.dtLB || 'wk')}
+      <h3 class="dth3">Every weigh-in</h3>${dtLine(ws.slice(-120), goal)}
+      <p class="muted dtnote">${wk > 0.05 ? `Losing about ${nf(Math.round(wk*100)/100)} kg a week${goal && now > goal ? `, so about ${Math.ceil((now-goal)/wk)} weeks to your goal` : ''}.` : ws.length > 1 ? 'Not dropping yet. Daily weight jumps with water and food, so judge the dotted 7-day average line, not single days.' : 'One weigh-in so far.'}${wk > 1 ? ' More than 1 kg a week is fast; slow and steady keeps muscle.' : ''}</p>`; }
   h += `</section>`;
+  const from = r === 'week' ? addDays(t, -6) : r === 'month' ? addDays(t, -29) : r === 'year' ? addDays(t, -364) : first, days = dtSeries(from < first && r !== 'week' && r !== 'month' ? first : from, t);
   h += `<div class="chips full" style="margin-bottom:12px">${[['week','7 days'],['month','30 days'],['year','Year'],['all','All']].map(([v,n]) => `<button class="chip ${r===v?'on':''}" data-act="dtR" data-v="${v}">${n}</button>`).join('')}</div>`;
-  if (!logged.length && !days.some(k => (dtDay(k).x||[]).length)) return h + `<section class="paper full"><div class="empty">No food or exercise logged in this range yet.</div></section>`;
-  const eat = logged.reduce((a, k) => a + dtEat(k), 0), burn = days.reduce((a, k) => a + dtBurn(k), 0), mins = days.reduce((a, k) => a + (dtDay(k).x||[]).reduce((b, e) => b + (+e.min||0), 0), 0), n = logged.length || 1;
-  const deficit = logged.reduce((a, k) => a + (dtTdee(k) ? dtTdee(k) - dtEat(k) + dtBurn(k) : 0), 0);
-  h += `<section class="paper full"><h2>Calories <span class="muted">${logged.length} day${logged.length===1?'':'s'} with food logged</span></h2>
-    <div class="chstats"><div><b>${kc(eat/n)}</b><span>eaten a day</span></div><div><b>${kc(burn/Math.max(1, days.length))}</b><span>burned a day</span></div><div><b>${tmDur(mins)}</b><span>exercise</span></div></div>
-    ${dtBars(days)}
-    ${deficit ? `<p class="muted dtnote">Estimated total deficit ${kc(deficit)} kcal, about ${nf(Math.round(deficit/7700*10)/10)} kg of fat by the math (7,700 kcal ≈ 1 kg). Real weight change can differ, since logs and calorie numbers are estimates.</p>` : ''}</section>`;
+  h += dtWaterStats(days);
+  const logged = days.filter(k => (dtDay(k).f||[]).length);
+  if (!logged.length) return h + `<section class="paper full"><div class="empty">No food logged in this range yet.</div></section><div class="row"><button class="pbtn" data-act="dtReport">Copy report for my diet chat</button></div>`;
+  const eat = logged.reduce((a, k) => a + dtEat(k), 0), n = logged.length, onT = logged.filter(k => dtTarget(k) && dtEat(k) <= dtTarget(k)).length;
+  h += `<section class="paper full"><h2>Calories <span class="muted">${n} day${n===1?'':'s'} logged</span></h2>
+    <div class="chstats"><div><b>${kc(eat/n)}</b><span>eaten a day</span></div><div><b>${onT}</b><span>days on target</span></div><div><b>${n - onT}</b><span>days over</span></div></div>${dtBars(days)}</section>`;
   const fm = {}; logged.forEach(k => (dtDay(k).f||[]).forEach(e => { const o = fm[e.name] = fm[e.name] || {k:0, n:0}; o.k += +e.kcal||0; o.n++; }));
   const top = Object.entries(fm).sort((a,b) => b[1].k - a[1].k).slice(0, 8), mx = top.length ? top[0][1].k : 1;
   if (top.length) h += `<section class="paper full"><h2>Where the calories came from</h2>${top.map(([nm, o]) => `<div class="tmrow"><span class="tmrn">${esc(nm)}</span><span class="tmrt"><b>${kc(o.k)}</b><small>${o.n} time${o.n>1?'s':''}</small></span><span class="tmrb"><i style="width:${Math.round(o.k/mx*100)}%;background:var(--peach)"></i></span></div>`).join('')}</section>`;
   h += `<div class="row"><button class="pbtn" data-act="dtReport">Copy report for my diet chat</button></div>`;
   return h;
 }
+function dtWaterStats(days){
+  const g = dtWGoal(), t = todayKey(), logged = days.filter(k => dtWater(k) > 0); if (!logged.length) return `<section class="paper full"><h2>Water</h2><p class="muted" style="margin:0">Log water on the Today tab to see how often you hit ${lit(g)} L.</p></section>`;
+  const hit = days.filter(k => dtWater(k) >= g).length, avg = logged.reduce((a, k) => a + dtWater(k), 0)/logged.length;
+  let st = 0; for (let k = dtWater(t) >= g ? t : addDays(t, -1); dtWater(k) >= g && st < 3650; k = addDays(k, -1)) st++;
+  const cls = k => { const f = dtWater(k)/g; return f >= 1 ? 'f4' : f >= .75 ? 'f3' : f >= .5 ? 'f2' : f > 0 ? 'f1' : ''; };
+  return `<section class="paper full"><h2>Water <span class="muted">goal ${lit(g)} L</span></h2>
+    <div class="chstats"><div><b>${hit}/${days.length}</b><span>days hit goal</span></div><div><b>${lit(avg)} L</b><span>average a day</span></div><div><b>${st}</b><span>day streak</span></div></div>
+    <div class="wcal">${days.map(k => `<i class="${cls(k)} ${k === t ? 'today' : ''}" title="${shortDay(k)}: ${lit(dtWater(k))} L"></i>`).join('')}</div>
+    <div class="tmleg"><span class="wl"><i class="f1"></i>a bit</span><span class="wl"><i class="f2"></i>half</span><span class="wl"><i class="f3"></i>3/4</span><span class="wl"><i class="f4"></i>goal ✓</span></div></section>`;
+}
 function dtBars(days){
-  const t = todayKey(), vals = days.map(k => [dtEat(k), dtBurn(k), dtTarget(k)]), mx = Math.max(500, ...vals.map(v => Math.max(v[0], v[2]))) * 1.12, H = 110;
-  return `<div class="wkscroll"><div class="tmbars" style="min-width:${days.length*30}px;grid-template-columns:repeat(${days.length},minmax(0,1fr))">${days.map((k, i) => { const [e, b, tg] = vals[i], d = parse(k);
-    return `<button class="tmbc ${k===t?'on':''}" data-act="dtGo" data-v="${k}"><em>${e ? Math.round(e/100)/10+'k' : ''}</em><span class="tmst dtst">${tg ? `<b style="bottom:${Math.round(tg/mx*H)}px"></b>` : ''}${e ? `<i style="height:${Math.max(2, Math.round(e/mx*H))}px;background:var(--${tg && e > tg ? 'cherry' : 'peach'})"></i>` : ''}</span>${b ? `<i class="dtburn" style="width:${Math.min(100, Math.round(b/600*100))}%"></i>` : '<i class="dtburn" style="width:0"></i>'}<small>${d.toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2)}<br><b>${d.getDate()}</b></small></button>`; }).join('')}</div></div>
-    <div class="tmleg"><span style="--c:var(--peach)"><i></i>Eaten</span><span style="--c:var(--cherry)"><i></i>Over target</span><span style="--c:var(--mint)"><i></i>Exercise</span><span>dashes: target</span></div>`;
+  const t = todayKey(), vals = days.map(k => [dtEat(k), dtTarget(k)]), mx = Math.max(500, ...vals.map(v => Math.max(v[0], v[1]))) * 1.12, H = 110;
+  return `<div class="wkscroll"><div class="tmbars" style="min-width:${days.length*30}px;grid-template-columns:repeat(${days.length},minmax(0,1fr))">${days.map((k, i) => { const [e, tg] = vals[i], d = parse(k);
+    return `<button class="tmbc ${k===t?'on':''}" data-act="dtGo" data-v="${k}"><em>${e ? Math.round(e/100)/10+'k' : ''}</em><span class="tmst dtst">${tg ? `<b style="bottom:${Math.round(tg/mx*H)}px"></b>` : ''}${e ? `<i style="height:${Math.max(2, Math.round(e/mx*H))}px;background:var(--${tg && e > tg ? 'cherry' : 'peach'})"></i>` : ''}</span><small>${d.toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2)}<br><b>${d.getDate()}</b></small></button>`; }).join('')}</div></div>
+    <div class="tmleg"><span style="--c:var(--peach)"><i></i>Eaten</span><span style="--c:var(--cherry)"><i></i>Over target</span><span>dashes: target</span></div>`;
 }
 function renderDietPlan(){
   const t = todayKey(), P = S.diet.plans.slice().sort((a,b) => (b.from||'').localeCompare(a.from||'')), cur = P.find(p => (!p.from || p.from <= t) && (!p.to || p.to >= t));
@@ -3146,12 +3209,12 @@ function dtReport(){
   const lines = [`Diet report, ${shortDay(days[0])} to ${shortDay(t)}`];
   if (ws.length) lines.push(`Weight: ${nf(dtDay(ws[0]).w)} kg (${shortDay(ws[0])}) → ${nf(dtDay(ws[ws.length-1]).w)} kg (${shortDay(ws[ws.length-1])})${c.goal ? ', goal '+nf(c.goal)+' kg' : ''}`);
   const lg = days.filter(k => (dtDay(k).f||[]).length); if (lg.length) lines.push(`Average eaten: ${kc(lg.reduce((a,k) => a + dtEat(k), 0)/lg.length)} kcal a day${dtTarget(t) ? ' (target '+kc(dtTarget(t))+')' : ''}`);
-  const bm = days.reduce((a,k) => a + dtBurn(k), 0); if (bm) lines.push(`Exercise burned: ${kc(bm)} kcal this week`);
+  const wd = days.filter(k => dtWater(k) > 0); if (wd.length) lines.push(`Water: ${lit(wd.reduce((a,k) => a + dtWater(k), 0)/wd.length)} L a day on average, goal ${lit(dtWGoal())} L hit on ${days.filter(k => dtWater(k) >= dtWGoal()).length} of 7 days`);
   lines.push('');
-  days.forEach(k => { const D = dtDay(k); if (!(D.f||[]).length && !(D.x||[]).length && !D.w) return;
-    lines.push(`${parse(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}: ${kc(dtEat(k))} kcal eaten${D.w ? ', '+nf(D.w)+' kg' : ''}`);
+  days.forEach(k => { const D = dtDay(k); if (!(D.f||[]).length && !(D.wa||[]).length && !D.w) return;
+    lines.push(`${parse(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}: ${kc(dtEat(k))} kcal eaten${D.w ? ', '+nf(D.w)+' kg' : ''}${dtWater(k) ? ', '+lit(dtWater(k))+' L water' : ''}`);
     MEALS.forEach(([m, n]) => { const xs = (D.f||[]).filter(e => (e.meal||'s') === m); if (xs.length) lines.push(`  ${n}: ${xs.map(e => (e.q && +e.q !== 1 ? nf(+e.q)+' × ' : '')+e.name).join(', ')}`); });
-    if ((D.x||[]).length) lines.push(`  Exercise: ${D.x.map(e => (e.name||e.type)+' '+e.min+' min').join(', ')} (${kc(dtBurn(k))} kcal)`); });
+  });
   return lines.join('\n');
 }
 function dtParse(txt){ return String(txt||'').split('\n').map(l => l.replace(/^[\s•*\-–]+/, '').trim()).filter(Boolean).map(l => { const m = l.match(/(\d[\d,]*(?:\.\d+)?)\s*(?:k?cal(?:ories)?)?\s*\)?\s*$/i); if (!m) return null;
@@ -4077,6 +4140,11 @@ const A = {
   rdDelLog(){ const l = S.logs.find(x => x.id === view.logId); ask('Delete '+l.title+' and everything in it?', () => { S.logs = S.logs.filter(x => x !== l); view.logId = null; save(); }, 'Delete'); return false; },
   logResume(){ const l = S.logs.find(x => x.id === view.logId); delete l.ended; save(); },
   dTab(b){ view.dTab = b.dataset.v; },
+  waAdd(b){ dtInit(); const k = b.dataset.d || todayKey(), D = S.diet.log[k] = S.diet.log[k] || {}, before = dtWater(k); (D.wa = D.wa || []).push(+b.dataset.v); save(); if (before < dtWGoal() && dtWater(k) >= dtWGoal()) toast('Water goal done ✓'); },
+  waUndo(b){ const k = b.dataset.d || todayKey(), D = dtDay(k); if ((D.wa||[]).length){ D.wa.pop(); if (!D.wa.length) delete D.wa; save(); } },
+  waCustom(b){ const k = b.dataset.d || todayKey(); openForm({title:'Add water', fields:[{k:'ml',label:'How much (ml)',type:'number',ph:'e.g. 330',value:''}], onSave:v => { const ml = Math.round(+v.ml); if (!(ml > 0 && ml <= 5000)){ toast('Enter ml, like 330'); return false; } dtInit(); const D = S.diet.log[k] = S.diet.log[k] || {}; (D.wa = D.wa || []).push(ml); }}); return false; },
+  waGoal(){ dtInit(); openForm({title:'Daily water goal', fields:[{k:'g',label:'Litres a day',type:'number',ph:'e.g. 4',value:dtWGoal()/1000}], onSave:v => { const g = Math.round(+v.g*1000); if (!(g >= 500 && g <= 10000)){ toast('Between 0.5 and 10 L'); return false; } S.diet.cfg.water = g; }}); return false; },
+  dtLB(b){ view.dtLB = b.dataset.v; },
   dtTab(b){ view.dtTab = b.dataset.v; },
   dtShift(b){ const t = todayKey(), k = addDays(view.dtDay || t, +b.dataset.v); view.dtDay = k >= t ? null : k; },
   dtGo(b){ view.tab = 'more'; view.room = 'diet'; view.dtTab = 'day'; view.dtDay = b.dataset.v === todayKey() ? null : b.dataset.v; window.scrollTo(0,0); },
